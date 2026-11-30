@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-11-30",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "The maintainer confirmed the native classification for the exact reviewed 0.1.2 file and creation evidence. The draft defines AI Cortex’s own deliverable-first lead selection and handoff. It identifies external capabilities as delegation candidates.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-2-20261130.json"
+    }
+  ],
+  "subject_digest": "f207430288f28559433af096dc455998df2ee0c0eb6c73847f2374d232bdb9a7"
+}

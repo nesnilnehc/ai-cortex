@@ -8,8 +8,6 @@ metadata:
 
 # Orchestrate UI Design
 
-> Review draft for the experimental workflow.
-
 ## Purpose and entry
 
 Coordinate a new interface or significant change from requirement through

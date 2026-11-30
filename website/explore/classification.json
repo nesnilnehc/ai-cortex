@@ -39,6 +39,7 @@
     {
       "id": "map-quality",
       "skillIds": [
+        "orchestrate-ui-design",
         "review-architecture",
         "review-codebase",
         "review-diff",

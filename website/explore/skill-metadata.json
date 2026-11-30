@@ -372,6 +372,18 @@
       },
       "entry": "public"
     },
+    "orchestrate-ui-design": {
+      "id": "orchestrate-ui-design",
+      "description": "Coordinate interface design and review from an approved requirement through functional-design handoff for a new interface or a significant change to interaction, navigation, or visuals. Select one lead per deliverable, record the rationale, and preserve the selected design through handoff.",
+      "owner": "design",
+      "sourcePaths": [
+        "skills/orchestrate-ui-design/SKILL.md"
+      ],
+      "sourceHashes": {
+        "skills/orchestrate-ui-design/SKILL.md": "7b241448cf8af4ef68a08455c9d8ffd171097bde9c3ff68f27734f97316d6fa5"
+      },
+      "entry": "public"
+    },
     "plan-milestones": {
       "id": "plan-milestones",
       "description": "Create or revise a project milestone plan from delivery goals, commitments, review or acceptance criteria, and dependencies. Use for milestone planning or rescheduling, including projects without a roadmap. Produce a Markdown plan with an optional calendar-scale SVG.",

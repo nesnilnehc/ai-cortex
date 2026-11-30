@@ -1,0 +1,10 @@
+{
+  "skill": "orchestrate-ui-design",
+  "request": "Add an AI Cortex skill that selects one design lead per deliverable across Web and native platforms. Explain the choice and when it changes, including the roles of frontend-design, design-taste-frontend and Stitch.",
+  "design_decision": "Select the requested deliverable first. Apply platform, output format and project reuse constraints before recommending a lead. Keep selection and handoff in the orchestrator and leave design production to the selected workflow.",
+  "draft": {
+    "revision": "c9b314347ca7fda40c17c3cf47af0a8818d31edd",
+    "path": "experiments/orchestrate-ui-design/SKILL.md"
+  },
+  "formalization": "Move the reviewed draft into the skill catalogue and remove the draft label. The execution instructions are unchanged."
+}

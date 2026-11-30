@@ -347,6 +347,14 @@
       "result": "A summary of applicable steps and roadmap changes. It does not rerun everything; update-roadmap can handle status/date maintenance.",
       "name": "orchestrate-roadmap-planning"
     },
+    "orchestrate-ui-design": {
+      "purpose": "Choose one lead per interface design deliverable and coordinate the handoff",
+      "when": "You need a recommendation or a design handoff for a new interface or a significant change to interaction, navigation, or visuals.",
+      "provide": "Requested deliverable, platform, required format, existing components, and any approved requirements or designs.",
+      "use": "Use orchestrate-ui-design to recommend one lead per deliverable, explain why it fits, and state when to switch. Carry the selected design into review and handoff when requested.",
+      "result": "A recommendation with its rationale and switch condition, or a handoff with the selected design revision, review status, and next owner.",
+      "name": "orchestrate-ui-design"
+    },
     "plan-milestones": {
       "purpose": "Create or revise a milestone plan",
       "when": "You need to define key checkpoints or change the planned timing of existing milestones.",
@@ -1062,6 +1070,7 @@
       "stage": "design",
       "summary": "What does search include? What happens with no matches? Clarify those questions before coding, then check for omissions.",
       "skills": [
+        "orchestrate-ui-design",
         "orchestrate-repair-requirements-loop",
         "review-requirements",
         "review-functional-design",
@@ -1073,7 +1082,7 @@
         "review-functional-design",
         "review-technical-design"
       ],
-      "boundary": "These skills review existing artifacts; they do not automatically produce every design. Project workflows create the artifacts; findings return to the relevant material for repair and re-review.",
+      "boundary": "For interface design, choose a lead and carry the selected design into handoff. Review findings go back to the affected requirement, design or task for repair and re-review.",
       "prompt": "First ask directly about unclear parts of the existing requirement and update them, leaving business trade-offs for me. Follow adopted conventions; use relevant AI Cortex Specs, Rules or Skills when structure/review warrants them, without forcing a workflow on every conversation.",
       "examples": [
         "requirements"
@@ -1800,8 +1809,9 @@
       },
       {
         "id": "design",
-        "title": "Review existing explanations",
+        "title": "Coordinate design and review project work",
         "skills": [
+          "orchestrate-ui-design",
           "orchestrate-repair-requirements-loop",
           "review-functional-design",
           "review-requirements",
