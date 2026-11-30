@@ -1,0 +1,554 @@
+{
+  "archive_sha256": "c52a5f56a2e071e35dd0cc94870657c1c7cb02e14c611ab3438b642d5cbe5e98",
+  "hosted_archive_content_hash": "sha256:7aa1d9ad23c8b041c24e5213f46a92a48f8b677f87bdcc2a54be4c9d8d5cb484",
+  "site_version": 42,
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_a3c4516bfd408191821cb44b4b245211",
+  "deployment_id": "appgdep_6b0cfaf712a8819192ab43b6f7ac358e",
+  "site_source_commit": "93e177d6c802c43feb9c4f657769cd833148e58a",
+  "status": "passed",
+  "date": "2026-11-30",
+  "verified_at": "2026-11-30T04:27:37.619465+00:00",
+  "public_url": "https://ai-cortex.nesnilnehc.top/",
+  "repository_source_commit": "ae426efede7ef45d2833c3fcfd15aa61a329941c",
+  "assets_revision": "3e22f895fda80236fdde5211e5cb59e3da40f05a",
+  "provenance_revision": "3e22f895fda80236fdde5211e5cb59e3da40f05a",
+  "cache_key": "challenge-assumptions-0-1-1-20261130",
+  "runtime_files_checked": 49,
+  "byte_identical": 45,
+  "html_provider_insertions": 4,
+  "html_comparison": "Exact bytes or the verified provider script insertion.",
+  "runtime_checks": [
+    {
+      "path": "copy.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/copy.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "98066e27493b23ca013c617303fb09cf44f6a1f6c056e5fa043cf6969ff54b4d",
+      "served_sha256": "98066e27493b23ca013c617303fb09cf44f6a1f6c056e5fa043cf6969ff54b4d",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/assets/work-stories.png",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/assets/work-stories.png?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "1d155d745670022aee28542d2f638620a29a9b3c5398237f71f065848dc090f6",
+      "served_sha256": "1d155d745670022aee28542d2f638620a29a9b3c5398237f71f065848dc090f6",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/classification-view.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/classification-view.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "a1acee04f02c554ac2cd0e87cba011f798ffa60aa20ea2923a4d1d9407b18f15",
+      "served_sha256": "a1acee04f02c554ac2cd0e87cba011f798ffa60aa20ea2923a4d1d9407b18f15",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/classification.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/classification.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "c2c4e20a104cbf3a4a43e326d0bf65bc8934fc92d3fc8bf9b0e8243ab11f9aa6",
+      "served_sha256": "c2c4e20a104cbf3a4a43e326d0bf65bc8934fc92d3fc8bf9b0e8243ab11f9aa6",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/dual.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/dual.css?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "e05daa97343318e9f2ca4930b34a0ab499bfaf7146252668ce37b0f5b4f0eb3b",
+      "served_sha256": "e05daa97343318e9f2ca4930b34a0ab499bfaf7146252668ce37b0f5b4f0eb3b",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/explorer-host.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/explorer-host.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "ff574075d3180d58880277daae18084cb983e2210506a49f9019d45f4b735df7",
+      "served_sha256": "ff574075d3180d58880277daae18084cb983e2210506a49f9019d45f4b735df7",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/explorer-state.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/explorer-state.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "75aa3e0b5127bf598450d76222f01e1f8fc6ae2eba3853ce4ef5c5483dcbd4fa",
+      "served_sha256": "75aa3e0b5127bf598450d76222f01e1f8fc6ae2eba3853ce4ef5c5483dcbd4fa",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/global-topic-graph.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/global-topic-graph.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "4dede48f1bc2c8429e6f1bfbc5af41914e1d7b2d0553de70d4ff8f1be4488519",
+      "served_sha256": "4dede48f1bc2c8429e6f1bfbc5af41914e1d7b2d0553de70d4ff8f1be4488519",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/index.html?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "9704c344dcc6f09347a2d402dcea0c7b7bc12d7100425b8142510411ede474dd",
+      "served_sha256": "d83bdfecbb015f24396279adeecae76e559fbfd90596779ccc600a5265cfcc9b",
+      "byte_identical": false,
+      "verified": true
+    },
+    {
+      "path": "explore/legacy.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/legacy.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "75911c2f37e6eceaa41fc6f5252e6cdad51fd50def5ce7db4a5d228ddc9ab7c5",
+      "served_sha256": "75911c2f37e6eceaa41fc6f5252e6cdad51fd50def5ce7db4a5d228ddc9ab7c5",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/locale.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locale.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "6af0bc06ec5e134be74b6af9a22810a90f77f2510b23cc2b43eb758d444f3551",
+      "served_sha256": "6af0bc06ec5e134be74b6af9a22810a90f77f2510b23cc2b43eb758d444f3551",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/locales/en.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locales/en.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "8aab63ffea2e0b93e284aa93361efb65a033badbcd314d6db7694ebf683010d5",
+      "served_sha256": "8aab63ffea2e0b93e284aa93361efb65a033badbcd314d6db7694ebf683010d5",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/locales/zh.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locales/zh.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "061818fd1bf1a81b103b8ad475261a25678aa7fb04429317a5937ba1ee02a017",
+      "served_sha256": "061818fd1bf1a81b103b8ad475261a25678aa7fb04429317a5937ba1ee02a017",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/panel-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/panel-model.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "c125db8b0e6dc926fcfccb64ba615b30885bd9c42d644c8274b032d49b656899",
+      "served_sha256": "c125db8b0e6dc926fcfccb64ba615b30885bd9c42d644c8274b032d49b656899",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/provenance.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/provenance.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "71f8596c7e926b86154b22ee32d88dcae6aeae90ccb14cb8ef4dda8eb35e52c4",
+      "served_sha256": "71f8596c7e926b86154b22ee32d88dcae6aeae90ccb14cb8ef4dda8eb35e52c4",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/relations.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relations.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "14b83bd72442b5befc371efb51a2b1039fc0db5c061f5af3e973c0e6b98ec180",
+      "served_sha256": "14b83bd72442b5befc371efb51a2b1039fc0db5c061f5af3e973c0e6b98ec180",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/relationship-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relationship-model.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "2381a7f5162a691496aafe8dcce29d8c3c1288a51d54051f06f1f73312ac6544",
+      "served_sha256": "2381a7f5162a691496aafe8dcce29d8c3c1288a51d54051f06f1f73312ac6544",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/relationship-view.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relationship-view.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "c2c3968383e662f50d459c6bf3cc1168a597a67825b752d89b53bb9554305530",
+      "served_sha256": "c2c3968383e662f50d459c6bf3cc1168a597a67825b752d89b53bb9554305530",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/request-state.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/request-state.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "23f3c205ce4d62c482eb22a10780eae879ea50666f3d97aff2c4be7fe4f2e177",
+      "served_sha256": "23f3c205ce4d62c482eb22a10780eae879ea50666f3d97aff2c4be7fe4f2e177",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/site-contract.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/site-contract.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "c582a7915c6bc5de8e2efba62bcad850067c36dff8a7a84e8084d343d8a1a923",
+      "served_sha256": "c582a7915c6bc5de8e2efba62bcad850067c36dff8a7a84e8084d343d8a1a923",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-edges.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-edges.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "3d2461e36440cac7ee713339fc2d9e53a7f1a40acdb6e233c7278518a724a37b",
+      "served_sha256": "3d2461e36440cac7ee713339fc2d9e53a7f1a40acdb6e233c7278518a724a37b",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-graph.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-graph.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "33fac3513a409d31593952ba2054b36087c56be41914cd115a055141edc75196",
+      "served_sha256": "33fac3513a409d31593952ba2054b36087c56be41914cd115a055141edc75196",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-guidance.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-guidance.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "7d14fe546acd3afb1c0784811bfd564fde087900e1e932f8b92a281eec41048a",
+      "served_sha256": "7d14fe546acd3afb1c0784811bfd564fde087900e1e932f8b92a281eec41048a",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-metadata.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-metadata.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "94caac5ab5c85e48105da3c0511de6b4b848fb460d4efae0994a86dcc58e7c2e",
+      "served_sha256": "94caac5ab5c85e48105da3c0511de6b4b848fb460d4efae0994a86dcc58e7c2e",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-provenance.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-provenance.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "1cbd0cab8021efe76ba941bfc32c4248f340213037a9863663e6a269cad2b9f9",
+      "served_sha256": "1cbd0cab8021efe76ba941bfc32c4248f340213037a9863663e6a269cad2b9f9",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/source-links.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/source-links.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "001d4d3e57982cf316d4300a908be789ee555e725f42f051e8a6f58623d836b1",
+      "served_sha256": "001d4d3e57982cf316d4300a908be789ee555e725f42f051e8a6f58623d836b1",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/source-manifest.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/source-manifest.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "9b3745e5f745e0bcc965eceebfcdfa82e2c000593c0c52785d6fa7b8f25da697",
+      "served_sha256": "9b3745e5f745e0bcc965eceebfcdfa82e2c000593c0c52785d6fa7b8f25da697",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/story-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/story-model.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "1eeffaa6f8f01c4eb21e3d5d0af300112cc0048d7c615ddcfe1373307a41e8ec",
+      "served_sha256": "1eeffaa6f8f01c4eb21e3d5d0af300112cc0048d7c615ddcfe1373307a41e8ec",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/story.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/story.css?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "2ceb3f375e548bad1cf5454102ccc5732ce3a268b982781255450ec87c9457c6",
+      "served_sha256": "2ceb3f375e548bad1cf5454102ccc5732ce3a268b982781255450ec87c9457c6",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/support-scopes.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/support-scopes.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "bf72b80e5b02e4de210337850e34668cc4db18cd984fcc77b96d3336226bbcda",
+      "served_sha256": "bf72b80e5b02e4de210337850e34668cc4db18cd984fcc77b96d3336226bbcda",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/support-scopes.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/support-scopes.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "f8aaa687d0ece35a1223e7ed3ac2449cd817eebad95e3f88b15cc284f9ea31af",
+      "served_sha256": "f8aaa687d0ece35a1223e7ed3ac2449cd817eebad95e3f88b15cc284f9ea31af",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/topic-edges.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-edges.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "99b622a4fa377bddb82544aea039a5e4d92413cd8d1cb2ccfb2b3b7e98a9f538",
+      "served_sha256": "99b622a4fa377bddb82544aea039a5e4d92413cd8d1cb2ccfb2b3b7e98a9f538",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/topic-map.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-map.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "a32337621921f6ce507cca308ce8a7ce305e9627ac79c8c4f7bc780c3f273301",
+      "served_sha256": "a32337621921f6ce507cca308ce8a7ce305e9627ac79c8c4f7bc780c3f273301",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/topic-map.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-map.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "7d82570c5737f09c9d0857d14817681eada09f76b5b4d97c1e777635b94b0f63",
+      "served_sha256": "7d82570c5737f09c9d0857d14817681eada09f76b5b4d97c1e777635b94b0f63",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/work-map.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/work-map.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "69bff91e510ebf81640ee05fa5e290cfca76e7de816ed2c91ece14ee20d43599",
+      "served_sha256": "69bff91e510ebf81640ee05fa5e290cfca76e7de816ed2c91ece14ee20d43599",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/workflow.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/workflow.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "3a0ff707cf8da7d46e1a5cfdbd879d35155dafb0f774d7ac113c7d47830feba4",
+      "served_sha256": "3a0ff707cf8da7d46e1a5cfdbd879d35155dafb0f774d7ac113c7d47830feba4",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/workspace.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/workspace.css?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "d4175e2a71c4707eb53ef7af08c9f86670020cc874ce4dab663556fec5ef8d2a",
+      "served_sha256": "d4175e2a71c4707eb53ef7af08c9f86670020cc874ce4dab663556fec5ef8d2a",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/zh.html?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "a6f4198fa68ea35b6a53a1b6def9c95ff816aa3aa2bd022a4ddbb4f9dce09462",
+      "served_sha256": "ee59f8fe1641823bcc3903e78374a4bd2ef68e75db0d736cf48b2582bba52ce7",
+      "byte_identical": false,
+      "verified": true
+    },
+    {
+      "path": "favicon.svg",
+      "url": "https://ai-cortex.nesnilnehc.top/favicon.svg?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "e3f057d1c807354a40e1c98fd390638666a8a244e4b8e81562e348efa147c02f",
+      "served_sha256": "e3f057d1c807354a40e1c98fd390638666a8a244e4b8e81562e348efa147c02f",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/index.html?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "1b2794663ecc573da44615cf0437db3a26f81525008a4995ef49e328a85f533f",
+      "served_sha256": "86400651259ccf396b8e86d7616e764322c62bcf9bcc13e76ac7ed99b2bc8932",
+      "byte_identical": false,
+      "verified": true
+    },
+    {
+      "path": "language.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/language.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "f7bb46226f1703e103d45cc90c5c5a8c7565a359a38c4563a6fb13d0907c5102",
+      "served_sha256": "f7bb46226f1703e103d45cc90c5c5a8c7565a359a38c4563a6fb13d0907c5102",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "main.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/main.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "f7f679bf8176e8cf0e1543bac9f800da6f303cf774a7e2cd544d29384d5b8b8a",
+      "served_sha256": "f7f679bf8176e8cf0e1543bac9f800da6f303cf774a7e2cd544d29384d5b8b8a",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "robots.txt",
+      "url": "https://ai-cortex.nesnilnehc.top/robots.txt?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "2c3f391f9674a75b97ddc2e2142e18fd9d17d2755c9dfa261884aea06b995cc9",
+      "served_sha256": "2c3f391f9674a75b97ddc2e2142e18fd9d17d2755c9dfa261884aea06b995cc9",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "site-navigation.json",
+      "url": "https://ai-cortex.nesnilnehc.top/site-navigation.json?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "684d0c2e2dc44e4c47d070e27d60eeba9916e731e7ad7b1a4c1c963279e842a6",
+      "served_sha256": "684d0c2e2dc44e4c47d070e27d60eeba9916e731e7ad7b1a4c1c963279e842a6",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "site-navigation.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/site-navigation.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "5f67882fcbbf5730c4bb9f29971c82bdc10ff0cff6445ac36ac9cbd866415618",
+      "served_sha256": "5f67882fcbbf5730c4bb9f29971c82bdc10ff0cff6445ac36ac9cbd866415618",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "sitemap.xml",
+      "url": "https://ai-cortex.nesnilnehc.top/sitemap.xml?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "1f0245151e10eaca6d2e888a8fdc61a150b76346b8d958e74cf01a2ca8b93038",
+      "served_sha256": "1f0245151e10eaca6d2e888a8fdc61a150b76346b8d958e74cf01a2ca8b93038",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "styles.css",
+      "url": "https://ai-cortex.nesnilnehc.top/styles.css?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "78dc21fe4b5f649aacb99c812b3e2dee0a7617f9e11d8e8016d715dc447d90f3",
+      "served_sha256": "78dc21fe4b5f649aacb99c812b3e2dee0a7617f9e11d8e8016d715dc447d90f3",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "theme.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/theme.mjs?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "df9b28f7c343ff4ea9f7ec83446b62692e0bd6ba47157fa78af5a7ca478f653f",
+      "served_sha256": "df9b28f7c343ff4ea9f7ec83446b62692e0bd6ba47157fa78af5a7ca478f653f",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/zh.html?v=challenge-assumptions-0-1-1-20261130",
+      "source_sha256": "335065e901c6221cab7ad5b8f5812d37d65a513fab0b7879a2fcdb6c8d24de1e",
+      "served_sha256": "2adca9e53d66da190225a9a2cb621c412b105b2fa11642cbe387dea8f5f9fd13",
+      "byte_identical": false,
+      "verified": true
+    }
+  ],
+  "pinned_source_checks": [
+    {
+      "path": "skills/challenge-assumptions/SKILL.md",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/3e22f895fda80236fdde5211e5cb59e3da40f05a/skills/challenge-assumptions/SKILL.md",
+      "sha256": "c7e136f72c8b9350bce784d7508b23c124d775814e18081fab58710556fe09b0",
+      "verified": true
+    },
+    {
+      "path": "skills/PROVENANCE.json",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/3e22f895fda80236fdde5211e5cb59e3da40f05a/skills/PROVENANCE.json",
+      "sha256": "8690cb2fc8cda60abdc7f658a5257de49bbfb84035f7d5d1641a309a0ec7f603",
+      "verified": true
+    },
+    {
+      "path": "skills/SOURCES.yaml",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/3e22f895fda80236fdde5211e5cb59e3da40f05a/skills/SOURCES.yaml",
+      "sha256": "b6de0c6d064834b400ea3676c600b47a93debc6bee56ff6e3dd4952020884dbc",
+      "verified": true
+    },
+    {
+      "path": "experiments/decision-interview/source-review.json",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/3e22f895fda80236fdde5211e5cb59e3da40f05a/experiments/decision-interview/source-review.json",
+      "sha256": "b25081e8e5bd3470fa719b0ab41671ec20dbcf1c8c96945c5f0bdeeaf18208b7",
+      "verified": true
+    },
+    {
+      "path": "experiments/skill-provenance/confirmations/challenge-assumptions-0-1-1-20261130.json",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/3e22f895fda80236fdde5211e5cb59e3da40f05a/experiments/skill-provenance/confirmations/challenge-assumptions-0-1-1-20261130.json",
+      "sha256": "261e3f3edbc7984b08d48ae3c758175ae0fc19d03420376fcb9fb4cd5c7d070a",
+      "verified": true
+    }
+  ],
+  "pinned_sources_verified": 5,
+  "homepage_without_cache_query": {
+    "path": "index.html",
+    "url": "https://ai-cortex.nesnilnehc.top/",
+    "effective_url": "https://ai-cortex.nesnilnehc.top/",
+    "http_status": 200,
+    "content_type": "text/html",
+    "tls_verified": true,
+    "host_verified": true,
+    "source_sha256": "1b2794663ecc573da44615cf0437db3a26f81525008a4995ef49e328a85f533f",
+    "served_sha256": "76d68373d5389624607f08721a2173af1e015b6fc0be3b66eaedd002fc6403a5",
+    "byte_identical": false,
+    "mime_verified": true,
+    "source_preserved": true,
+    "verified": true
+  },
+  "endpoint_checks": {
+    "english_homepage": {
+      "path": "index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/?lang=en",
+      "effective_url": "https://ai-cortex.nesnilnehc.top/?lang=en",
+      "http_status": 200,
+      "content_type": "text/html",
+      "tls_verified": true,
+      "host_verified": true,
+      "source_sha256": "1b2794663ecc573da44615cf0437db3a26f81525008a4995ef49e328a85f533f",
+      "served_sha256": "84cc2e7c14248bd7c2ecf0cdca657c3cff56492d7a20628f2ad46767d3d419d1",
+      "byte_identical": false,
+      "mime_verified": true,
+      "source_preserved": true,
+      "verified": true
+    },
+    "chinese_homepage": {
+      "path": "zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/zh.html?lang=zh",
+      "effective_url": "https://ai-cortex.nesnilnehc.top/zh?lang=zh",
+      "http_status": 200,
+      "content_type": "text/html",
+      "tls_verified": true,
+      "host_verified": true,
+      "source_sha256": "335065e901c6221cab7ad5b8f5812d37d65a513fab0b7879a2fcdb6c8d24de1e",
+      "served_sha256": "b36b386f139e7699fb4e107f92d10a5f5dcb2cfd90f131c0602a4faa09028d3f",
+      "byte_identical": false,
+      "mime_verified": true,
+      "source_preserved": true,
+      "verified": true
+    }
+  },
+  "semantic_checks": {
+    "skill_version": "0.1.1",
+    "skill_classification": "third_party_adapted",
+    "catalogue_skill_count": 81,
+    "cache_key": "challenge-assumptions-0-1-1-20261130",
+    "assets_revision": "3e22f895fda80236fdde5211e5cb59e3da40f05a",
+    "provenance_revision": "3e22f895fda80236fdde5211e5cb59e3da40f05a",
+    "checks": {
+      "skill_version_matches": true,
+      "cache_key_matches": true,
+      "revision_pins_match": true,
+      "catalogue_membership_matches": true,
+      "skill_source_matches": true,
+      "skill_provenance_matches": true,
+      "localization_matches": true
+    },
+    "endpoints": {
+      "homepage_without_cache_query": {
+        "locale": "en",
+        "locale_matches": true,
+        "catalogue_summary_matches": true,
+        "skill_entry_present": true,
+        "pinned_skill_link_present": true,
+        "verified": true
+      },
+      "english_homepage": {
+        "locale": "en",
+        "locale_matches": true,
+        "catalogue_summary_matches": true,
+        "skill_entry_present": true,
+        "pinned_skill_link_present": true,
+        "verified": true
+      },
+      "chinese_homepage": {
+        "locale": "zh",
+        "locale_matches": true,
+        "catalogue_summary_matches": true,
+        "skill_entry_present": true,
+        "pinned_skill_link_present": true,
+        "verified": true
+      }
+    },
+    "verified": true
+  },
+  "website_tests": {
+    "node_passed": 59,
+    "python_passed": 19
+  },
+  "skillhub": [
+    {
+      "registry": "https://skillhub.recloud.com.cn",
+      "namespace": "mbs-pdc",
+      "slug": "challenge-assumptions",
+      "version": "0.1.1",
+      "detail_url": "https://skillhub.recloud.com.cn/space/mbs-pdc/challenge-assumptions",
+      "source_commit": "ae426efede7ef45d2833c3fcfd15aa61a329941c",
+      "upload_status": "succeeded",
+      "visibility": "public"
+    }
+  ]
+}

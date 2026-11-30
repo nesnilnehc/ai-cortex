@@ -2,13 +2,24 @@
 
 ## Current publication
 
-Sites version 41 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Sites version 42 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The English and Chinese catalogues list 81 skills and link to the reviewed
+`challenge-assumptions` 0.1.1. The skill asks one question at a time when a user
+explicitly requests an interview about an idea, plan, or decision.
+All 78 website tests passed. HTTPS checks verified 49 runtime files and five
+pinned GitHub files. Four HTML pages carried the hosting provider's expected
+script insertion. See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20261130-challenge-assumptions-0-1-1.json).
+
+## Prior publication of dependency upgrade summaries
+
+Sites version 41 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
 The English and Chinese catalogues link to `upgrade-dependencies` 1.0.0,
 which summarizes major releases, breaking changes, and relevant new features
 after verified upgrades.
 All 78 website tests passed. HTTPS checks verified 49 runtime files and five
 pinned GitHub files. Four HTML pages carried the hosting provider's expected
-script insertion. See the [deployment receipt](.openai/deployment.json) and
+script insertion. See the
 [publication checks](.openai/publication-20261127-upgrade-dependencies-1-0-0.json).
 
 ## Prior publication of the macOS Keychain helper

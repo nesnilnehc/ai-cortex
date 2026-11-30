@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
-  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_4888ea6996d081918ae30316096510de",
-  "version_number": 41,
-  "deployment_id": "appgdep_6b08fb061e6c8191911f9ddc0d2a19e0",
-  "source_commit": "4450068fc09acc21d8b066872f933028f09c1094",
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_a3c4516bfd408191821cb44b4b245211",
+  "version_number": 42,
+  "deployment_id": "appgdep_6b0cfaf712a8819192ab43b6f7ac358e",
+  "source_commit": "93e177d6c802c43feb9c4f657769cd833148e58a",
   "deployment_status": "succeeded",
   "access_mode": "public",
   "origin_url": "https://ai-cortex.nesnilnehc.chatgpt.site",
   "custom_hostname": "ai-cortex.nesnilnehc.top",
   "custom_domain_id": "appgdom_6adad17692148191acdece762d855fe7",
   "domain_status": "active",
-  "updated_at": "2026-11-27T03:37:54.279593+00:00",
+  "updated_at": "2026-11-30T04:26:42.998364+00:00",
   "published_files": 49,
   "dns_records": [
     {
@@ -44,10 +44,10 @@
     "personal site project entry"
   ],
   "known_good_version": {
-    "version_number": 40,
-    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_495e625c7378819184c2ecc508febbb9",
-    "deployment_id": "appgdep_6b0799b4846c81918a66891d095497d4",
-    "source_commit": "8212cf0b9320094952cddd066d93ffd884a6c36e"
+    "version_number": 41,
+    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_4888ea6996d081918ae30316096510de",
+    "deployment_id": "appgdep_6b08fb061e6c8191911f9ddc0d2a19e0",
+    "source_commit": "4450068fc09acc21d8b066872f933028f09c1094"
   },
   "public_verification": {
     "status": "verified",
@@ -56,9 +56,9 @@
     "html_provider_insertions": 4,
     "pinned_skills_and_evidence_files": 5
   },
-  "repository_source_revision": "89ae9957bba9854d19be871750f30c6f75332f6c",
-  "assets_revision": "c5a024f06593f797fd98866df060869a610cd1eb",
-  "cache_key": "upgrade-dependencies-1-0-0-20261127",
-  "archive_sha256": "5cb6022344aef6d4a637ad83221951d9159a0ceffa457ac1c66ffcfa4e22cb26",
-  "hosted_archive_content_hash": "sha256:52bc4897d1a98b54971e824533368fa5819d1b93f5c72e239ddf6fbac2092e9a"
+  "repository_source_revision": "ae426efede7ef45d2833c3fcfd15aa61a329941c",
+  "assets_revision": "3e22f895fda80236fdde5211e5cb59e3da40f05a",
+  "cache_key": "challenge-assumptions-0-1-1-20261130",
+  "archive_sha256": "c52a5f56a2e071e35dd0cc94870657c1c7cb02e14c611ab3438b642d5cbe5e98",
+  "hosted_archive_content_hash": "sha256:7aa1d9ad23c8b041c24e5213f46a92a48f8b677f87bdcc2a54be4c9d8d5cb484"
 }
