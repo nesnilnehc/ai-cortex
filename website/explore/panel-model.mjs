@@ -1,6 +1,6 @@
-import {dictionary} from './locale.mjs?v=challenge-assumptions-0-1-1-20261130';
-import {catalog} from './workflow.mjs?v=challenge-assumptions-0-1-1-20261130';
-import metadata from './skill-metadata.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
+import {dictionary} from './locale.mjs?v=orchestrate-ui-design-0-1-2-20261130';
+import {catalog} from './workflow.mjs?v=orchestrate-ui-design-0-1-2-20261130';
+import metadata from './skill-metadata.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
 export function getNodeDetails(id){
  if(!Object.hasOwn(dictionary.contexts,id))throw Error('Unknown node');
  const detail=structuredClone(dictionary.contexts[id]);

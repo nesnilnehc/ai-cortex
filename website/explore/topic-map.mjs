@@ -1,6 +1,6 @@
-import loops from './topic-map.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
-import {dictionary} from './locale.mjs?v=challenge-assumptions-0-1-1-20261130';
-import metadata from './skill-metadata.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
+import loops from './topic-map.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
+import {dictionary} from './locale.mjs?v=orchestrate-ui-design-0-1-2-20261130';
+import metadata from './skill-metadata.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
 export const getTopicMap=()=>structuredClone({...dictionary.extras.topicMap,loops:loops.map(loop=>({...loop,...dictionary.loops[loop.id]}))});
 export function createTopicState(){
  const valid=new Set(metadata.groupOrder),open=new Set();

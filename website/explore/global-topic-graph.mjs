@@ -1,7 +1,7 @@
-import sourceEdges from './topic-edges.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
-import {dictionary} from './locale.mjs?v=challenge-assumptions-0-1-1-20261130';
+import sourceEdges from './topic-edges.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
+import {dictionary} from './locale.mjs?v=orchestrate-ui-design-0-1-2-20261130';
 const edges=sourceEdges.map(edge=>({...edge,...dictionary.topicEdges[edge.id]}));
-import {getTopicMap} from './topic-map.mjs?v=challenge-assumptions-0-1-1-20261130';
+import {getTopicMap} from './topic-map.mjs?v=orchestrate-ui-design-0-1-2-20261130';
 const nodes=[
  {id:'direction',row:1,column:1,hint:''},
  {id:'planning',row:1,column:2,hint:''},

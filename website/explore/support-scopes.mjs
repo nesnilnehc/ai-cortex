@@ -1,7 +1,7 @@
-import records from './support-scopes.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
-import {dictionary,locale as currentLocale} from './locale.mjs?v=challenge-assumptions-0-1-1-20261130';
-import en from './locales/en.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
-import zh from './locales/zh.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
+import records from './support-scopes.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
+import {dictionary,locale as currentLocale} from './locale.mjs?v=orchestrate-ui-design-0-1-2-20261130';
+import en from './locales/en.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
+import zh from './locales/zh.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
 export function validateSupportScopes(items){
  if(!Array.isArray(items)||items.length!==2||new Set(items.map(i=>i.providerTopicId)).size!==2)throw Error('Missing support providers');
  const seen=new Set(),topics=new Set(Object.keys(dictionary.topics));
