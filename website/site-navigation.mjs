@@ -1,4 +1,4 @@
-import navigation from './site-navigation.json?v=upgrade-dependencies-1-0-0-20261127' with {type:'json'};
+import navigation from './site-navigation.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
 const languages=['en','zh'];
 // Static hosting may canonicalize .html URLs before the document executes.
 const pathAliases=new Map([['/zh','/zh.html'],['/index','/index.html'],['/explore/zh','/explore/zh.html'],['/explore/index','/explore/index.html']]);

@@ -1,7 +1,7 @@
-import classificationData from './classification.json?v=upgrade-dependencies-1-0-0-20261127' with {type:'json'};
-import rawEdges from './skill-edges.json?v=upgrade-dependencies-1-0-0-20261127' with {type:'json'};
-import metadata from './skill-metadata.json?v=upgrade-dependencies-1-0-0-20261127' with {type:'json'};
-import {dictionary} from './locale.mjs?v=upgrade-dependencies-1-0-0-20261127';
+import classificationData from './classification.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
+import rawEdges from './skill-edges.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
+import metadata from './skill-metadata.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
+import {dictionary} from './locale.mjs?v=challenge-assumptions-0-1-1-20261130';
 export const classification=structuredClone(classificationData);
 export const relationships=rawEdges.map(e=>({...e,...dictionary.skillEdges[e.id]}));
 export function validateSequences(edges){

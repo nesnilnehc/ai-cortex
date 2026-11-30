@@ -1,9 +1,9 @@
-import {getCallHierarchy} from './relationship-model.mjs?v=upgrade-dependencies-1-0-0-20261127';
-import {catalog} from './workflow.mjs?v=upgrade-dependencies-1-0-0-20261127';
-import {getNodeDetails,getNodeSkillSelection} from './panel-model.mjs?v=upgrade-dependencies-1-0-0-20261127';
-import rawEdges from './skill-edges.json?v=upgrade-dependencies-1-0-0-20261127' with {type:'json'};
-import metadata from './skill-metadata.json?v=upgrade-dependencies-1-0-0-20261127' with {type:'json'};
-import {dictionary} from './locale.mjs?v=upgrade-dependencies-1-0-0-20261127';
+import {getCallHierarchy} from './relationship-model.mjs?v=challenge-assumptions-0-1-1-20261130';
+import {catalog} from './workflow.mjs?v=challenge-assumptions-0-1-1-20261130';
+import {getNodeDetails,getNodeSkillSelection} from './panel-model.mjs?v=challenge-assumptions-0-1-1-20261130';
+import rawEdges from './skill-edges.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
+import metadata from './skill-metadata.json?v=challenge-assumptions-0-1-1-20261130' with {type:'json'};
+import {dictionary} from './locale.mjs?v=challenge-assumptions-0-1-1-20261130';
 const sourceEdges=rawEdges.map(edge=>({...edge,...dictionary.skillEdges[edge.id]}));
 const order=['direction','planning','research','design','quality','build','commit','foundation','collaboration'];
 const ids=new Set(catalog.map(skill=>skill.id));
