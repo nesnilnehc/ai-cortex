@@ -58,4 +58,6 @@ For example, a new settings screen can reuse the project's existing form pattern
 
 ## Regression evidence and limits
 
+The [UI design orchestration skill draft](../../experiments/orchestrate-ui-design/SKILL.md) is available for review.
+
 Run `python3 scripts/test-rule-scenarios.py` for the synthetic cases in `tests/fixtures/ui-design/`. They cover new/significantly changed UI, missing decision content, local reuse without external references, legitimate skips and unavailable-source evidence. The evaluator checks trigger and content/evidence structure, not the truth of a rationale or the behavior of an agent in a real task. These cases cannot establish aesthetics, accessibility conformance or working interactions; consumer projects must execute their own acceptance checks.
