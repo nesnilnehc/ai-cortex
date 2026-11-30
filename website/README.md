@@ -2,7 +2,19 @@
 
 ## Current publication
 
-Sites version 42 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Sites version 43 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The English and Chinese catalogues list 82 skills and link to
+`orchestrate-ui-design` 0.1.2. The skill recommends one lead per interface
+design deliverable and carries the selected design into review and handoff.
+All 78 website tests passed. Local Chrome checks verified discovery in both
+languages at 360 px and 1280 px. HTTPS checks verified 49 runtime files and
+five pinned GitHub files. Four HTML pages carried the hosting provider's
+expected script insertion. See the [deployment receipt](.openai/deployment.json)
+and [publication checks](.openai/publication-20261130-orchestrate-ui-design-0-1-2.json).
+
+## Prior publication of the decision interview skill
+
+Sites version 42 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
 The English and Chinese catalogues list 81 skills and link to the reviewed
 `challenge-assumptions` 0.1.1. The skill asks one question at a time when a user
 explicitly requests an interview about an idea, plan, or decision.

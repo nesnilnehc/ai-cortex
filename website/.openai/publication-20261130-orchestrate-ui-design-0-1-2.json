@@ -1,0 +1,581 @@
+{
+  "archive_sha256": "0e64719ef5eb4560663075d47d51be7b0b222ba97b6e00de7a59c36d184bfc25",
+  "hosted_archive_content_hash": "sha256:7da25648f890b2beac29a97e914a0bee8446aab24bf645ce4e3effab6eb04222",
+  "site_version": 43,
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_d42ae470be7081919a846740e3a7cd3a",
+  "deployment_id": "appgdep_6b0d29dd30708191a21e5099e2d343cc",
+  "site_source_commit": "4d8b705c7c214fbc192bf42b887e5d9f5b417e14",
+  "date": "2026-11-30",
+  "public_url": "https://ai-cortex.nesnilnehc.top/",
+  "repository_source_commit": "fae73b08770a5378e45b97639a209c8fa05c6e53",
+  "assets_revision": "32d58ab2b89fa449ef81c1c9afaba3240e6f2d66",
+  "provenance_revision": "32d58ab2b89fa449ef81c1c9afaba3240e6f2d66",
+  "cache_key": "orchestrate-ui-design-0-1-2-20261130",
+  "html_comparison": "Exact bytes or the verified provider script insertion.",
+  "verified_at": "2026-11-30T07:47:56.552055+00:00",
+  "runtime_files_checked": 49,
+  "byte_identical": 45,
+  "html_provider_insertions": 4,
+  "runtime_checks": [
+    {
+      "path": "copy.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/copy.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "98066e27493b23ca013c617303fb09cf44f6a1f6c056e5fa043cf6969ff54b4d",
+      "served_sha256": "98066e27493b23ca013c617303fb09cf44f6a1f6c056e5fa043cf6969ff54b4d",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/assets/work-stories.png",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/assets/work-stories.png?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "1d155d745670022aee28542d2f638620a29a9b3c5398237f71f065848dc090f6",
+      "served_sha256": "1d155d745670022aee28542d2f638620a29a9b3c5398237f71f065848dc090f6",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/classification-view.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/classification-view.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "3eabdf515ada5ae08afc593c476a333df00bed29370b6baf99dd63cdebb5cc1b",
+      "served_sha256": "3eabdf515ada5ae08afc593c476a333df00bed29370b6baf99dd63cdebb5cc1b",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/classification.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/classification.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "f6bb6fa8d6c8857b13e06bc2e4669b58f2ad13ed28dc31ed0164ca676daf8a4f",
+      "served_sha256": "f6bb6fa8d6c8857b13e06bc2e4669b58f2ad13ed28dc31ed0164ca676daf8a4f",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/dual.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/dual.css?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "e05daa97343318e9f2ca4930b34a0ab499bfaf7146252668ce37b0f5b4f0eb3b",
+      "served_sha256": "e05daa97343318e9f2ca4930b34a0ab499bfaf7146252668ce37b0f5b4f0eb3b",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/explorer-host.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/explorer-host.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "abad0a501db8e3ea2a4a5896a9ad8c25d5ea18e387809e8d793e66a61778d463",
+      "served_sha256": "abad0a501db8e3ea2a4a5896a9ad8c25d5ea18e387809e8d793e66a61778d463",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/explorer-state.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/explorer-state.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "3500ee2719877df8c353e5a01acf9ca78d2a3478a6fcce340cbe11a116a4760d",
+      "served_sha256": "3500ee2719877df8c353e5a01acf9ca78d2a3478a6fcce340cbe11a116a4760d",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/global-topic-graph.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/global-topic-graph.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "06f62304761ac34b04cc2b59c4b936252f5367d5cd209ee119636ef8d9ce3890",
+      "served_sha256": "06f62304761ac34b04cc2b59c4b936252f5367d5cd209ee119636ef8d9ce3890",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/index.html?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "08b577aaee4f1478665e5a17ed44cfef947024012d635e9aa3abb59d1852cc08",
+      "served_sha256": "3212bab1eb0296b4e1daff67d524c6663b8fd86371e7a04dea74f480d9019c47",
+      "byte_identical": false,
+      "verified": true
+    },
+    {
+      "path": "explore/legacy.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/legacy.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "75911c2f37e6eceaa41fc6f5252e6cdad51fd50def5ce7db4a5d228ddc9ab7c5",
+      "served_sha256": "75911c2f37e6eceaa41fc6f5252e6cdad51fd50def5ce7db4a5d228ddc9ab7c5",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/locale.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locale.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "106f2038bfd695d8f3f7372f43e90157b2f549e29917c5ddb889e64517ecd185",
+      "served_sha256": "106f2038bfd695d8f3f7372f43e90157b2f549e29917c5ddb889e64517ecd185",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/locales/en.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locales/en.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "d46aefccfc46455b5babe83742b3aa3ec73270c5a9622f2ef1d6a00aa15247ee",
+      "served_sha256": "d46aefccfc46455b5babe83742b3aa3ec73270c5a9622f2ef1d6a00aa15247ee",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/locales/zh.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locales/zh.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "c4cc8e9c1910ee9a3514eb4c8564347e43b9974390c5aeaa6296f7ad8b457797",
+      "served_sha256": "c4cc8e9c1910ee9a3514eb4c8564347e43b9974390c5aeaa6296f7ad8b457797",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/panel-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/panel-model.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "ffc68dbc92dcb2266bd77f49d6f0ba775b2a732dc4a4aceea07e105d5daa9de5",
+      "served_sha256": "ffc68dbc92dcb2266bd77f49d6f0ba775b2a732dc4a4aceea07e105d5daa9de5",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/provenance.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/provenance.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "a91fe312ce34f192141b9b8361bbe7d1b5d34d26b1b0b0f688b690c4f3b8c490",
+      "served_sha256": "a91fe312ce34f192141b9b8361bbe7d1b5d34d26b1b0b0f688b690c4f3b8c490",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/relations.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relations.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "0ad1c17359dd808efdbc2b7a0c5f830b6dec77921c9cfefdc3da3274252af666",
+      "served_sha256": "0ad1c17359dd808efdbc2b7a0c5f830b6dec77921c9cfefdc3da3274252af666",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/relationship-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relationship-model.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "46b102995b4be24f6a659cf3511db551feb3f0b39c7a8f641de27ee42cf73e59",
+      "served_sha256": "46b102995b4be24f6a659cf3511db551feb3f0b39c7a8f641de27ee42cf73e59",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/relationship-view.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relationship-view.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "f90599383f0383d0893fb4e31c0ad47a2a014b07ee98c9d4b688f066b09dd257",
+      "served_sha256": "f90599383f0383d0893fb4e31c0ad47a2a014b07ee98c9d4b688f066b09dd257",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/request-state.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/request-state.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "23f3c205ce4d62c482eb22a10780eae879ea50666f3d97aff2c4be7fe4f2e177",
+      "served_sha256": "23f3c205ce4d62c482eb22a10780eae879ea50666f3d97aff2c4be7fe4f2e177",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/site-contract.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/site-contract.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "06b61519bcbe442fabec80230084170a895c4eee193e9bdd4717b9b9e5ea8579",
+      "served_sha256": "06b61519bcbe442fabec80230084170a895c4eee193e9bdd4717b9b9e5ea8579",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-edges.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-edges.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "3d2461e36440cac7ee713339fc2d9e53a7f1a40acdb6e233c7278518a724a37b",
+      "served_sha256": "3d2461e36440cac7ee713339fc2d9e53a7f1a40acdb6e233c7278518a724a37b",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-graph.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-graph.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "9fd7b148963590b79d52bac81076cff5693af4a83eb6e36b464d17f3e4133f2a",
+      "served_sha256": "9fd7b148963590b79d52bac81076cff5693af4a83eb6e36b464d17f3e4133f2a",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-guidance.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-guidance.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "d7a02384f3c83435e8c3233fab0e00b4dd5d01813b7bf202ad7cc0c78635253b",
+      "served_sha256": "d7a02384f3c83435e8c3233fab0e00b4dd5d01813b7bf202ad7cc0c78635253b",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-metadata.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-metadata.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "a3045c8b640fcd109294216a8e7a636cab29a72a85d4dbcf28b5467c9313632b",
+      "served_sha256": "a3045c8b640fcd109294216a8e7a636cab29a72a85d4dbcf28b5467c9313632b",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/skill-provenance.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-provenance.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "13ea9b982403fe28a551d4599c6326fc916a735f2719b448cb709267b60d0d64",
+      "served_sha256": "13ea9b982403fe28a551d4599c6326fc916a735f2719b448cb709267b60d0d64",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/source-links.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/source-links.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "8cb2d72b476d992bce60b3a10f9e3fe514049effa3f2fe8f5c2d09453a6b336b",
+      "served_sha256": "8cb2d72b476d992bce60b3a10f9e3fe514049effa3f2fe8f5c2d09453a6b336b",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/source-manifest.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/source-manifest.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "864bfbc124cdf915c6bc7e9d6a34a61a53a02dc77df7692047d5188dbd991c2c",
+      "served_sha256": "864bfbc124cdf915c6bc7e9d6a34a61a53a02dc77df7692047d5188dbd991c2c",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/story-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/story-model.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "e6c1418083291707ea5db7eff76b2b23f71f0c51d99331ce6a6f6da01e018dfd",
+      "served_sha256": "e6c1418083291707ea5db7eff76b2b23f71f0c51d99331ce6a6f6da01e018dfd",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/story.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/story.css?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "c8efdce1dddb78e94b0406c90acb83090dcb528ac04a68e0a8dd01d1abb6491c",
+      "served_sha256": "c8efdce1dddb78e94b0406c90acb83090dcb528ac04a68e0a8dd01d1abb6491c",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/support-scopes.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/support-scopes.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "bf72b80e5b02e4de210337850e34668cc4db18cd984fcc77b96d3336226bbcda",
+      "served_sha256": "bf72b80e5b02e4de210337850e34668cc4db18cd984fcc77b96d3336226bbcda",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/support-scopes.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/support-scopes.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "615cf2b6204c410aaa970ab1885e1cfe63daefc222581dba6acf8f5a6daca629",
+      "served_sha256": "615cf2b6204c410aaa970ab1885e1cfe63daefc222581dba6acf8f5a6daca629",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/topic-edges.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-edges.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "99b622a4fa377bddb82544aea039a5e4d92413cd8d1cb2ccfb2b3b7e98a9f538",
+      "served_sha256": "99b622a4fa377bddb82544aea039a5e4d92413cd8d1cb2ccfb2b3b7e98a9f538",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/topic-map.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-map.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "a32337621921f6ce507cca308ce8a7ce305e9627ac79c8c4f7bc780c3f273301",
+      "served_sha256": "a32337621921f6ce507cca308ce8a7ce305e9627ac79c8c4f7bc780c3f273301",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/topic-map.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-map.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "119e54ab80d8e3e0da4a195114d99a4b75ef7be52562fa283d3d1801087ea9f1",
+      "served_sha256": "119e54ab80d8e3e0da4a195114d99a4b75ef7be52562fa283d3d1801087ea9f1",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/work-map.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/work-map.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "b16a5a23c2441fb1b841bb44f422a60078a534f1e52e99d1461507f6bf953332",
+      "served_sha256": "b16a5a23c2441fb1b841bb44f422a60078a534f1e52e99d1461507f6bf953332",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/workflow.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/workflow.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "ea0dd260b845494d7da14ac8e674fdf77bc5b07a974990d955466b24bcadc417",
+      "served_sha256": "ea0dd260b845494d7da14ac8e674fdf77bc5b07a974990d955466b24bcadc417",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/workspace.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/workspace.css?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "d4175e2a71c4707eb53ef7af08c9f86670020cc874ce4dab663556fec5ef8d2a",
+      "served_sha256": "d4175e2a71c4707eb53ef7af08c9f86670020cc874ce4dab663556fec5ef8d2a",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "explore/zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/zh.html?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "babb330de5e6df9502783d3fc31d4cb8576a7ba666cca859de491bdd808c64e2",
+      "served_sha256": "70f0bafece48c5c025fbe13abc10d4eeb4d16e72fb91fbad29b463951eccfc6c",
+      "byte_identical": false,
+      "verified": true
+    },
+    {
+      "path": "favicon.svg",
+      "url": "https://ai-cortex.nesnilnehc.top/favicon.svg?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "e3f057d1c807354a40e1c98fd390638666a8a244e4b8e81562e348efa147c02f",
+      "served_sha256": "e3f057d1c807354a40e1c98fd390638666a8a244e4b8e81562e348efa147c02f",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/?lang=en",
+      "source_sha256": "330bd55b9e8dfe28b2f9084bdbb3c9f6c1fc9212304e6788f203ea1292542e70",
+      "served_sha256": "0b89234e27b12cc13e6c669c599dab82b8ae5c3641572232ff81e4ac1c99ab3c",
+      "byte_identical": false,
+      "verified": true
+    },
+    {
+      "path": "language.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/language.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "f7bb46226f1703e103d45cc90c5c5a8c7565a359a38c4563a6fb13d0907c5102",
+      "served_sha256": "f7bb46226f1703e103d45cc90c5c5a8c7565a359a38c4563a6fb13d0907c5102",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "main.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/main.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "c0abd2d1deab52892198ab36e322be338d179a9e993ee7393bf2ce9669aaed11",
+      "served_sha256": "c0abd2d1deab52892198ab36e322be338d179a9e993ee7393bf2ce9669aaed11",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "robots.txt",
+      "url": "https://ai-cortex.nesnilnehc.top/robots.txt?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "2c3f391f9674a75b97ddc2e2142e18fd9d17d2755c9dfa261884aea06b995cc9",
+      "served_sha256": "2c3f391f9674a75b97ddc2e2142e18fd9d17d2755c9dfa261884aea06b995cc9",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "site-navigation.json",
+      "url": "https://ai-cortex.nesnilnehc.top/site-navigation.json?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "684d0c2e2dc44e4c47d070e27d60eeba9916e731e7ad7b1a4c1c963279e842a6",
+      "served_sha256": "684d0c2e2dc44e4c47d070e27d60eeba9916e731e7ad7b1a4c1c963279e842a6",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "site-navigation.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/site-navigation.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "69c8adffdb24cc2b05fa608b3c256223d7165c2ee27e6d0b62da97b43cc38773",
+      "served_sha256": "69c8adffdb24cc2b05fa608b3c256223d7165c2ee27e6d0b62da97b43cc38773",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "sitemap.xml",
+      "url": "https://ai-cortex.nesnilnehc.top/sitemap.xml?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "1f0245151e10eaca6d2e888a8fdc61a150b76346b8d958e74cf01a2ca8b93038",
+      "served_sha256": "1f0245151e10eaca6d2e888a8fdc61a150b76346b8d958e74cf01a2ca8b93038",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "styles.css",
+      "url": "https://ai-cortex.nesnilnehc.top/styles.css?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "78dc21fe4b5f649aacb99c812b3e2dee0a7617f9e11d8e8016d715dc447d90f3",
+      "served_sha256": "78dc21fe4b5f649aacb99c812b3e2dee0a7617f9e11d8e8016d715dc447d90f3",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "theme.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/theme.mjs?v=orchestrate-ui-design-0-1-2-20261130",
+      "source_sha256": "df9b28f7c343ff4ea9f7ec83446b62692e0bd6ba47157fa78af5a7ca478f653f",
+      "served_sha256": "df9b28f7c343ff4ea9f7ec83446b62692e0bd6ba47157fa78af5a7ca478f653f",
+      "byte_identical": true,
+      "verified": true
+    },
+    {
+      "path": "zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/zh.html?lang=zh",
+      "source_sha256": "7015bf6e10ad36eeaf170bb2eae073f0121c0950e128477bb2a482e56bd0b8da",
+      "served_sha256": "8290a3035fa4e966e7d32ba9d349c20c802554d00e95baab052ed44bd1d00a85",
+      "byte_identical": false,
+      "verified": true
+    }
+  ],
+  "pinned_source_checks": [
+    {
+      "path": "skills/orchestrate-ui-design/SKILL.md",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/32d58ab2b89fa449ef81c1c9afaba3240e6f2d66/skills/orchestrate-ui-design/SKILL.md",
+      "sha256": "7b241448cf8af4ef68a08455c9d8ffd171097bde9c3ff68f27734f97316d6fa5",
+      "verified": true
+    },
+    {
+      "path": "skills/PROVENANCE.json",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/32d58ab2b89fa449ef81c1c9afaba3240e6f2d66/skills/PROVENANCE.json",
+      "sha256": "87b493e1897de8d146d30c2b028b07607dc9fcfa2e15687fa0c02df5fcb83976",
+      "verified": true
+    },
+    {
+      "path": "skills/SOURCES.yaml",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/32d58ab2b89fa449ef81c1c9afaba3240e6f2d66/skills/SOURCES.yaml",
+      "sha256": "b6de0c6d064834b400ea3676c600b47a93debc6bee56ff6e3dd4952020884dbc",
+      "verified": true
+    },
+    {
+      "path": "experiments/skill-provenance/evidence/orchestrate-ui-design.json",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/32d58ab2b89fa449ef81c1c9afaba3240e6f2d66/experiments/skill-provenance/evidence/orchestrate-ui-design.json",
+      "sha256": "0487329c2b975b93df75eb3d90c6e80f6cd64df9536d8f0e30687ecccfcc9fc4",
+      "verified": true
+    },
+    {
+      "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-2-20261130.json",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/32d58ab2b89fa449ef81c1c9afaba3240e6f2d66/experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-2-20261130.json",
+      "sha256": "8ab76ed4211667ac4b8cd1a510375b4e2005e7050ec219955265a37a6f5b4693",
+      "verified": true
+    }
+  ],
+  "pinned_sources_verified": 5,
+  "homepage_without_cache_query": {
+    "path": "index.html",
+    "url": "https://ai-cortex.nesnilnehc.top/",
+    "effective_url": "https://ai-cortex.nesnilnehc.top/",
+    "http_status": 200,
+    "content_type": "text/html",
+    "tls_verified": true,
+    "host_verified": true,
+    "source_sha256": "330bd55b9e8dfe28b2f9084bdbb3c9f6c1fc9212304e6788f203ea1292542e70",
+    "served_sha256": "32237de480cdca4e682d530e0a4ba226f18d90979dff94a529d0773189031712",
+    "byte_identical": false,
+    "mime_verified": true,
+    "source_preserved": true,
+    "verified": true
+  },
+  "endpoint_checks": {
+    "english_homepage": {
+      "path": "index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/?lang=en",
+      "effective_url": "https://ai-cortex.nesnilnehc.top/?lang=en",
+      "http_status": 200,
+      "content_type": "text/html",
+      "tls_verified": true,
+      "host_verified": true,
+      "source_sha256": "330bd55b9e8dfe28b2f9084bdbb3c9f6c1fc9212304e6788f203ea1292542e70",
+      "served_sha256": "0b89234e27b12cc13e6c669c599dab82b8ae5c3641572232ff81e4ac1c99ab3c",
+      "byte_identical": false,
+      "mime_verified": true,
+      "source_preserved": true,
+      "verified": true
+    },
+    "chinese_homepage": {
+      "path": "zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/zh.html?lang=zh",
+      "effective_url": "https://ai-cortex.nesnilnehc.top/zh?lang=zh",
+      "http_status": 200,
+      "content_type": "text/html",
+      "tls_verified": true,
+      "host_verified": true,
+      "source_sha256": "7015bf6e10ad36eeaf170bb2eae073f0121c0950e128477bb2a482e56bd0b8da",
+      "served_sha256": "8290a3035fa4e966e7d32ba9d349c20c802554d00e95baab052ed44bd1d00a85",
+      "byte_identical": false,
+      "mime_verified": true,
+      "source_preserved": true,
+      "verified": true
+    }
+  },
+  "semantic_checks": {
+    "skill_version": "0.1.2",
+    "skill_classification": "native",
+    "catalogue_skill_count": 82,
+    "cache_key": "orchestrate-ui-design-0-1-2-20261130",
+    "assets_revision": "32d58ab2b89fa449ef81c1c9afaba3240e6f2d66",
+    "provenance_revision": "32d58ab2b89fa449ef81c1c9afaba3240e6f2d66",
+    "checks": {
+      "skill_version_matches": true,
+      "cache_key_matches": true,
+      "revision_pins_match": true,
+      "catalogue_membership_matches": true,
+      "skill_source_matches": true,
+      "skill_provenance_matches": true,
+      "localization_matches": true
+    },
+    "endpoints": {
+      "homepage_without_cache_query": {
+        "locale": "en",
+        "locale_matches": true,
+        "catalogue_summary_matches": true,
+        "skill_entry_present": true,
+        "pinned_skill_link_present": true,
+        "verified": true
+      },
+      "english_homepage": {
+        "locale": "en",
+        "locale_matches": true,
+        "catalogue_summary_matches": true,
+        "skill_entry_present": true,
+        "pinned_skill_link_present": true,
+        "verified": true
+      },
+      "chinese_homepage": {
+        "locale": "zh",
+        "locale_matches": true,
+        "catalogue_summary_matches": true,
+        "skill_entry_present": true,
+        "pinned_skill_link_present": true,
+        "verified": true
+      }
+    },
+    "verified": true
+  },
+  "status": "passed",
+  "website_tests": {
+    "node_passed": 59,
+    "python_passed": 19
+  },
+  "local_browser_checks": {
+    "browser": "Chrome",
+    "locale_viewports": [
+      {
+        "locale": "en",
+        "width": 360
+      },
+      {
+        "locale": "en",
+        "width": 1280
+      },
+      {
+        "locale": "zh",
+        "width": 360
+      },
+      {
+        "locale": "zh",
+        "width": 1280
+      }
+    ],
+    "verified": [
+      "catalogue search",
+      "localized guidance",
+      "pinned Skill link",
+      "no horizontal page overflow"
+    ]
+  },
+  "skillhub": [
+    {
+      "registry": "https://skillhub.recloud.com.cn",
+      "namespace": "mbs-pdc",
+      "slug": "orchestrate-ui-design",
+      "version": "0.1.2",
+      "detail_url": "https://skillhub.recloud.com.cn/space/mbs-pdc/orchestrate-ui-design",
+      "upload_status": "succeeded",
+      "visibility": "public",
+      "source_commit": "fae73b08770a5378e45b97639a209c8fa05c6e53"
+    }
+  ]
+}
