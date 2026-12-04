@@ -3253,18 +3253,19 @@
     },
     "upgrade-dependencies": {
       "classification": "third_party_adapted",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "reviewed_files": {
-        "SKILL.md": "286eb6c3b1ecf7897c0cd7f5df81211a85851e7176add319e7ce20fb8650ee2c"
+        "SKILL.md": "33eb779716d42b12f5f32709bd65afd2a8e9b4431ba57220d6d84b4db2d2bb20"
       },
       "reviewed_evidence": {
-        "experiments/skill-provenance/evidence/upgrade-dependencies.json": "15f40eb44df5575aa7dc97230a8a6daeffa1709d3cddbdb0be8e1df165fc548c"
+        "experiments/skill-provenance/evidence/upgrade-dependencies.json": "15f40eb44df5575aa7dc97230a8a6daeffa1709d3cddbdb0be8e1df165fc548c",
+        "experiments/skill-provenance/evidence/upgrade-dependencies-2-0-0.json": "1f2616a8b7b41f43aa3c2b69c00b94a909ea9e3ca82035330991b92e6b63b4e6"
       },
       "sources": [
         {
           "id": "reference:dependency-upgrade-workflow",
           "role": "creative_reference",
-          "adaptation": "Use the upstream migration research and verification workflow as a reference for a locally written latest-stable upgrade policy with recoverable batches and confirmation only for support-commitment changes."
+          "adaptation": "Retain Turbo's workflow for breaking-change research, project compatibility review, migrations, and verification. AI Cortex applies its own latest-stable policy to packages and runtime services, with read-only assessment, explicit authorization for deployed service changes, and service and data recovery verified before retries."
         }
       ],
       "evidence": [
@@ -3272,21 +3273,24 @@
           "path": "experiments/skill-provenance/evidence/upgrade-dependencies.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/upgrade-dependencies-1-0-0-20261127.json"
+          "path": "experiments/skill-provenance/evidence/upgrade-dependencies-2-0-0.json"
+        },
+        {
+          "path": "experiments/skill-provenance/confirmations/upgrade-dependencies-2-0-0-20261204.json"
         }
       ],
       "decision": {
-        "maintainer": "Repository maintainer, explicit confirmation of upgrade-dependencies 1.0.0",
-        "confirmed_at": "2026-11-27",
+        "maintainer": "Repository maintainer, explicit confirmation of upgrade-dependencies 2.0.0",
+        "confirmed_at": "2026-12-04",
         "action": "confirmed",
         "classification": "third_party_adapted",
-        "rationale": "The maintainer confirmed that upgrade-dependencies 1.0.0 remains third-party adapted. This revision adds a default version difference summary and clarifies exact targets, read-only requests, and blocked verification. The existing creative reference remains applicable.",
+        "rationale": "The maintainer explicitly confirmed the reviewed subject digest and retained the third-party-adapted classification for upgrade-dependencies 2.0.0. The reviewed evidence records Turbo's continuing influence on the workflow and documents AI Cortex's runtime service changes and isolated verification.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/upgrade-dependencies-1-0-0-20261127.json"
+            "path": "experiments/skill-provenance/confirmations/upgrade-dependencies-2-0-0-20261204.json"
           }
         ],
-        "subject_digest": "f7e1ccc9ad8e6327fe31832cb581f4a476afc8fc62834304a5cf9565b6c04b68"
+        "subject_digest": "fd33bb5efbb9dc6b7e10da9ac24d4737d3245af541fdf080f2f0dd26433aa50e"
       }
     }
   }

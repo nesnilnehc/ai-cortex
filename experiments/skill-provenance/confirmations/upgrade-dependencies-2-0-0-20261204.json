@@ -1,0 +1,13 @@
+{
+  "maintainer": "Repository maintainer, explicit confirmation of upgrade-dependencies 2.0.0",
+  "confirmed_at": "2026-12-04",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "The maintainer explicitly confirmed the reviewed subject digest and retained the third-party-adapted classification for upgrade-dependencies 2.0.0. The reviewed evidence records Turbo's continuing influence on the workflow and documents AI Cortex's runtime service changes and isolated verification.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/upgrade-dependencies-2-0-0-20261204.json"
+    }
+  ],
+  "subject_digest": "fd33bb5efbb9dc6b7e10da9ac24d4737d3245af541fdf080f2f0dd26433aa50e"
+}
