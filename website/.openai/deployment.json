@@ -1,9 +1,9 @@
 {
   "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
-  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_f012c6dac9388191ae6aa7c192e328ad",
-  "version_number": 45,
-  "deployment_id": "appgdep_6b125627f464819190c0f7712a8751d2",
-  "source_commit": "2f797a98c72d801d85f5c3a4580130291812d20a",
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_96e0992e5c30819180ee65dee8c4fafc",
+  "version_number": 46,
+  "deployment_id": "appgdep_6b12643c98f481918e58a1121b2f9ac7",
+  "source_commit": "775186ea1b568f4a1e664d815b63f01578ad78c0",
   "deployment_status": "succeeded",
   "access_mode": "public",
   "origin_url": "https://ai-cortex.nesnilnehc.chatgpt.site",
@@ -37,24 +37,26 @@
   "browser_checks": [
     {
       "browser": "Chrome",
-      "url": "https://ai-cortex.nesnilnehc.top/#asset-directory",
+      "url": "https://ai-cortex.nesnilnehc.top/?lang=en#asset-directory",
       "language": "en",
-      "sections": [
-        "start",
-        "asset-directory"
-      ],
       "catalogue_skill_count": 79,
+      "skill_search_verified": true,
+      "read_only_assessment_guidance_verified": true,
+      "service_authorization_guidance_verified": true,
+      "recovery_before_retry_guidance_verified": true,
+      "pinned_skill_link_verified": true,
       "verified": true
     },
     {
       "browser": "Chrome",
       "url": "https://ai-cortex.nesnilnehc.top/zh?lang=zh#asset-directory",
       "language": "zh-CN",
-      "sections": [
-        "start",
-        "asset-directory"
-      ],
       "catalogue_skill_count": 79,
+      "skill_search_verified": true,
+      "read_only_assessment_guidance_verified": true,
+      "service_authorization_guidance_verified": true,
+      "recovery_before_retry_guidance_verified": true,
+      "pinned_skill_link_verified": true,
       "verified": true
     }
   ],
@@ -66,24 +68,25 @@
     "personal site project entry"
   ],
   "known_good_version": {
-    "version_number": 44,
-    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_75aa02f112988191b2a8c0dac23f9a0e",
-    "deployment_id": "appgdep_6b122505b2e08191ae3f979a10905013",
-    "source_commit": "ff3cac505d6063998ef51eb1f8b584a6c160c024"
+    "version_number": 45,
+    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_f012c6dac9388191ae6aa7c192e328ad",
+    "deployment_id": "appgdep_6b125627f464819190c0f7712a8751d2",
+    "source_commit": "2f797a98c72d801d85f5c3a4580130291812d20a"
   },
   "public_verification": {
     "status": "verified",
     "checked_files": 49,
     "byte_identical_files": 45,
     "html_provider_insertions": 4,
-    "pinned_skills_and_evidence_files": 2,
-    "recommendation_page_verified": true,
-    "report": "publication-20261204-external-skill-recommendations.json"
+    "pinned_skills_and_evidence_files": 4,
+    "catalogue_skill_count_per_language": 79,
+    "upgrade_dependencies_guidance_verified": true,
+    "report": "publication-20261204-upgrade-dependencies-2-0-0.json"
   },
-  "repository_source_revision": "5b5a1fd9f099865e63be31f17baec9ecd7951429",
-  "assets_revision": "6b96e912bdd88119ab96d196d9790297a67128b1",
-  "cache_key": "plan-next-17-2-2-20261204",
+  "repository_source_revision": "942e249b93514dbc09b5ab6db2737ce7c2237144",
+  "assets_revision": "8b00854a6d1c8feb3dd9e0cc89178fd12e87cb81",
+  "cache_key": "upgrade-dependencies-2-0-0-20261204",
   "deployment_method": "chatgpt_web_site_editor",
-  "verified_at": "2026-12-04T06:02:27+00:00",
-  "provenance_revision": "26892f35c96b6fec325d4bfb8f3a75c311ed361b"
+  "verified_at": "2026-12-04T06:59:02+00:00",
+  "provenance_revision": "8b00854a6d1c8feb3dd9e0cc89178fd12e87cb81"
 }

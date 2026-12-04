@@ -2,12 +2,24 @@
 
 ## Current publication
 
-Sites version 45 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Sites version 46 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The ChatGPT web Site editor deployed GitHub commit `942e249` to the existing
+public Site. Both language editions list 79 skills and link to
+`upgrade-dependencies` 2.0.0. Its guidance covers read-only assessment,
+authorization before changing a deployed service, and checking service and data
+recovery before retrying. Public HTTPS checks verified 49 runtime files and four
+pinned GitHub files. SkillHub accepted the 2.0.0 upload to `mbs-pdc`.
+See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20261204-upgrade-dependencies-2-0-0.json).
+
+## Prior publication of the external skill recommendations
+
+Sites version 45 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
 The ChatGPT web Site editor published the website from GitHub commit `5b5a1fd`.
 Both language editions list 79 skills. Each links to the same external skill
 recommendations from Getting Started and Asset Directory. Public HTTPS checks
 verified 49 runtime files, two pinned GitHub files and the recommendations page.
-See the [deployment receipt](.openai/deployment.json) and
+See the
 [publication checks](.openai/publication-20261204-external-skill-recommendations.json).
 
 ## Prior publication of the planning recommendation update
