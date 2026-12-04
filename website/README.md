@@ -2,7 +2,16 @@
 
 ## Current publication
 
-Sites version 43 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Sites version 44 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Both catalogue editions link to `plan-next` 17.2.2. Its replies open with the
+conclusion for the current planning decision, then give the relevant context.
+All 78 website tests passed. Public HTTPS checks verified 49 runtime files
+and eight pinned GitHub files. See the [deployment receipt](.openai/deployment.json)
+and [publication checks](.openai/publication-20261204-plan-next-17-2-2.json).
+
+## Prior publication of the UI design workflow
+
+Sites version 43 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
 The English and Chinese catalogues list 82 skills and link to
 `orchestrate-ui-design` 0.1.2. The skill recommends one lead per interface
 design deliverable and carries the selected design into review and handoff.

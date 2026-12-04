@@ -1,16 +1,16 @@
 {
   "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
-  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_d42ae470be7081919a846740e3a7cd3a",
-  "version_number": 43,
-  "deployment_id": "appgdep_6b0d29dd30708191a21e5099e2d343cc",
-  "source_commit": "4d8b705c7c214fbc192bf42b887e5d9f5b417e14",
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_75aa02f112988191b2a8c0dac23f9a0e",
+  "version_number": 44,
+  "deployment_id": "appgdep_6b122505b2e08191ae3f979a10905013",
+  "source_commit": "ff3cac505d6063998ef51eb1f8b584a6c160c024",
   "deployment_status": "succeeded",
   "access_mode": "public",
   "origin_url": "https://ai-cortex.nesnilnehc.chatgpt.site",
   "custom_hostname": "ai-cortex.nesnilnehc.top",
   "custom_domain_id": "appgdom_6adad17692148191acdece762d855fe7",
   "domain_status": "active",
-  "updated_at": "2026-11-30T07:46:48.828904+00:00",
+  "updated_at": "2026-12-04T02:27:30.973852+00:00",
   "published_files": 49,
   "dns_records": [
     {
@@ -44,21 +44,21 @@
     "personal site project entry"
   ],
   "known_good_version": {
-    "version_number": 42,
-    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_a3c4516bfd408191821cb44b4b245211",
-    "deployment_id": "appgdep_6b0cfaf712a8819192ab43b6f7ac358e",
-    "source_commit": "93e177d6c802c43feb9c4f657769cd833148e58a"
+    "version_number": 43,
+    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_d42ae470be7081919a846740e3a7cd3a",
+    "deployment_id": "appgdep_6b0d29dd30708191a21e5099e2d343cc",
+    "source_commit": "4d8b705c7c214fbc192bf42b887e5d9f5b417e14"
   },
   "public_verification": {
     "status": "verified",
     "checked_files": 49,
     "byte_identical_files": 45,
     "html_provider_insertions": 4,
-    "pinned_skills_and_evidence_files": 5
+    "pinned_skills_and_evidence_files": 8
   },
-  "repository_source_revision": "fae73b08770a5378e45b97639a209c8fa05c6e53",
-  "assets_revision": "32d58ab2b89fa449ef81c1c9afaba3240e6f2d66",
-  "cache_key": "orchestrate-ui-design-0-1-2-20261130",
-  "archive_sha256": "0e64719ef5eb4560663075d47d51be7b0b222ba97b6e00de7a59c36d184bfc25",
-  "hosted_archive_content_hash": "sha256:7da25648f890b2beac29a97e914a0bee8446aab24bf645ce4e3effab6eb04222"
+  "repository_source_revision": "5d8d54a4e37f057164543c604f8ead8a911da969",
+  "assets_revision": "6b96e912bdd88119ab96d196d9790297a67128b1",
+  "cache_key": "plan-next-17-2-2-20261204",
+  "archive_sha256": "4ebb206cefa229b137e434dd50322145969b0fd24a6aa17fc272919b4c40a243",
+  "hosted_archive_content_hash": "sha256:8afde666e8bc95028b9dafee135a996dcda3dbff5fdb89306bfa84120157b802"
 }
