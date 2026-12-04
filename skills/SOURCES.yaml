@@ -24,27 +24,6 @@ skills:
       - expanded validation and output contract
 
 references:
-  interview-me-pacing-and-summary:
-    url: https://github.com/addyosmani/agent-skills/blob/1d32b886c25d189b6dd6a455e76728bcaefb96b0/skills/interview-me/SKILL.md
-    title: Addy Osmani's interview-me
-    accessed_at: "2026-11-30"
-    kind: skill
-    evidence:
-      path: experiments/decision-interview/source-review.json
-  grilling-decision-dependencies:
-    url: https://github.com/mattpocock/skills/blob/7739eaed7f8f3915437a8def198a6d0d7206dbc7/skills/productivity/grilling/SKILL.md
-    title: Matt Pocock's grilling
-    accessed_at: "2026-11-30"
-    kind: skill
-    evidence:
-      path: experiments/decision-interview/source-review.json
-  antigravity-grill-me-interview-method:
-    url: https://antigravity.google/docs/commands/grill-me#how-an-interview-works
-    title: Google Antigravity's Grill me interview method
-    accessed_at: "2026-11-30"
-    kind: workflow
-    evidence:
-      path: experiments/decision-interview/source-review.json
   product-grilling-method:
     url: https://github.com/Dengk3Li/product-manager-skill/blob/main/skills/product-grilling/SKILL.md
     title: Product Grilling

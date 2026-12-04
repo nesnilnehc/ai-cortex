@@ -48,18 +48,6 @@
       },
       "entry": "public"
     },
-    "challenge-assumptions": {
-      "id": "challenge-assumptions",
-      "description": "Interview the user one question at a time to surface assumptions and clarify choices about an idea, plan, or decision. Use only for an explicit request for a decision interview.",
-      "owner": "planning",
-      "sourcePaths": [
-        "skills/challenge-assumptions/SKILL.md"
-      ],
-      "sourceHashes": {
-        "skills/challenge-assumptions/SKILL.md": "c7e136f72c8b9350bce784d7508b23c124d775814e18081fab58710556fe09b0"
-      },
-      "entry": "public"
-    },
     "split-product-delivery": {
       "id": "split-product-delivery",
       "description": "Split a broad product requirement into proposed increments with independently verifiable outcomes. Use when the objective is clear but the work is too large to deliver or accept together.",

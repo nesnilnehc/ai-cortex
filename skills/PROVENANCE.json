@@ -162,54 +162,6 @@
         "subject_digest": "593d42eaf1a049f0b370018729b428c942bb278f59f9c06db61d8021e1a11b5c"
       }
     },
-    "challenge-assumptions": {
-      "classification": "third_party_adapted",
-      "version": "0.1.1",
-      "reviewed_files": {
-        "SKILL.md": "c7e136f72c8b9350bce784d7508b23c124d775814e18081fab58710556fe09b0"
-      },
-      "reviewed_evidence": {
-        "experiments/decision-interview/source-review.json": "b25081e8e5bd3470fa719b0ab41671ec20dbcf1c8c96945c5f0bdeeaf18208b7"
-      },
-      "evidence": [
-        {
-          "path": "experiments/decision-interview/source-review.json"
-        },
-        {
-          "path": "experiments/skill-provenance/confirmations/challenge-assumptions-0-1-1-20261130.json"
-        }
-      ],
-      "sources": [
-        {
-          "id": "reference:interview-me-pacing-and-summary",
-          "role": "creative_reference",
-          "adaptation": "Use one question per turn and a closing summary. Summarize confirmed decisions, tentative suggestions and open issues before continuing already requested work."
-        },
-        {
-          "id": "reference:grilling-decision-dependencies",
-          "role": "creative_reference",
-          "adaptation": "Check available facts before asking for decisions. Use prerequisites to select one material choice per turn and defer blocked choices."
-        },
-        {
-          "id": "reference:antigravity-grill-me-interview-method",
-          "role": "creative_reference",
-          "adaptation": "Use each answer to select the next single question, following the current choice deeper or checking a related issue when it matters."
-        }
-      ],
-      "decision": {
-        "maintainer": "AI Cortex repository maintainer",
-        "confirmed_at": "2026-11-30",
-        "action": "confirmed",
-        "classification": "third_party_adapted",
-        "rationale": "The maintainer confirmed the origin classification and subject digest of challenge-assumptions 0.1.1. The locally written instructions draw on the three reviewed interview methods as creative references.",
-        "evidence": [
-          {
-            "path": "experiments/skill-provenance/confirmations/challenge-assumptions-0-1-1-20261130.json"
-          }
-        ],
-        "subject_digest": "f38826ad3385dffc5fe9c8b7ee660acf936d60b5be91c5343a5f519fc75ec45b"
-      }
-    },
     "clarify-product-requirement": {
       "classification": "third_party_adapted",
       "version": "0.2.0",

@@ -131,14 +131,6 @@
       "use": "Use clarify-product-requirement to ask questions in dependency order.",
       "result": "Confirmed scope and acceptance, plus any blocking questions."
     },
-    "challenge-assumptions": {
-      "name": "challenge-assumptions",
-      "purpose": "Surface assumptions and clarify decisions through an interview",
-      "when": "You explicitly want a decision interview about an idea, plan, or decision.",
-      "provide": "The topic and any known constraints, decisions, or evidence.",
-      "use": "Use challenge-assumptions to check material assumptions and ask one decision question at a time.",
-      "result": "A summary of confirmed decisions, tentative suggestions, and open issues, followed by any work already requested and still in scope."
-    },
     "split-product-delivery": {
       "name": "split-product-delivery",
       "purpose": "Propose independently verifiable deliveries",
@@ -939,7 +931,6 @@
         "orchestrate-roadmap-planning",
         "review-roadmap",
         "clarify-product-requirement",
-        "challenge-assumptions",
         "split-product-delivery"
       ],
       "recommended": [
@@ -1785,7 +1776,6 @@
           "review-roadmap",
           "update-roadmap",
           "clarify-product-requirement",
-          "challenge-assumptions",
           "split-product-delivery"
         ]
       },

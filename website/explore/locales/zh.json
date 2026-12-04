@@ -131,14 +131,6 @@
       "use": "调用 clarify-product-requirement，按决策的先后关系提问。",
       "result": "已确认的范围和验收条件，以及仍阻塞下一步的问题。"
     },
-    "challenge-assumptions": {
-      "name": "检验关键假设",
-      "purpose": "通过逐题访谈识别隐含假设，厘清关键选择",
-      "when": "你明确要求围绕一个想法、方案或决定进行访谈。",
-      "provide": "访谈主题，以及已有的约束、决定或依据。",
-      "use": "调用 challenge-assumptions，核查关键假设，然后逐题追问。",
-      "result": "总结已确认的决定、暂定建议和待解决的问题，随后继续仍在范围内的已约定工作。"
-    },
     "split-product-delivery": {
       "name": "拆分产品交付",
       "purpose": "提出可独立验收的交付项",
@@ -939,7 +931,6 @@
         "orchestrate-roadmap-planning",
         "review-roadmap",
         "clarify-product-requirement",
-        "challenge-assumptions",
         "split-product-delivery"
       ],
       "recommended": [
@@ -1785,7 +1776,6 @@
           "review-roadmap",
           "update-roadmap",
           "clarify-product-requirement",
-          "challenge-assumptions",
           "split-product-delivery"
         ]
       },

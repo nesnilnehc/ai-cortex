@@ -1,6 +1,6 @@
 # Challenge Assumptions source review
 
-[Challenge Assumptions](../../skills/challenge-assumptions/SKILL.md) returns a
+[Challenge Assumptions](https://github.com/nesnilnehc/ai-cortex/blob/3e22f895fda80236fdde5211e5cb59e3da40f05a/skills/challenge-assumptions/SKILL.md) returns a
 decision summary that can stand on its own or inform a requested draft. Its
 [source review](source-review.json) follows the repository's
 [provenance review](../../specs/skill-source-modeling.md#54-reviewed-provenance-presentation-schema-2).
