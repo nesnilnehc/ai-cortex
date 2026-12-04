@@ -902,13 +902,13 @@
     },
     "upgrade-dependencies": {
       "id": "upgrade-dependencies",
-      "description": "Upgrade a project's third-party dependencies to the latest stable versions it can support, including major releases. Use for a dependency refresh or a named dependency upgrade that needs package-manager updates, migration, and verification.",
+      "description": "Refresh or assess a project's third-party dependencies, including packages, container images, and runtime services such as databases. Evaluate major releases and verify upgrades against the project's support commitments.",
       "owner": "build",
       "sourcePaths": [
         "skills/upgrade-dependencies/SKILL.md"
       ],
       "sourceHashes": {
-        "skills/upgrade-dependencies/SKILL.md": "286eb6c3b1ecf7897c0cd7f5df81211a85851e7176add319e7ce20fb8650ee2c"
+        "skills/upgrade-dependencies/SKILL.md": "33eb779716d42b12f5f32709bd65afd2a8e9b4431ba57220d6d84b4db2d2bb20"
       },
       "entry": "public"
     },

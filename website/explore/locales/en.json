@@ -701,11 +701,11 @@
     },
     "upgrade-dependencies": {
       "name": "upgrade-dependencies",
-      "purpose": "Upgrade third-party dependencies to the latest supported stable releases",
-      "when": "A project needs to catch up on dependency releases, including major versions.",
-      "provide": "The project and any dependency scope or version targets that differ from the default.",
-      "use": "Use upgrade-dependencies to update through the existing package manager, migrate affected code and configuration, and verify each batch. Ask when the target requires changing a project support commitment.",
-      "result": "Resolved versions, required migrations, verification results, and specific blockers for versions that could not be upgraded."
+      "purpose": "Assess or upgrade dependencies to the latest supported stable releases",
+      "when": "You want a read-only assessment or an upgrade of packages, container images, or runtime services.",
+      "provide": "The project, the assessment or upgrade scope, and any exact version target or affected service environment.",
+      "use": "Use upgrade-dependencies to check compatibility and verify upgrades in batches. Confirm authorization before switching or restarting a deployed service or migrating its persistent data. If a migration fails, verify recovery of the service and affected data before retrying.",
+      "result": "An assessment reports candidate versions and open checks. An upgrade reports verified versions, migrations, recovery results when applicable, and blockers."
     },
     "prepare-version-notes": {
       "name": "prepare-version-notes",
