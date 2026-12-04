@@ -24,7 +24,7 @@ test('representative skills are present exactly once in the catalogue and both l
 test('recommended upstream skills are absent from the catalogue and search',async()=>{
  const {findSkills}=await import('../../website/explore/workflow.mjs');
  const {getToolGroups}=await import('../../website/explore/story-model.mjs');
- for(const id of ['eli5','ponytail']){
+ for(const id of ['eli5','ponytail','challenge-assumptions','interview-me']){
   assert.equal(Object.hasOwn(read('skill-metadata.json').skills,id),false,id);
   assert.equal(Object.hasOwn(read('skill-provenance.json').skills,id),false,id);
   for(const locale of ['en','zh']){
