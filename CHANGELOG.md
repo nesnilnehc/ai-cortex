@@ -53,6 +53,12 @@
   output obligations. Recorded source claims remain distinct from verified
   provenance; Git comparison and release-baseline selection stay outside the Skill.
 
+### Removed
+
+- Retire the bundled `eli5`, `ponytail`, and `challenge-assumptions` skills.
+  Update AI Cortex first to prune its old links, then install the originals you
+  want to use. See the [migration and upstream installation instructions](docs/references/recommended-external-skills.md#switch-from-an-older-ai-cortex-installation).
+
 ## [0.6.0] — 2026-10-23
 
 ### Added

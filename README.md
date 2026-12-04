@@ -57,9 +57,11 @@ git clone --depth 1 https://github.com/nesnilnehc/ai-cortex.git ~/.local/share/a
 ~/.local/share/ai-cortex/bin/cortex install
 ```
 
+`cortex` manages the assets shipped with AI Cortex. Install [recommended external skills](docs/references/recommended-external-skills.md) separately as needed and update them through their upstream installation channel.
+
 `cortex install` also puts the command itself at `~/.local/bin/cortex`, which is where the short `cortex` used below comes from; it warns if `~/.local/bin` is not on your `PATH`, and until it is, call the script by its full path.
 
-It symlinks every skill — including reviewed local copies of externally derived ones — into `~/.agents/skills/<skill>`, where Codex and other agents reading that path discover them in a new session. It also detects installed IDEs (Claude Code, Cursor) and syncs their skill paths. User-scoped Rules are symlinked for Claude Code and converted to `.mdc` for Cursor; project-scoped engineering Rule sets stay in the canonical clone and are loaded on demand by their review Skills, avoiding permanent context inflation. `specs/` and `protocols/` need no installation — agents read them from the canonical path. Nothing is ever installed from skills.sh or GitHub at runtime.
+It symlinks the skills shipped with AI Cortex, including reviewed local copies derived from upstream projects, into `~/.agents/skills/<skill>`, where Codex and other agents reading that path discover them in a new session. It also detects installed IDEs (Claude Code, Cursor) and syncs their skill paths. User-scoped Rules are symlinked for Claude Code and converted to `.mdc` for Cursor; project-scoped engineering Rule sets stay in the canonical clone and are loaded on demand by their review Skills, avoiding permanent context inflation. `specs/` and `protocols/` need no installation — agents read them from the canonical path. Nothing is ever installed from skills.sh or GitHub at runtime.
 
 When the installer detects Antigravity or its shared Gemini configuration,
 it uses Python 3 to add the canonical skill directory to
@@ -99,7 +101,7 @@ Fetches `origin` and **hard-resets the canonical clone onto it**, then re-syncs,
 When updating from an installer that predates Antigravity support, run
 `cortex install` once after updating to apply the new configuration step.
 
-Upstream updates to externally derived skills are reviewed by maintainers before entering AI Cortex; they are not upgraded independently at the user's runtime.
+Updates to the reviewed copies shipped with AI Cortex go through maintainer review and reach users with an AI Cortex update or release.
 
 ### Stable version selection and upgrade
 
@@ -165,7 +167,7 @@ Engineering Rule profiles and review-gate responsibilities are recorded in [ADR 
 
 ## Recommended external skills
 
-For optional skills you can use alongside AI Cortex, see the [recommendation list](docs/references/recommended-external-skills.md) and follow each upstream project's installation instructions.
+See the [recommendation list](docs/references/recommended-external-skills.md) for host-specific installation, updates, and guidance on switching from an older AI Cortex copy.
 
 ---
 
