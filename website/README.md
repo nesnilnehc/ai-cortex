@@ -2,12 +2,22 @@
 
 ## Current publication
 
-Sites version 44 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Sites version 45 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The ChatGPT web Site editor published the website from GitHub commit `5b5a1fd`.
+Both language editions list 79 skills. Each links to the same external skill
+recommendations from Getting Started and Asset Directory. Public HTTPS checks
+verified 49 runtime files, two pinned GitHub files and the recommendations page.
+See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20261204-external-skill-recommendations.json).
+
+## Prior publication of the planning recommendation update
+
+Sites version 44 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
 Both catalogue editions link to `plan-next` 17.2.2. Its replies open with the
 conclusion for the current planning decision, then give the relevant context.
 All 78 website tests passed. Public HTTPS checks verified 49 runtime files
-and eight pinned GitHub files. See the [deployment receipt](.openai/deployment.json)
-and [publication checks](.openai/publication-20261204-plan-next-17-2-2.json).
+and eight pinned GitHub files. See the
+[publication checks](.openai/publication-20261204-plan-next-17-2-2.json).
 
 ## Prior publication of the UI design workflow
 

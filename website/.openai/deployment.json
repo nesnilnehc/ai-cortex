@@ -1,16 +1,15 @@
 {
   "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
-  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_75aa02f112988191b2a8c0dac23f9a0e",
-  "version_number": 44,
-  "deployment_id": "appgdep_6b122505b2e08191ae3f979a10905013",
-  "source_commit": "ff3cac505d6063998ef51eb1f8b584a6c160c024",
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_f012c6dac9388191ae6aa7c192e328ad",
+  "version_number": 45,
+  "deployment_id": "appgdep_6b125627f464819190c0f7712a8751d2",
+  "source_commit": "2f797a98c72d801d85f5c3a4580130291812d20a",
   "deployment_status": "succeeded",
   "access_mode": "public",
   "origin_url": "https://ai-cortex.nesnilnehc.chatgpt.site",
   "custom_hostname": "ai-cortex.nesnilnehc.top",
   "custom_domain_id": "appgdom_6adad17692148191acdece762d855fe7",
   "domain_status": "active",
-  "updated_at": "2026-12-04T02:27:30.973852+00:00",
   "published_files": 49,
   "dns_records": [
     {
@@ -35,7 +34,30 @@
   "ssl_status": "active",
   "provider_status": "active",
   "public_url": "https://ai-cortex.nesnilnehc.top/",
-  "browser_checks": [],
+  "browser_checks": [
+    {
+      "browser": "Chrome",
+      "url": "https://ai-cortex.nesnilnehc.top/#asset-directory",
+      "language": "en",
+      "sections": [
+        "start",
+        "asset-directory"
+      ],
+      "catalogue_skill_count": 79,
+      "verified": true
+    },
+    {
+      "browser": "Chrome",
+      "url": "https://ai-cortex.nesnilnehc.top/zh?lang=zh#asset-directory",
+      "language": "zh-CN",
+      "sections": [
+        "start",
+        "asset-directory"
+      ],
+      "catalogue_skill_count": 79,
+      "verified": true
+    }
+  ],
   "brand_asset": "favicon.svg",
   "brand_consumers": [
     "website header",
@@ -44,21 +66,24 @@
     "personal site project entry"
   ],
   "known_good_version": {
-    "version_number": 43,
-    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_d42ae470be7081919a846740e3a7cd3a",
-    "deployment_id": "appgdep_6b0d29dd30708191a21e5099e2d343cc",
-    "source_commit": "4d8b705c7c214fbc192bf42b887e5d9f5b417e14"
+    "version_number": 44,
+    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_75aa02f112988191b2a8c0dac23f9a0e",
+    "deployment_id": "appgdep_6b122505b2e08191ae3f979a10905013",
+    "source_commit": "ff3cac505d6063998ef51eb1f8b584a6c160c024"
   },
   "public_verification": {
     "status": "verified",
     "checked_files": 49,
     "byte_identical_files": 45,
     "html_provider_insertions": 4,
-    "pinned_skills_and_evidence_files": 8
+    "pinned_skills_and_evidence_files": 2,
+    "recommendation_page_verified": true,
+    "report": "publication-20261204-external-skill-recommendations.json"
   },
-  "repository_source_revision": "5d8d54a4e37f057164543c604f8ead8a911da969",
+  "repository_source_revision": "5b5a1fd9f099865e63be31f17baec9ecd7951429",
   "assets_revision": "6b96e912bdd88119ab96d196d9790297a67128b1",
   "cache_key": "plan-next-17-2-2-20261204",
-  "archive_sha256": "4ebb206cefa229b137e434dd50322145969b0fd24a6aa17fc272919b4c40a243",
-  "hosted_archive_content_hash": "sha256:8afde666e8bc95028b9dafee135a996dcda3dbff5fdb89306bfa84120157b802"
+  "deployment_method": "chatgpt_web_site_editor",
+  "verified_at": "2026-12-04T06:02:27+00:00",
+  "provenance_revision": "26892f35c96b6fec325d4bfb8f3a75c311ed361b"
 }
