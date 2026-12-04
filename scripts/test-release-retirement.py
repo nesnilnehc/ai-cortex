@@ -34,12 +34,10 @@ class RetirementTests(unittest.TestCase):
                 self.assertNotIn(f'/skills/{name}', (ROOT / path).read_text())
 
     def test_unrelated_capabilities_remain(self):
-        for name in ['eli5', 'ponytail', 'commit-work', 'publish-nats-message']:
+        for name in ['commit-work', 'publish-nats-message']:
             self.assertTrue((ROOT / 'skills' / name / 'SKILL.md').is_file(), name)
         notices = (ROOT / 'docs/references/THIRD_PARTY_NOTICES.md').read_text()
         self.assertIn('Copyright (c) 2026 Leonardo Flores', notices)
-        self.assertIn('## eli5', notices)
-        self.assertIn('## ponytail', notices)
 
 if __name__ == '__main__':
     unittest.main()

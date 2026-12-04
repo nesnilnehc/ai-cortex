@@ -600,7 +600,7 @@ class ProvenanceV2Tests(unittest.TestCase):
     def test_review_cli_names_actual_skill_without_attesting(self):
         # Covers: AIC-REQ-08#AC4.
         script = Path(__file__).with_name('skill-provenance.py')
-        result = subprocess.run(['python3', str(script), '--review', 'eli5'], capture_output=True, text=True)
+        result = subprocess.run(['python3', str(script), '--review', 'commit-work'], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('third_party_adapted', result.stdout)
         self.assertIn('Missing facts', result.stdout)

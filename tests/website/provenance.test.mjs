@@ -1,4 +1,4 @@
-// AIC-REQ-08: new catalogue members remain discoverable with usable bilingual guidance.
+// AIC-REQ-08: catalogue members remain discoverable with usable bilingual guidance.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,10 +7,10 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const read=path=>JSON.parse(readFileSync(new URL('../../website/explore/'+path,import.meta.url),'utf8'));
 // Covers: AIC-REQ-08#AC1.
-test('eli5 and ponytail are present exactly once in catalogue and both locales',async()=>{
+test('representative skills are present exactly once in the catalogue and both locales',async()=>{
  const metadata=read('skill-metadata.json'),classification=read('classification.json');
  const {findSkills}=await import('../../website/explore/workflow.mjs');
- for(const id of ['eli5','ponytail']){
+ for(const id of ['commit-work','publish-nats-message']){
   assert.ok(metadata.skills[id],`${id} metadata is missing`);
   assert.ok(metadata.groupOrder.includes(metadata.skills[id].owner));
   assert.equal(classification.groups.flatMap(g=>g.skillIds).filter(x=>x===id).length,1);
@@ -18,6 +18,20 @@ test('eli5 and ponytail are present exactly once in catalogue and both locales',
   const source=readFileSync(new URL(`../../skills/${id}/SKILL.md`,import.meta.url));
   assert.equal(metadata.skills[id].sourceHashes[`skills/${id}/SKILL.md`],createHash('sha256').update(source).digest('hex'));
   for(const lang of ['en','zh'])for(const field of ['name','purpose','when','provide','use','result'])assert.ok(read(`locales/${lang}.json`).skills[id]?.[field]?.trim(),`${id}/${lang}/${field}`);
+ }
+});
+
+test('recommended upstream skills are absent from the catalogue and search',async()=>{
+ const {findSkills}=await import('../../website/explore/workflow.mjs');
+ const {getToolGroups}=await import('../../website/explore/story-model.mjs');
+ for(const id of ['eli5','ponytail']){
+  assert.equal(Object.hasOwn(read('skill-metadata.json').skills,id),false,id);
+  assert.equal(Object.hasOwn(read('skill-provenance.json').skills,id),false,id);
+  for(const locale of ['en','zh']){
+   assert.equal(Object.hasOwn(read(`locales/${locale}.json`).skills,id),false,`${id}/${locale}`);
+  }
+  assert.equal(findSkills({query:id}).some(skill=>skill.id===id),false,id);
+  assert.equal(getToolGroups(id).some(group=>group.skills.some(skill=>skill.id===id)),false,id);
  }
 });
 
@@ -70,11 +84,10 @@ test('catalogue summary uses the current membership count',async()=>{
  for(const locale of ['en','zh'])assert.ok(getCopy(locale,'ca39d237326',[count]).includes(String(count)));
 });
 
-test('search dialogue groups cover the whole catalogue including both intakes',async()=>{
+test('search dialogue groups cover the whole current catalogue',async()=>{
  const {getToolGroups}=await import('../../website/explore/story-model.mjs');
  const expected=Object.keys(read('skill-metadata.json').skills).sort();
  assert.deepEqual(getToolGroups().flatMap(g=>g.skills.map(s=>s.id)).sort(),expected);
- for(const id of ['eli5','ponytail'])assert.ok(getToolGroups(id).some(g=>g.skills.some(s=>s.id===id)));
 });
 
 test('catalogue loading supplies a bounded cancellation signal',async()=>{
