@@ -13,7 +13,7 @@ A missing document or metric is a first action only when it affects the current 
 
 ## What the user gets
 
-The default reply helps someone returning after a long time away get oriented. The first part explains what the project is for and where the relevant work stands. The second explains why now, shows up to three actions that can start, and says what result will show each is done. A focused reply gives the background needed for that work. Key sources sit beside the conclusions they support.
+The default reply opens with the core conclusion: what to do first and why, what input is needed, why there is no eligible recommendation in scope, or what has been verified complete. It then gives returning readers the relevant project context, shows up to three actions that can start, and says what result will show each is done. A focused reply gives the background needed for that work. Key sources sit beside the conclusions they support.
 
 Reply with a displayed number or action name to get the handoff. Say “Show the evidence” or ask about a particular option to see how the recommendation was reached. Ask for the queue to see more eligible actions.
 

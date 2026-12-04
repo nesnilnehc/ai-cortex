@@ -12,6 +12,8 @@ Examples 1-6 illustrate detailed project-wide reports. Example 14 shows the defa
 
 #### Next-step suggestions
 
+> **Define the strategic goals first.** The project needs them to decide which roadmap work advances its mission.
+>
 > **Situation**: mission and vision exist, the strategic-goals document is missing
 > **Core tension**: roadmap nodes exist but trace back to no goal, so the governance traversal cannot start
 
@@ -54,6 +56,8 @@ Examples 1-6 illustrate detailed project-wide reports. Example 14 shows the defa
 
 #### Next-step suggestions
 
+> **Establish the documentation norms first.** The project requires them to locate its governance records.
+>
 > **Situation**: a new project, the documentation norms file is missing
 > **Core tension**: the project makes its artifact norms a prerequisite, and no existing evidence can safely resolve governance targets before that convention is recorded
 > **Decision state**: `actionable`
@@ -101,6 +105,8 @@ Examples 1-6 illustrate detailed project-wide reports. Example 14 shows the defa
 
 #### Next-step suggestions
 
+> **Break the remaining design into tasks.** The design is ready, and the task list is what execution needs next.
+>
 > **Situation**: goal A is in progress, design D1b is ready for task breakdown
 > **Core tension**: D1a is finished and D1b has no tasks, so the execution layer cannot move
 
@@ -146,6 +152,8 @@ Examples 1-6 illustrate detailed project-wide reports. Example 14 shows the defa
 
 #### Next-step suggestions
 
+> **Assign roadmap items to Now, Next and Later.** The project uses those tiers to decide which work can enter the current plan.
+>
 > **Situation**: strategic goals exist, the roadmap is a flat list of nodes
 > **Core tension**: with no Now/Next/Later tiers, the current execution focus cannot be determined
 
@@ -190,6 +198,8 @@ Examples 1-6 illustrate detailed project-wide reports. Example 14 shows the defa
 
 #### Next-step suggestions
 
+> **Start the independent requirement's design.** It can proceed while the other requirement waits for its external dependency.
+>
 > **Situation**: goal A is in progress; under N1, R1 is blocked by an external dependency
 > **Core tension**: waiting for R1 to unblock wastes the window, and R2 is independent and safe to advance in parallel
 
@@ -229,7 +239,7 @@ Examples 1-6 illustrate detailed project-wide reports. Example 14 shows the defa
 
 ---
 
-### Example 6: a strategic goal with status=approved whose acceptance is not met (the easiest misjudgment)
+### Example 6: an approved strategic goal whose acceptance is unverified
 
 **Scenario**: the user asks whether a finite goal can close. In `strategic-goals.md`, goal G1 has frontmatter `status: approved`, its acceptance criterion is "citation visibility ≥ 80% across two consecutive iterations", and there is no monitoring data. That missing measurement prevents the requested closure judgment. Under stage M5 (the milestone carrying G1) all 17 tasks are `pending`, the task breakdown is complete, and the designs/ADRs are in place. An independently authorized task can still be recommended separately.
 
@@ -242,7 +252,9 @@ Examples 1-6 illustrate detailed project-wide reports. Example 14 shows the defa
 
 #### Next-step suggestions
 
-> **Situation**: G1's acceptance is not met, citation visibility has no monitoring; every M5 task is waiting to start
+> **Set up citation-visibility monitoring first.** The closure decision needs measurements from two consecutive iterations.
+>
+> **Situation**: G1's acceptance is unverified because citation visibility has no monitoring; every M5 task is waiting to start
 > **Core tension**: the KPI data source is missing so acceptance cannot be verified; the tasks are governance-ready but waiting on development
 
 ---
@@ -307,11 +319,11 @@ Examples 1-6 illustrate detailed project-wide reports. Example 14 shows the defa
 
 **Output** (example):
 
-> **Decision state**: `actionable`
+> **Start with [the highest-priority independent action].** [Give the verified reason it comes first.]
 >
 > **Withdrawn suggestion.** The project already defines where requirements, designs, and integration contracts live. Revalidation removed the suggestion to create a general `specs/` directory. No session skip was recorded.
 >
-> **Do now**: [the highest-priority independent eligible action supported by the fresh scan]. Its prerequisites and dependencies were checked normally; no governance state was changed.
+> **Do now.** [Give the first step and its completion marker.]
 >
 > **Diagnostic basis**: the existing artifact norms and linked records establish the locations the project uses for its requirements, designs, and integration contracts.
 
@@ -362,6 +374,8 @@ When the owner replies “1,” resolve that position to “clarify the descript
 
 **Explicit limit variant**: the owner previously said “only inspect feedback intake” and has not revoked it. Keep that scope, report local `no_applicable_action` and offer broader inspection. Do not assert project completion. Only verified project-wide closure supports `complete`.
 
+**Example opening.** “There is no recommendation within feedback intake right now. The interview is paused, and the other available actions were skipped for this conversation.”
+
 ### Example 13: release waiting while independent work is ready
 
 **Synthetic scenario**: the release review, external-test notification, roadmap synchronization, commit and push are complete. The release record sets the earliest feedback closure at 2030-04-12 17:00 UTC. A bare invocation starts with the release and can expand if it finds no eligible release action. Closure still requires evidence at or after the recorded time.
@@ -403,9 +417,11 @@ Apply these variations to Example 13's evidence. Review the input → inspection
 
 **Example project-wide reply**
 
+> **Prepare the evidence for the July 12 review first.** The review will use download figures and feedback to decide what the project should do next.
+>
 > **Where things stand**
 >
-> The app helps field teams record site inspections. The first version is out, and the team is watching how people use it to decide whether to charge and what to improve next. That decision waits for the July 12 review. Start by preparing the evidence the review needs.
+> The app helps field teams record site inspections. The first version is out, and the team is watching how people use it to decide whether to charge and what to improve next. That decision waits for the July 12 review.
 >
 > **Do now**
 >
@@ -420,6 +436,10 @@ Apply these variations to Example 13's evidence. Review the input → inspection
 > - **Paused or later.** Two enhancements remain paused. Support for another platform and identifier cleanup are listed for later consideration.
 
 In a live reply, link the release record and roadmap beside the overview conclusions they support. Keep the candidate keys and goal table in the detailed basis. Include the structured state and routing evidence when an automation caller needs them.
+
+**Waiting variant.** If the evidence is ready and progress on the monetization decision depends on the review, open with “The monetization decision is waiting for the July 12 review. The review evidence is ready, and the team needs the remaining observation period to finish.” Keep that scope clear if independent actions are available elsewhere.
+
+**Missing-evidence variant.** If the owner asks whether the native workflow implementation can start, the review is verified and the scope approval record is unavailable, open with “Where is the approval for the first-release scope recorded? That approval determines whether implementation can start.”
 
 **Returning reader variants.** If the reader says they last checked before the public launch, the overview explains that the first version is now out and people are trying it, which is why the team has evidence to gather for the July 12 review. With no known checkpoint, the overview simply states the current release and review status. An immediate follow-up about the second option can start with why the privacy check is ready during the wait.
 

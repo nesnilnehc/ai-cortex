@@ -1697,14 +1697,14 @@
     },
     "plan-next": {
       "classification": "native",
-      "version": "17.2.1",
+      "version": "17.2.2",
       "reviewed_files": {
-        "README.md": "fe891e2a06cef14859874bcc8383c50437091a1480c6fc898d54bc8bdaff966e",
-        "SKILL.md": "4527ae21479bee0b0ad0bbc61e1a0fc3937ec002c212cfcc7b445555038cc8c1",
+        "README.md": "d7674442336837df56070ab8f2a27b393f5bd1d4213b2fd41bd0054b2acfde09",
+        "SKILL.md": "d1886b345f4f3d0fd3481f87b95cde8373236586f58177ab9f569030e6ea64f3",
         "references/diagnosis.md": "f1ea1899bc6d103e7477941dfa07726b0dab133f730c6a6decc30cf9bcda9da0",
-        "references/examples.md": "63b5709722e241850a618d73f332e1de444c6919b3822d4bc6616220701640f7",
-        "references/output-guidance.md": "8a5fcd8e57c7d47bcd494f62dbf8b88ff1a7719b7fd0089dfe148bf366cb2564",
-        "references/self-check.md": "81ca5599ad3dee7662fb43235ea2f467b15dd2b6a836f68648fe608cd9a85f74"
+        "references/examples.md": "36213e537d967702dac1d85452077315a21680790a09bd65da9f018c71cd2192",
+        "references/output-guidance.md": "f3feb8d4d69826b55364d48bf24bdc3524098be2c6944da009e7b87ffe6ee9d6",
+        "references/self-check.md": "d141a5a247287f5f6fe9b2494164c636c1e76fd5aec633d7a002146da42da698"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/plan-next.json": "69f9af99a5bd37be757d2c5d5d12d82b29b76fd36564cb64ea5938cae5026f0e"
@@ -1715,7 +1715,7 @@
           "path": "experiments/skill-provenance/evidence/plan-next.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/plan-next-17-2-1-20261123.json"
+          "path": "experiments/skill-provenance/confirmations/plan-next-17-2-2-20261204.json"
         }
       ],
       "creation": {
@@ -1724,16 +1724,16 @@
       },
       "decision": {
         "maintainer": "AI Cortex repository maintainer",
-        "confirmed_at": "2026-11-23",
+        "confirmed_at": "2026-12-04",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed the reviewed plan-next 17.2.1 files as an AI Cortex original, with no third-party creative references in this revision. The revision helps returning project owners regain context, choose the next action, and request the evidence behind the displayed choices.",
+        "rationale": "The maintainer confirmed the reviewed plan-next 17.2.2 files as an AI Cortex original. The revision leads with the recommendation, needed input, reason for having no eligible action, or verified completion before providing project context.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/plan-next-17-2-1-20261123.json"
+            "path": "experiments/skill-provenance/confirmations/plan-next-17-2-2-20261204.json"
           }
         ],
-        "subject_digest": "2671bfeb125ff1ba77780ec6384eabd5443fc1a08251dfa9226081201dcd364d"
+        "subject_digest": "f13e958ab71f2b0c57b129973a81247cdcc2cc2bd651d2add55b0f24cdd41353"
       }
     },
     "policy-research": {

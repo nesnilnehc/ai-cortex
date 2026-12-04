@@ -1,7 +1,7 @@
 ---
 name: plan-next
 description: Recommend next actions from the current problem, prior decisions and project evidence. Compare options, prepare a focused skill handoff, and inspect independent project work when the current focus has no eligible action.
-version: 17.2.1
+version: 17.2.2
 license: MIT
 ---
 
@@ -190,7 +190,7 @@ These annotations describe a finding's scope and severity. Apply the ordering ru
 
 #### 3.3 Output format selection
 
-Write the default conversational reply for someone returning after a long time away from the project. Give them two usable parts in the same reply: where the project stands and what to do next. The first restores their bearings; the second explains why the action follows, how to start and what result to look for. Link the key evidence near the claims it supports, and expand the evidence and reasoning when the reader asks or a material conflict needs explaining. Give up to three eligible actions under **Do now** and make multiple actions selectable by number. Keep focused replies within the inspected scope. Follow the [output guidance](references/output-guidance.md) for the conversational reply, caller output and handoffs.
+Open the conversational reply with the conclusion that answers the user's question. Name the first recommended action and why it matters now, the missing input, the reason no action is eligible in scope, or what was verified complete. Then give returning readers the context they need and explain how to act and what result to look for. Link the key evidence near the claims it supports, and expand the reasoning on request or when a material conflict needs explaining. Give up to three eligible actions under **Do now** and make multiple actions selectable by number. Follow the [output guidance](references/output-guidance.md) for conversational replies, caller output and handoffs.
 
 ---
 

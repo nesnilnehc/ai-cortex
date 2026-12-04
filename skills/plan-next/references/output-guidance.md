@@ -2,13 +2,20 @@
 
 ## 3.3 Help the user choose
 
-Write for someone returning to the project after a long absence. Give them the first two layers in the default reply, with the key evidence beside the conclusion it supports. Expand the third layer when the reader asks or when evidence conflicts in a way that could change the choice. Use as much explanation as the reader needs to follow the reasoning.
+Put the core conclusion in the first paragraph, before project background, the action list or detailed evidence. Base it on the [decision state](diagnosis.md#201-decision-state) and the scope inspected.
 
-1. **Where things stand.** In plain language, say what the project helps people do, which outcome the current work serves, and what has been verified or is still open. If the reader's last known checkpoint is established, explain the changes from that checkpoint that matter now. Otherwise give the latest verified state and dates that help locate it. Distinguish work merely recorded or implemented from work tested or released when that affects the choice. Close the overview with the first recommendation, the reason work must wait and who or what can unblock it, or the verified conclusion that work is complete.
+- When work can start, name the first recommended action and give its main reason. For equally suitable choices, say what the choice depends on.
+- When missing or conflicting evidence changes the safe next step, ask the focused question that would resolve it.
+- When no action is eligible in scope, say why. Name the prerequisite, wait condition, pause or exclusion that accounts for the result. Identify who or what can resolve a blocker or wait when known.
+- When the evidence establishes completion, say what is complete and give its scope.
+
+A short reply can continue directly from the opening into the details.
+
+1. **Where things stand.** Give a returning reader enough context to understand the opening. In plain language, say what the project helps people do, which outcome the current work serves, and what has been verified or is still open. If the reader's last known checkpoint is established, explain the changes from that checkpoint that matter now. Otherwise give the latest verified state and dates that help locate it. Distinguish work merely recorded or implemented from work tested or released when that affects the choice.
 2. **Do now.** Explain how the current state leads to the recommended action. Show the first one to three eligible actions in order. For each, say how to start and what result would show it worked. When showing multiple actions, use selectable numbers for the actions and tell the reader they can reply with a number or action name. Explain why the first comes first, including what changes if the reader chooses another realistic path. For genuine ties, explain the trade-off and state that the order is for display. Name the skill or workflow when it helps the user start.
 3. **Evidence.** In the default reply, attach the few sources that establish the current state or explain the choice. State what they verified and disclose any gap or disagreement that could change the next step. On expansion, use [the diagnostic basis](#35-result-and-diagnostic-basis) to show what was checked, what the evidence establishes, and how it led to the recommendation.
 
-For a focused request, use the same reading order and give only the project context needed to understand the inspected work. A sole action can be a prose recommendation and counts as position 1. When no action is eligible, use the overview to explain the remaining condition. During a follow-up where the reader already has the overview, bring forward the context that changed or affects the choice. If more eligible actions exist beyond the display limit, tell the user they can ask to see the queue. When the user asks what to do in the next conversation, make the recommendation ready to copy with its target, source, completion marker and any stop point.
+For a focused request, use the same reading order and give only the project context needed to understand the inspected work. A sole action can be a prose recommendation and counts as position 1. Use the overview to explain a remaining condition when no action is eligible. On a follow-up, open with the answer to the new question, then give the context that changed or affects the choice. If more eligible actions exist beyond the display limit, tell the user they can ask to see the queue. When the user asks what to do in the next conversation, make the recommendation ready to copy with its target, source, completion marker and any stop point.
 
 Make the explanation understandable before the reader opens a source. Describe what someone is trying to do, what usually happens, and what changed or is in doubt. Connect that situation to the recommended step by saying what question it answers or what problem it resolves. Use a concrete example or a simple sequence when it helps the reader see that connection.
 
@@ -16,7 +23,9 @@ Say what to do first and what the reader would see if it works. If a detail chan
 
 For example, when a fix and test inputs are available but older records still need access:
 
-> **Where things stand.** The app lets teams agree on work in a conversation and turn it into a tracked task. The team is working on making the result of an approval visible. A fix for missing activity records is now in the main branch. The next step is to verify how the current version behaves when you approve again.
+> **First, verify that retrying an approval records what happened and creates only one task.** That check shows whether the fix works when saving the activity record fails.
+>
+> **Where things stand.** The app lets teams agree on work in a conversation and turn it into a tracked task. The team is working on making the result of an approval visible. A fix for missing activity records is now in the main branch.
 >
 > **Do now.** When you click “Create task,” the system creates the task and records what it did in the conversation. If the record is blank, you cannot tell whether the task already exists. Clicking again might create a duplicate. In the test environment, create a task while making the record save fail, then retry the same approval. The check passes when the conversation shows the record and the task list still contains exactly one new task.
 >
