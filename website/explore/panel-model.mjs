@@ -1,6 +1,6 @@
-import {dictionary} from './locale.mjs?v=orchestrate-ui-design-0-1-2-20261130';
-import {catalog} from './workflow.mjs?v=orchestrate-ui-design-0-1-2-20261130';
-import metadata from './skill-metadata.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
+import {dictionary} from './locale.mjs?v=plan-next-17-2-2-20261204';
+import {catalog} from './workflow.mjs?v=plan-next-17-2-2-20261204';
+import metadata from './skill-metadata.json?v=plan-next-17-2-2-20261204' with {type:'json'};
 export function getNodeDetails(id){
  if(!Object.hasOwn(dictionary.contexts,id))throw Error('Unknown node');
  const detail=structuredClone(dictionary.contexts[id]);

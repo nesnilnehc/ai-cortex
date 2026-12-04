@@ -1,6 +1,6 @@
-import metadata from './skill-metadata.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
-import {classification,relationships} from './relationship-model.mjs?v=orchestrate-ui-design-0-1-2-20261130';
-import {getGlobalTopicGraph} from './global-topic-graph.mjs?v=orchestrate-ui-design-0-1-2-20261130';
+import metadata from './skill-metadata.json?v=plan-next-17-2-2-20261204' with {type:'json'};
+import {classification,relationships} from './relationship-model.mjs?v=plan-next-17-2-2-20261204';
+import {getGlobalTopicGraph} from './global-topic-graph.mjs?v=plan-next-17-2-2-20261204';
 const relationIds=new Set([...relationships,...getGlobalTopicGraph().edges,...getGlobalTopicGraph().loops].map(e=>e.id));
 export function createExplorerState(initial={}){
  const state={view:'classification',selectedSkillId:null,selectedWorkId:null,selectedRelationId:null,detail:{open:false,target:null,mode:'usage'},lookup:{open:false,query:''},viewState:{classification:{expandedCategoryIds:[],scrollByRegion:{}},relations:{expandedTopicId:null,scrollByRegion:{},pan:{x:0,y:0}}}};

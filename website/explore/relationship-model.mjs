@@ -1,7 +1,7 @@
-import classificationData from './classification.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
-import rawEdges from './skill-edges.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
-import metadata from './skill-metadata.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
-import {dictionary} from './locale.mjs?v=orchestrate-ui-design-0-1-2-20261130';
+import classificationData from './classification.json?v=plan-next-17-2-2-20261204' with {type:'json'};
+import rawEdges from './skill-edges.json?v=plan-next-17-2-2-20261204' with {type:'json'};
+import metadata from './skill-metadata.json?v=plan-next-17-2-2-20261204' with {type:'json'};
+import {dictionary} from './locale.mjs?v=plan-next-17-2-2-20261204';
 export const classification=structuredClone(classificationData);
 export const relationships=rawEdges.map(e=>({...e,...dictionary.skillEdges[e.id]}));
 export function validateSequences(edges){

@@ -1,9 +1,9 @@
-import {getCallHierarchy} from './relationship-model.mjs?v=orchestrate-ui-design-0-1-2-20261130';
-import {catalog} from './workflow.mjs?v=orchestrate-ui-design-0-1-2-20261130';
-import {getNodeDetails,getNodeSkillSelection} from './panel-model.mjs?v=orchestrate-ui-design-0-1-2-20261130';
-import rawEdges from './skill-edges.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
-import metadata from './skill-metadata.json?v=orchestrate-ui-design-0-1-2-20261130' with {type:'json'};
-import {dictionary} from './locale.mjs?v=orchestrate-ui-design-0-1-2-20261130';
+import {getCallHierarchy} from './relationship-model.mjs?v=plan-next-17-2-2-20261204';
+import {catalog} from './workflow.mjs?v=plan-next-17-2-2-20261204';
+import {getNodeDetails,getNodeSkillSelection} from './panel-model.mjs?v=plan-next-17-2-2-20261204';
+import rawEdges from './skill-edges.json?v=plan-next-17-2-2-20261204' with {type:'json'};
+import metadata from './skill-metadata.json?v=plan-next-17-2-2-20261204' with {type:'json'};
+import {dictionary} from './locale.mjs?v=plan-next-17-2-2-20261204';
 const sourceEdges=rawEdges.map(edge=>({...edge,...dictionary.skillEdges[edge.id]}));
 const order=['direction','planning','research','design','quality','build','commit','foundation','collaboration'];
 const ids=new Set(catalog.map(skill=>skill.id));
