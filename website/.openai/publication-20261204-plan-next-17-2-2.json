@@ -868,5 +868,17 @@
   "website_tests": {
     "node_passed": 59,
     "python_passed": 19
-  }
+  },
+  "skillhub": [
+    {
+      "registry": "https://skillhub.recloud.com.cn",
+      "namespace": "mbs-pdc",
+      "slug": "plan-next",
+      "version": "17.2.2",
+      "detail_url": "https://skillhub.recloud.com.cn/space/mbs-pdc/plan-next",
+      "upload_status": "succeeded",
+      "visibility": "public",
+      "source_commit": "51e4e9849c794bfc17aba05d4476bcb01646044d"
+    }
+  ]
 }
