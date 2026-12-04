@@ -675,22 +675,6 @@
       "result": "Updated source records and required roadmap summaries. It does not change Now/Next/Later tiers or use task counts as completion proof.",
       "name": "update-roadmap"
     },
-    "eli5": {
-      "name": "eli5",
-      "purpose": "Explain an unfamiliar topic with pictures and plain words",
-      "when": "A topic needs a simple visual explanation for someone new to it.",
-      "provide": "The topic or question; the current conversation can provide context.",
-      "use": "Ask /eli5 followed by the topic, or request a simple picture explanation.",
-      "result": "An HTML explanation with large pictures and few words."
-    },
-    "ponytail": {
-      "name": "ponytail",
-      "purpose": "Apply a focused coding style that avoids unnecessary complexity",
-      "when": "You explicitly want the smallest change that completely solves a coding task.",
-      "provide": "The coding task and optional lite, full or ultra level.",
-      "use": "Invoke ponytail explicitly; it remains active until you request normal mode. Repository instructions and required validation still apply.",
-      "result": "A complete, focused change with a concise account of checks and remaining risks."
-    },
     "inspect-artifact-state": {
       "name": "inspect-artifact-state",
       "purpose": "Inspect artifacts and their recorded source revisions",
@@ -1400,8 +1384,6 @@
         "decontextualize-text",
         "publish-nats-message",
         "consume-nats-message",
-        "eli5",
-        "ponytail",
         "rename-session"
       ],
       "recommended": [
@@ -1899,8 +1881,6 @@
           "produce-video-from-presentation",
           "produce-video-from-script",
           "publish-nats-message",
-          "eli5",
-          "ponytail",
           "rename-session"
         ]
       }

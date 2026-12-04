@@ -17,14 +17,14 @@ for the four asset layers and the [website guide](website/README.md) for site ma
 
 ## 🧭 What's inside
 
-**82 skills** ([index](skills/INDEX.md)), **35 rules** ([index](rules/INDEX.md)), **21 specs** ([index](specs/INDEX.md)) and **1 protocol** ([index](protocols/INDEX.md)).
+**80 skills** ([index](skills/INDEX.md)), **35 rules** ([index](rules/INDEX.md)), **21 specs** ([index](specs/INDEX.md)) and **1 protocol** ([index](protocols/INDEX.md)).
 
 | Area | Count | Representative skills |
 | :--- | ---: | :--- |
 | **Governance & planning** | 22 | Deriving mission → vision → North Star → strategic goals → roadmap layer by layer; requirement clarification, delivery splitting, backlog scoring, dependency mapping, promotion and archival; `plan-next` diagnoses what to do next |
 | **Design & review** | 29 | UI design coordination, pre-coding artifact review and requirements repair, post-coding implementation alignment, and `orchestrate-code-review` across 8 languages, frameworks, libraries and seven engineering concerns |
-| **Engineering operations** | 12 | Commits, worktree delivery and integration, dependency upgrades, version notes, artifact delivery and inspection, test execution, local redeployment, and minimal coding changes with `ponytail` |
-| **Docs & assets** | 9 | Generating README, AGENTS.md and GitHub Actions; refining skill design; decontextualizing text; preparing presales responses; producing video from [presentations](skills/produce-video-from-presentation/SKILL.md) or [narration scripts](skills/produce-video-from-script/SKILL.md); `eli5` visual explainers |
+| **Engineering operations** | 11 | Commits, worktree delivery and integration, dependency upgrades, version notes, artifact delivery and inspection, test execution, and local redeployment |
+| **Docs & assets** | 8 | Generating README, AGENTS.md and GitHub Actions; refining skill design; decontextualizing text; preparing presales responses; producing video from [presentations](skills/produce-video-from-presentation/SKILL.md) or [narration scripts](skills/produce-video-from-script/SKILL.md) |
 | **Integration & ops** | 5 | NATS cross-team messaging, macOS Keychain credential management, agent test scaffolding and [current-session naming](skills/rename-session/SKILL.md) |
 | **Research & opportunity** | 5 | Open, policy, market and competitive research, and product opportunity analysis |
 
@@ -37,6 +37,8 @@ For open research, focused policy/market/competitive studies and product opportu
 For project adoption of requirement/design/task constraints and the post-coding engineering + functional repair loop, see [engineering quality governance](docs/guides/engineering-quality-governance.md).
 
 For an optional path from existing SDLC artifacts to adaptive agent execution, see [Start using adaptive engineering](docs/guides/agent-native-engineering-adoption.md).
+
+See [Recommended external skills](docs/references/recommended-external-skills.md) for optional skills maintained by their upstream projects.
 
 ### How this differs from similar libraries
 

@@ -258,7 +258,7 @@
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/commit-work.json": "93e7f69d9c50081722b47061064a18775d8e460de4bc558716765e03c9b812b8",
-        "docs/references/THIRD_PARTY_NOTICES.md": "3538ed60a33d583a5095feece6d83485dc97d02b817f48e797193e0b8c59bad3"
+        "docs/references/THIRD_PARTY_NOTICES.md": "2bc8a6140468f85151ad1cee28948a2f471da01699668da03049c962b01d07e9"
       },
       "sources": [
         {
@@ -275,21 +275,21 @@
           "path": "docs/references/THIRD_PARTY_NOTICES.md"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/commit-work-2026-11-01-retirement-cleanup.json"
+          "path": "experiments/skill-provenance/confirmations/commit-work-2-2-0-external-skill-retirement-20261204.json"
         }
       ],
       "decision": {
-        "maintainer": "Repository maintainer, explicit reply in chat 01a1803e-9883-7aa0-b887-8861238d233f",
-        "confirmed_at": "2026-11-01",
+        "maintainer": "Repository maintainer, explicit confirmation of the updated review subject",
+        "confirmed_at": "2026-12-04",
         "action": "confirmed",
         "classification": "third_party_adapted",
-        "rationale": "The maintainer explicitly confirmed both source-evidence updates: commit-work retains third-party-adapted classification after removing the retired notice paragraph; prepare-presales-response 1.0.1 retains native classification after removing retired release references. No commit, push or deployment was authorized.",
+        "rationale": "The maintainer confirmed that commit-work 2.2.0 retains its third-party-adapted classification after removal of the notices for two retired Skills. The commit-work package, upstream source and license notice are unchanged.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/commit-work-2026-11-01-retirement-cleanup.json"
+            "path": "experiments/skill-provenance/confirmations/commit-work-2-2-0-external-skill-retirement-20261204.json"
           }
         ],
-        "subject_digest": "3f9853b26b8ed023b7799d3bdcf2d98baffe7ffa812c525568006ebbe66d8116"
+        "subject_digest": "b22f39da9ca348e2df55ddb4a2fe2295626ef8310514aec987e232c1edd85081"
       }
     },
     "competitive-research": {
@@ -880,49 +880,6 @@
           }
         ],
         "subject_digest": "d57f4c3cd95dcd7570a7be04e215d1015d0142b60896011925aad7d62ce2be2d"
-      }
-    },
-    "eli5": {
-      "classification": "third_party_adapted",
-      "version": "1.0.0",
-      "reviewed_files": {
-        "LICENSE.upstream": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-        "SKILL.md": "6c8bf68dfaf76fa1dce70ef694288b8964189462712967db3dfffd3e3e466921"
-      },
-      "reviewed_evidence": {
-        "experiments/skill-provenance/evidence/eli5.json": "53c19907695f50ab0119aee442259847c7d274999933fc6837ce94c7a1bb9c63",
-        "skills/eli5/LICENSE.upstream": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-      },
-      "sources": [
-        {
-          "id": "skill:eli5",
-          "role": "copied_upstream",
-          "adaptation": "Added local version metadata and retained upstream license locally; Replaced host-specific argument substitution with conversation-based topic selection"
-        }
-      ],
-      "evidence": [
-        {
-          "path": "experiments/skill-provenance/evidence/eli5.json"
-        },
-        {
-          "path": "skills/eli5/LICENSE.upstream"
-        },
-        {
-          "path": "experiments/skill-provenance/confirmations/eli5.json"
-        }
-      ],
-      "decision": {
-        "maintainer": "Repository maintainer confirming in task 01a181c7-9cfa-7263-bbc8-2852ce982adc",
-        "confirmed_at": "2026-10-28",
-        "action": "confirmed",
-        "classification": "third_party_adapted",
-        "rationale": "The maintainer confirmed the recommended adapted classification and documented local changes to the pinned third-party source.",
-        "evidence": [
-          {
-            "path": "experiments/skill-provenance/confirmations/eli5.json"
-          }
-        ],
-        "subject_digest": "3c9fc2f88e45332ea97070477fae698b08469fb1cb66297bcad26a41d4a686aa"
       }
     },
     "establish-delivery-workflow": {
@@ -1771,53 +1728,6 @@
           }
         ],
         "subject_digest": "7094d9fb22b218c3cab7a4224b61e3d52255f01ce4a863b15be8fd8760c742c0"
-      }
-    },
-    "ponytail": {
-      "classification": "third_party_adapted",
-      "version": "1.0.2",
-      "reviewed_files": {
-        "LICENSE.upstream": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
-        "SKILL.md": "73d13c862d98055d23b4412ef398c8fb04f345db95f068c1b6150744ec56f771"
-      },
-      "reviewed_evidence": {
-        "experiments/skill-provenance/evidence/ponytail.json": "eb51b8d82e5859c58272a4452428134b8139638e9305af35220107085592a61f",
-        "skills/ponytail/LICENSE.upstream": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
-        "experiments/skill-provenance/evidence/ponytail-md060.json": "7cbc9c064d6444cbdbfbc1cc1b9fb5a1d3493b6d34bf5d6bba7934fb334af50a"
-      },
-      "sources": [
-        {
-          "id": "skill:ponytail",
-          "role": "copied_upstream",
-          "adaptation": "Added local version metadata and retained upstream license locally; Scoped activation to explicit invocation and clarified host precedence and standalone distribution; Formatted the Levels table delimiter for MD060 compact style"
-        }
-      ],
-      "evidence": [
-        {
-          "path": "experiments/skill-provenance/evidence/ponytail.json"
-        },
-        {
-          "path": "skills/ponytail/LICENSE.upstream"
-        },
-        {
-          "path": "experiments/skill-provenance/evidence/ponytail-md060.json"
-        },
-        {
-          "path": "experiments/skill-provenance/confirmations/ponytail-1-0-2-20261120.json"
-        }
-      ],
-      "decision": {
-        "maintainer": "Repository maintainer, explicitly confirmed in current task",
-        "confirmed_at": "2026-11-20",
-        "action": "confirmed",
-        "classification": "third_party_adapted",
-        "rationale": "The maintainer confirmed that aligning discovery with the existing explicit activation rule preserves the adapted third-party classification.",
-        "evidence": [
-          {
-            "path": "experiments/skill-provenance/confirmations/ponytail-1-0-2-20261120.json"
-          }
-        ],
-        "subject_digest": "f0ac897f759465906c9f08d62ce2f23ae0f1d5367ac249de5731eddd1d64a79f"
       }
     },
     "prepare-presales-response": {

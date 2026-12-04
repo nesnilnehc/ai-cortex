@@ -97,8 +97,6 @@
         "consume-nats-message",
         "decontextualize-text",
         "manage-secret",
-        "eli5",
-        "ponytail",
         "rename-session"
       ]
     },

@@ -675,22 +675,6 @@
       "result": "更新后的源记录和必要的路线图摘要；不调整 Now、Next、Later 层级，不把任务数当完成证明。",
       "name": "更新路线图"
     },
-    "eli5": {
-      "name": "图解讲明白",
-      "purpose": "用大图和简单文字解释陌生话题",
-      "when": "需要向刚接触这个话题的人作简单直观的解释。",
-      "provide": "要解释的话题或问题；也可以沿用当前对话上下文。",
-      "use": "输入 /eli5 和话题，或要求用简单图片解释。",
-      "result": "以大图和少量文字说明话题的 HTML 内容。"
-    },
-    "ponytail": {
-      "name": "简洁开发模式",
-      "purpose": "用满足任务的最小改动完成开发",
-      "when": "明确希望减少不必要的复杂度，同时完整解决编码任务。",
-      "provide": "编码任务，以及可选的 lite、full 或 ultra 级别。",
-      "use": "显式调用 ponytail；直到要求恢复正常模式前持续生效，仍遵循仓库约定和必要验证。",
-      "result": "范围明确、完成任务的改动，以及简洁的验证和风险说明。"
-    },
     "inspect-artifact-state": {
       "name": "检查制品现状",
       "purpose": "检查制品现状及其记录的源码版本",
@@ -1400,8 +1384,6 @@
         "decontextualize-text",
         "publish-nats-message",
         "consume-nats-message",
-        "eli5",
-        "ponytail",
         "rename-session"
       ],
       "recommended": [
@@ -1899,8 +1881,6 @@
           "produce-video-from-presentation",
           "produce-video-from-script",
           "publish-nats-message",
-          "eli5",
-          "ponytail",
           "rename-session"
         ]
       }

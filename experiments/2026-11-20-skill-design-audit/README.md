@@ -163,8 +163,8 @@ and [Agent Skills best practices](https://agentskills.io/skill-creation/best-pra
 | --- | --- | --- |
 | [consume-nats-message](../../skills/consume-nats-message/SKILL.md) | Retain | Drain pending messages through discovered NATS operations and report message handling outcomes. |
 | [decontextualize-text](../../skills/decontextualize-text/SKILL.md) | Retain | Remove private or organization-specific references while preserving usable meaning. |
-| [eli5](../../skills/eli5/SKILL.md) | Retain | Produce a simple visual explanation for the selected subject and audience. |
-| [ponytail](../../skills/ponytail/SKILL.md) | Earlier patch 1.0.2 verified | Apply an explicitly requested minimal-change mode. The earlier patch aligned discovery with activation. |
+| [eli5](https://github.com/nesnilnehc/ai-cortex/blob/d2cfa45f737056f7567c8b587f62efa87b6bbf79/skills/eli5/SKILL.md) | Retain | Produce a simple visual explanation for the selected subject and audience. |
+| [ponytail](https://github.com/nesnilnehc/ai-cortex/blob/d2cfa45f737056f7567c8b587f62efa87b6bbf79/skills/ponytail/SKILL.md) | Earlier patch 1.0.2 verified | Apply an explicitly requested minimal-change mode. The earlier patch aligned discovery with activation. |
 | [prepare-presales-response](../../skills/prepare-presales-response/SKILL.md) | Retain | Prepare evidence-backed responses and scoped files without taking on product or contractual authority. |
 | [produce-presentation-video](https://github.com/nesnilnehc/ai-cortex/blob/705691a6ae50b33b47c72a090dfdbd52bd704593/skills/produce-presentation-video/SKILL.md) | Retain | Deliver or repair a verified narrated video. Tool, provider and production details have their own loading points. |
 | [publish-nats-message](../../skills/publish-nats-message/SKILL.md) | Retain | Send a message under the producer contract and report the outcome or acknowledgement. |

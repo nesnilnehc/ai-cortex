@@ -1,0 +1,13 @@
+{
+  "maintainer": "Repository maintainer, explicit confirmation of the updated review subject",
+  "confirmed_at": "2026-12-04",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "The maintainer confirmed that commit-work 2.2.0 retains its third-party-adapted classification after removal of the notices for two retired Skills. The commit-work package, upstream source and license notice are unchanged.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/commit-work-2-2-0-external-skill-retirement-20261204.json"
+    }
+  ],
+  "subject_digest": "b22f39da9ca348e2df55ddb4a2fe2295626ef8310514aec987e232c1edd85081"
+}

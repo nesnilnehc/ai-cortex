@@ -864,30 +864,6 @@
       },
       "entry": "public"
     },
-    "eli5": {
-      "id": "eli5",
-      "description": "Explain a topic like I'm a 5 year old. Use when the user types /eli5 <topic> or asks for a dead-simple picture explainer of how something works.",
-      "owner": "collaboration",
-      "sourcePaths": [
-        "skills/eli5/SKILL.md"
-      ],
-      "sourceHashes": {
-        "skills/eli5/SKILL.md": "6c8bf68dfaf76fa1dce70ef694288b8964189462712967db3dfffd3e3e466921"
-      },
-      "entry": "public"
-    },
-    "ponytail": {
-      "id": "ponytail",
-      "description": "Apply the smallest complete change and give a concise reply. Use when the user invokes Ponytail or explicitly asks for the simplest complete coding solution or an end to over-engineering. Levels: lite, full (default), ultra.",
-      "owner": "collaboration",
-      "sourcePaths": [
-        "skills/ponytail/SKILL.md"
-      ],
-      "sourceHashes": {
-        "skills/ponytail/SKILL.md": "73d13c862d98055d23b4412ef398c8fb04f345db95f068c1b6150744ec56f771"
-      },
-      "entry": "public"
-    },
     "inspect-artifact-state": {
       "id": "inspect-artifact-state",
       "description": "Inspect artifacts in npm, Maven, NuGet, Python indexes, OCI registries, or directories using bound repository/account access. Report versions, tags, integrity and recorded source commits read-only; expose source-association evidence and gaps when preparing later version or release-scope comparisons.",
