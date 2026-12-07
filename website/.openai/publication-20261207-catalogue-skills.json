@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-07",
+  "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
+  "site_version": 47,
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_8b96710654f081919f0aa6b2b1bf547e",
+  "deployment_id": "appgdep_6b1645c2724481918ed7f026e9a43afc",
+  "site_source_commit": "1a23a8c6ebac364a743b37d86c0c5d8c84bf50c8",
+  "deployment_status": "succeeded",
+  "deployment_method": "sites_native",
+  "verified_at": "2026-12-07T13:37:30+08:00",
+  "repository_source_revision": "a1943898ec0e39c82d8bd6c9c7bc970faea4c7aa",
+  "assets_revision": "e390d2c48e47288222306f46600d722b3d8ed470",
+  "cache_key": "skill-catalog-20261207",
+  "public_url": "https://ai-cortex.nesnilnehc.top/",
+  "catalogue_skill_count_per_language": 79,
+  "checked_files": 49,
+  "byte_identical_files": 45,
+  "pinned_github_files": 6,
+  "skills": [
+    {
+      "id": "rename-session",
+      "version": "0.2.0",
+      "classification": "third_party_adapted",
+      "source_url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/e390d2c48e47288222306f46600d722b3d8ed470/skills/rename-session/SKILL.md",
+      "confirmation_url": "https://github.com/nesnilnehc/ai-cortex/blob/e390d2c48e47288222306f46600d722b3d8ed470/experiments/skill-provenance/confirmations/rename-session-0-2-0-20261207.json",
+      "directories": [
+        "en",
+        "zh"
+      ]
+    },
+    {
+      "id": "inspect-artifact-state",
+      "version": "1.0.1",
+      "classification": "native",
+      "source_url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/e390d2c48e47288222306f46600d722b3d8ed470/skills/inspect-artifact-state/SKILL.md",
+      "confirmation_url": "https://github.com/nesnilnehc/ai-cortex/blob/e390d2c48e47288222306f46600d722b3d8ed470/experiments/skill-provenance/confirmations/inspect-artifact-state-1-0-1-20261207.json",
+      "directories": [
+        "en",
+        "zh"
+      ]
+    },
+    {
+      "id": "orchestrate-ui-design",
+      "version": "0.1.3",
+      "classification": "native",
+      "source_url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/e390d2c48e47288222306f46600d722b3d8ed470/skills/orchestrate-ui-design/SKILL.md",
+      "confirmation_url": "https://github.com/nesnilnehc/ai-cortex/blob/e390d2c48e47288222306f46600d722b3d8ed470/experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-3-20261207.json",
+      "directories": [
+        "en",
+        "zh"
+      ]
+    }
+  ],
+  "runtime_files": [
+    {
+      "path": "copy.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/copy.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "98066e27493b23ca013c617303fb09cf44f6a1f6c056e5fa043cf6969ff54b4d"
+    },
+    {
+      "path": "explore/assets/work-stories.png",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/assets/work-stories.png?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "1d155d745670022aee28542d2f638620a29a9b3c5398237f71f065848dc090f6"
+    },
+    {
+      "path": "explore/classification-view.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/classification-view.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "228213c2c2862783cd6c27bbe018d757467c3456b42d0dabc7d8f5100ff94434"
+    },
+    {
+      "path": "explore/classification.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/classification.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "f9e73f0109ad7a2caad17a9f170719a07a67d349a4e91a02e56d73fe51f2586c"
+    },
+    {
+      "path": "explore/dual.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/dual.css?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "e05daa97343318e9f2ca4930b34a0ab499bfaf7146252668ce37b0f5b4f0eb3b"
+    },
+    {
+      "path": "explore/explorer-host.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/explorer-host.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "9b10ecafea0f140b92fbbfcd317fd17221ce4e0f584bc3069e3b6bb4c30be08b"
+    },
+    {
+      "path": "explore/explorer-state.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/explorer-state.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "5a6338d9a40a5ed765bded1db16c0ea04f819b743ce12f48dda348dfdb12f574"
+    },
+    {
+      "path": "explore/global-topic-graph.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/global-topic-graph.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "d91d11ea3c8eafed91e3727351fa9a17f01f8d8c7260601cf7b503c41f98484f"
+    },
+    {
+      "path": "explore/index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/index.html?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": false,
+      "sha256": "364cad8418b2ffff046de20d6c02f85cdd06ae99ff4e2b8918f8e685f7741e44"
+    },
+    {
+      "path": "explore/legacy.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/legacy.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "75911c2f37e6eceaa41fc6f5252e6cdad51fd50def5ce7db4a5d228ddc9ab7c5"
+    },
+    {
+      "path": "explore/locale.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locale.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "991eb333ba5cb8e1b2f9afa34785aea0b6edc08240dac6212c423a6058d0994c"
+    },
+    {
+      "path": "explore/locales/en.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locales/en.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "9c610c3c3e0d38f62f1b65051e3e67ce36e40f47f921278570eef659f446e2fc"
+    },
+    {
+      "path": "explore/locales/zh.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locales/zh.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "9487537e15049fbb043348bf0ed579cba1c219b2b7638fb16cb3ff94d6e7d8c7"
+    },
+    {
+      "path": "explore/panel-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/panel-model.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "2817c9415fdaa96ec651a44517061b6df9fccc6cbde31e9c8b665a26bc242613"
+    },
+    {
+      "path": "explore/provenance.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/provenance.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "087ae986f86f2025c3afa8097243baed561f75ea756f3290424ce6741f3f9fb4"
+    },
+    {
+      "path": "explore/relations.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relations.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "f83b5b61ee63e40e85893f282a3aa3392fa80c2435cbf9c39c197dd8c056ae8e"
+    },
+    {
+      "path": "explore/relationship-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relationship-model.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "ca37d708a310474bbc496f13bb28cf675d3a302eb11b7889f1c08807f655b336"
+    },
+    {
+      "path": "explore/relationship-view.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relationship-view.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "8bbc0d2b2695013f61690664fcaa591d000b5089fce620b420828ac502986238"
+    },
+    {
+      "path": "explore/request-state.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/request-state.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "23f3c205ce4d62c482eb22a10780eae879ea50666f3d97aff2c4be7fe4f2e177"
+    },
+    {
+      "path": "explore/site-contract.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/site-contract.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "2b1e5f631a5c252ca422681a85c6d73b7e269271a66775784912ad7884778e2b"
+    },
+    {
+      "path": "explore/skill-edges.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-edges.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "3d2461e36440cac7ee713339fc2d9e53a7f1a40acdb6e233c7278518a724a37b"
+    },
+    {
+      "path": "explore/skill-graph.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-graph.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "034b4329ffac658ae3ccdf9481acb8c10d28522fbd9e88d7d139511e2eacd554"
+    },
+    {
+      "path": "explore/skill-guidance.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-guidance.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "fd62c73d589302c77763645fd954f5fe41e2e2a9debb0d9c33ac1915525ff032"
+    },
+    {
+      "path": "explore/skill-metadata.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-metadata.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "b69f120aee8cb94bbc69c2e729f30660062c18a1f4edaa4c3bc87bcb53610f33"
+    },
+    {
+      "path": "explore/skill-provenance.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-provenance.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "356fbfd28c56a369b805b6f84d310012268518c313bf9b126ca723379fec12c9"
+    },
+    {
+      "path": "explore/source-links.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/source-links.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "9467609fd7ed551aebd2a6c3f8b368ce3f3c66de2642d16c25373f27032b5e5d"
+    },
+    {
+      "path": "explore/source-manifest.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/source-manifest.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "870aa5710e741a611a528a0b11445c1fbbb84d1aec3763c043936b6944c69fae"
+    },
+    {
+      "path": "explore/story-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/story-model.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "35b485f7714ff35901da837a2f1e26108bac01274bf1db39d20c356ee2134075"
+    },
+    {
+      "path": "explore/story.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/story.css?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "7594fdb1130ebb5497cf062c977bb9f5c94371f5a07f2f65ac3aa2d46e2c1af6"
+    },
+    {
+      "path": "explore/support-scopes.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/support-scopes.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "bf72b80e5b02e4de210337850e34668cc4db18cd984fcc77b96d3336226bbcda"
+    },
+    {
+      "path": "explore/support-scopes.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/support-scopes.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "6cd6630b39a0d63d5f6cd6d4c749e76117562ef49af52b906992da5855a729b8"
+    },
+    {
+      "path": "explore/topic-edges.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-edges.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "99b622a4fa377bddb82544aea039a5e4d92413cd8d1cb2ccfb2b3b7e98a9f538"
+    },
+    {
+      "path": "explore/topic-map.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-map.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "a32337621921f6ce507cca308ce8a7ce305e9627ac79c8c4f7bc780c3f273301"
+    },
+    {
+      "path": "explore/topic-map.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-map.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "bee3621ec41b85138d4dd26fd421d4dad5c4fddc56a0042033ff4bf29708bc54"
+    },
+    {
+      "path": "explore/work-map.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/work-map.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "e7ebf92fa7894d0d51d78e199e161bc4169906807167ce5480f5600a3fe7b87a"
+    },
+    {
+      "path": "explore/workflow.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/workflow.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "4ab95eb8cd22b977729d72c202178018d759f61549b497ebcdc6614eabd6a7ce"
+    },
+    {
+      "path": "explore/workspace.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/workspace.css?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "d4175e2a71c4707eb53ef7af08c9f86670020cc874ce4dab663556fec5ef8d2a"
+    },
+    {
+      "path": "explore/zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/zh.html?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": false,
+      "sha256": "cc3fe287ee1fcbbc0835747ea8250ec94090b93c7de8e20560c2a8b3d236d3e2"
+    },
+    {
+      "path": "favicon.svg",
+      "url": "https://ai-cortex.nesnilnehc.top/favicon.svg?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "e3f057d1c807354a40e1c98fd390638666a8a244e4b8e81562e348efa147c02f"
+    },
+    {
+      "path": "index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/?lang=en",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": false,
+      "sha256": "ff0e46d7e5d03f6f063cc087d8f1da401de085cf76c0a65c5698d173a9ae410e"
+    },
+    {
+      "path": "language.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/language.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "f7bb46226f1703e103d45cc90c5c5a8c7565a359a38c4563a6fb13d0907c5102"
+    },
+    {
+      "path": "main.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/main.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "5e3ee777392cb41cdb96c1d7abbf7ae5bea9fe92bd835500b5562060485cf3f9"
+    },
+    {
+      "path": "robots.txt",
+      "url": "https://ai-cortex.nesnilnehc.top/robots.txt?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "2c3f391f9674a75b97ddc2e2142e18fd9d17d2755c9dfa261884aea06b995cc9"
+    },
+    {
+      "path": "site-navigation.json",
+      "url": "https://ai-cortex.nesnilnehc.top/site-navigation.json?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "684d0c2e2dc44e4c47d070e27d60eeba9916e731e7ad7b1a4c1c963279e842a6"
+    },
+    {
+      "path": "site-navigation.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/site-navigation.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "8c8e71bf5836fdeb867cd0c0b07b455fda3ac7416a489157300472d36d29ec51"
+    },
+    {
+      "path": "sitemap.xml",
+      "url": "https://ai-cortex.nesnilnehc.top/sitemap.xml?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "1f0245151e10eaca6d2e888a8fdc61a150b76346b8d958e74cf01a2ca8b93038"
+    },
+    {
+      "path": "styles.css",
+      "url": "https://ai-cortex.nesnilnehc.top/styles.css?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "78dc21fe4b5f649aacb99c812b3e2dee0a7617f9e11d8e8016d715dc447d90f3"
+    },
+    {
+      "path": "theme.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/theme.mjs?v=skill-catalog-20261207",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "df9b28f7c343ff4ea9f7ec83446b62692e0bd6ba47157fa78af5a7ca478f653f"
+    },
+    {
+      "path": "zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/zh?lang=zh",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": false,
+      "sha256": "8013dba9a8977d7511f4f774d9735e1bc2065a87b0f3bbf45800cca529944da2"
+    }
+  ]
+}

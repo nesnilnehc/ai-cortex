@@ -2,14 +2,24 @@
 
 ## Current publication
 
-Sites version 46 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Sites version 47 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment uses GitHub commit `a194389`. Both language editions list 79
+skills and link to `rename-session` 0.2.0 (third-party adapted),
+`inspect-artifact-state` 1.0.1 (native), and `orchestrate-ui-design` 0.1.3
+(native). Public HTTPS checks verified all 49 runtime files and six pinned
+GitHub files. See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20261207-catalogue-skills.json).
+
+## Prior publication of dependency upgrades for runtime services
+
+Sites version 46 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
 The ChatGPT web Site editor deployed GitHub commit `942e249` to the existing
 public Site. Both language editions list 79 skills and link to
 `upgrade-dependencies` 2.0.0. Its guidance covers read-only assessment,
 authorization before changing a deployed service, and checking service and data
 recovery before retrying. Public HTTPS checks verified 49 runtime files and four
 pinned GitHub files. SkillHub accepted the 2.0.0 upload to `mbs-pdc`.
-See the [deployment receipt](.openai/deployment.json) and
+See the
 [publication checks](.openai/publication-20261204-upgrade-dependencies-2-0-0.json).
 
 ## Prior publication of the external skill recommendations
