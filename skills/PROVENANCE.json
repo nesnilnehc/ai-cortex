@@ -124,13 +124,13 @@
     },
     "capture-work-items": {
       "classification": "native",
-      "version": "2.3.1",
+      "version": "3.0.0",
       "reviewed_files": {
-        "README.md": "dce4e58c92f54436b51de94fd186dbce36a4d696e3256a0d2b853afe085884e0",
-        "SKILL.md": "f0776b3e5f68f6dfaf30fa33d5aed40435e9bdd117622473e1446e42cec0e32a",
-        "references/bug-template.md": "19ca77d110e707e202db62dc90182970577edf494edebec1a4432f9dd11945a7",
-        "references/issue-template.md": "006710c979897fc94b7817e8525a2fe2d3d694207cadc3f49e9c9beef5ca9c7e",
-        "references/requirement-template.md": "486a8b0f4e23281810f611921839d1973b842ea055218e4c9272e4f601d8f624"
+        "README.md": "e3dbae3e1b6257c41251b340c2d3ff942ff1e50eaeebbd171642505c3f1d9822",
+        "SKILL.md": "3ce1c2f1e65ee55d95869ddc49e339c850b65ec180b673b3751f08b4704e940b",
+        "references/bug-template.md": "2b2e8486021f4747992cc0b652ee092d7677b69bb4de5ca3920026d8c44c0f7f",
+        "references/issue-template.md": "af46360311342d41decd59139ab75a3087f84e2934bae85a8436c38b9b000b40",
+        "references/requirement-template.md": "0a474d6699d82bc6eaa35a7ae551fc6233d036b2484ee1def86ab8ad178ad510"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/capture-work-items.json": "7abb54340d2a4f97ce2613e018c127f21671a35fab4494a54df0b3b817620afe"
@@ -141,7 +141,7 @@
           "path": "experiments/skill-provenance/evidence/capture-work-items.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/capture-work-items-2-3-1-20261120.json"
+          "path": "experiments/skill-provenance/confirmations/capture-work-items-3-0-0-20261207.json"
         }
       ],
       "creation": {
@@ -150,16 +150,16 @@
       },
       "decision": {
         "maintainer": "Repository maintainer, explicitly confirmed in current task",
-        "confirmed_at": "2026-11-20",
+        "confirmed_at": "2026-12-07",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed that extracting the existing work-item templates preserves repository authorship.",
+        "rationale": "The maintainer confirmed the reviewed revision and its distributed files as repository-original.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/capture-work-items-2-3-1-20261120.json"
+            "path": "experiments/skill-provenance/confirmations/capture-work-items-3-0-0-20261207.json"
           }
         ],
-        "subject_digest": "593d42eaf1a049f0b370018729b428c942bb278f59f9c06db61d8021e1a11b5c"
+        "subject_digest": "5404f72c98c368b8d8c066d1d89a1aa2c101ff4e90c1f8a2c5a68148d546ef20"
       }
     },
     "clarify-product-requirement": {
@@ -1259,10 +1259,10 @@
     },
     "map-item-dependencies": {
       "classification": "native",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "reviewed_files": {
         "README.md": "5dc565ac4929669dd2521ea75554c96868c72420392ef603ba3083d1887847d6",
-        "SKILL.md": "48acf45ebbd786b608d38c929169861544f49c797d81799df311b64e67cb7316"
+        "SKILL.md": "bca6c45a2d3520b0bef8f267d1c2659f0d88cd356614bfa186e5c08194845de6"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/map-item-dependencies.json": "28d5d66e151d8d5b18d63072fce91c5b1389faf26540a4b1a0f2b3e3eba4ef84"
@@ -1273,7 +1273,7 @@
           "path": "experiments/skill-provenance/evidence/map-item-dependencies.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/map-item-dependencies.json"
+          "path": "experiments/skill-provenance/confirmations/map-item-dependencies-1-3-1-20261207.json"
         }
       ],
       "creation": {
@@ -1281,17 +1281,17 @@
         "revision": "63d9b12f94ef0ce8f3c3d20fe91ffb1990522b9e"
       },
       "decision": {
-        "maintainer": "Repository maintainer confirming in task 01a181c7-9cfa-7263-bbc8-2852ce982adc",
-        "confirmed_at": "2026-10-28",
+        "maintainer": "Repository maintainer, explicitly confirmed in current task",
+        "confirmed_at": "2026-12-07",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed that this Skill was built in this repository without external creative reference; tool/API/command-use lookup alone is excluded.",
+        "rationale": "The maintainer confirmed the reviewed revision and its distributed files as repository-original.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/map-item-dependencies.json"
+            "path": "experiments/skill-provenance/confirmations/map-item-dependencies-1-3-1-20261207.json"
           }
         ],
-        "subject_digest": "7976bbae2e2d3f2a4a566901c0bcbc627198e830ba91da07686721f8592a3c2f"
+        "subject_digest": "d69656478193f4ee62019559d8084bff90e71fcaf91bc532eed40a55b8057ac9"
       }
     },
     "market-research": {
@@ -1487,11 +1487,11 @@
     },
     "orchestrate-roadmap-planning": {
       "classification": "native",
-      "version": "2.12.2",
+      "version": "3.0.0",
       "reviewed_files": {
-        "README.md": "7f4c2ca9ebfe6bece256e277969747a8c25c26ad85c873c7f80cfdde9c3d697f",
-        "SKILL.md": "e9fa1ccfb864ec76f8038e9fe5c9e2f78aba3c7769d5e66067df76e5449b007c",
-        "references/examples.md": "1d92490409e583e151c5fc3c7d5f49203c05b78ac8e63af28a7b6a5bd0da7aee"
+        "README.md": "93f5020280eb982c86632366c885967f208ab35e7cb33bc2b86f99c9e4de6a28",
+        "SKILL.md": "df2dbcf8ddfd40e5b8b3da311c380f1313e3edd09f8a4f8921379a335f06ff05",
+        "references/examples.md": "6e4b0bf2e14c0688d1784a47050b61c2f3c074334003bc4259694521503e3881"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/orchestrate-roadmap-planning.json": "2ceb9090ca2b7a85f30d5aa363be6f4ab70ed365387d5b35e7acdf506cf2d135"
@@ -1502,7 +1502,7 @@
           "path": "experiments/skill-provenance/evidence/orchestrate-roadmap-planning.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/orchestrate-roadmap-planning-2-12-2-20261120.json"
+          "path": "experiments/skill-provenance/confirmations/orchestrate-roadmap-planning-3-0-0-20261207.json"
         }
       ],
       "creation": {
@@ -1511,16 +1511,16 @@
       },
       "decision": {
         "maintainer": "Repository maintainer, explicitly confirmed in current task",
-        "confirmed_at": "2026-11-20",
+        "confirmed_at": "2026-12-07",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed repository authorship after clarifying the existing orchestration boundary and relocating worked routes.",
+        "rationale": "The maintainer confirmed the reviewed revision and its distributed files as repository-original.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/orchestrate-roadmap-planning-2-12-2-20261120.json"
+            "path": "experiments/skill-provenance/confirmations/orchestrate-roadmap-planning-3-0-0-20261207.json"
           }
         ],
-        "subject_digest": "947d45c5ed2ed8e5fa486e7cbd895ecedec51ead5c9c7d837e5a47c5ebf57574"
+        "subject_digest": "55c7cedf2a152354e7bf295ce990a6802174442a4482bfc3696fed11588e121f"
       }
     },
     "orchestrate-ui-design": {
@@ -1765,11 +1765,11 @@
     },
     "prioritize-backlog": {
       "classification": "native",
-      "version": "3.4.0",
+      "version": "3.5.0",
       "reviewed_files": {
-        "README.md": "2bc123c7da7033273fcccb6ff3cffccdd03f0e9de6ca160509e0246880fee8c5",
-        "SKILL.md": "2cd87e65e1c0cca3dc4549933ea61842c7bd0bcdb0925f3dda7f612fe322475c",
-        "references/four-frameworks.md": "0037e9118cbafb1abb8f7545af1583cf8a77ddb3dabe2ffbeeae7ef2509eca66"
+        "README.md": "879b6790b2cd2851ab9b7a83f11e558d66fc5c125059a826be9eb924f97154b7",
+        "SKILL.md": "9993c2cedda523d3201c67df96dbc64de6b1e13414976880377cdb06fe31e210",
+        "references/four-frameworks.md": "ff8a882bc089b34fcbcd34a1cedafcf6b39dca4175afe445eca448ea3f984682"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/prioritize-backlog.json": "f221f826e0c85b0750ac4d083e452256bbddaae731d2c170c3299efe3cda3b8c"
@@ -1780,7 +1780,7 @@
           "path": "experiments/skill-provenance/evidence/prioritize-backlog.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/prioritize-backlog.json"
+          "path": "experiments/skill-provenance/confirmations/prioritize-backlog-3-5-0-20261207.json"
         }
       ],
       "creation": {
@@ -1788,17 +1788,17 @@
         "revision": "369aabc6458a2f2729d47b0a522c9bafa1e7fd56"
       },
       "decision": {
-        "maintainer": "Repository maintainer confirming in task 01a181c7-9cfa-7263-bbc8-2852ce982adc",
-        "confirmed_at": "2026-10-28",
+        "maintainer": "Repository maintainer, explicitly confirmed in current task",
+        "confirmed_at": "2026-12-07",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed that this Skill was built in this repository without external creative reference; tool/API/command-use lookup alone is excluded.",
+        "rationale": "The maintainer confirmed the reviewed revision and its distributed files as repository-original.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/prioritize-backlog.json"
+            "path": "experiments/skill-provenance/confirmations/prioritize-backlog-3-5-0-20261207.json"
           }
         ],
-        "subject_digest": "25c55610769ddd823e56e5ee4067dde668daba35413f95480177f76bd8a7a7a3"
+        "subject_digest": "ea72b32b35ac26a648f8fcac46a410ea9e574b63a30ca10739c174d66c087590"
       }
     },
     "produce-video-from-presentation": {
@@ -1944,10 +1944,10 @@
     },
     "promote-roadmap-items": {
       "classification": "native",
-      "version": "4.0.0",
+      "version": "5.0.0",
       "reviewed_files": {
-        "README.md": "f1d193a1baf28fc7d5c587110043738245155dd0b1d97cd093ec852ed2234b98",
-        "SKILL.md": "1a7bb76d9e37a1bad8d7ceeb9011a4b50aa31304dae77d0aedfee6d25e479e31"
+        "README.md": "f187f28339dde097ff1e7e95cea9fdf75ed04b4619c9bcf4910c8775753894a2",
+        "SKILL.md": "6bb387761eaefd5907be71a713e31f0a4e87dd161033051f09637479703dd119"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/promote-roadmap-items.json": "b3951a8780ead87a606bcad8179dc8d51d672bc88cd0aeda4239eb16185db7a1"
@@ -1958,7 +1958,7 @@
           "path": "experiments/skill-provenance/evidence/promote-roadmap-items.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/promote-roadmap-items-4-0-0-20261113.json"
+          "path": "experiments/skill-provenance/confirmations/promote-roadmap-items-5-0-0-20261207.json"
         }
       ],
       "creation": {
@@ -1966,17 +1966,17 @@
         "revision": "369aabc6458a2f2729d47b0a522c9bafa1e7fd56"
       },
       "decision": {
-        "maintainer": "Repository maintainer, explicit confirmation in the roadmap closeout chat",
-        "confirmed_at": "2026-11-13",
+        "maintainer": "Repository maintainer, explicitly confirmed in current task",
+        "confirmed_at": "2026-12-07",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed the current reviewed promote-roadmap-items 4.0.0 remains an AI Cortex original.",
+        "rationale": "The maintainer confirmed the reviewed revision and its distributed files as repository-original.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/promote-roadmap-items-4-0-0-20261113.json"
+            "path": "experiments/skill-provenance/confirmations/promote-roadmap-items-5-0-0-20261207.json"
           }
         ],
-        "subject_digest": "a95786562ebf12b026993183851e98b7f792a706d376cda82c7cf7fbabd8eb15"
+        "subject_digest": "c9d2eb7fbdc7ff1e066ca817bce48986fae8c622c1fec3f354f75f302f49201c"
       }
     },
     "publish-nats-message": {

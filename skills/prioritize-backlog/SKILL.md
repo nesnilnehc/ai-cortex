@@ -1,7 +1,7 @@
 ---
 name: prioritize-backlog
 description: Apply a project's priority policy to unresolved backlog items, or explicitly reassess a batch using RICE, WSJF, MoSCoW and ICE; preserve settled decisions unless replacement is requested.
-version: 3.4.0
+version: 3.5.0
 license: MIT
 ---
 
@@ -33,11 +33,13 @@ business policy. Do not run full reassessment merely because promotion needs pri
 
 ## Procedure
 
-1. Read project norms, strategic goals, policy, item sources and current priority
-   decisions. Choose the mode from the request and evidence. Extract facts before
-   asking; ask only for unresolved policy mappings, required comparison inputs or
-   a business decision. If no policy exists, offer framework assessment; do not
-   manufacture project policy from the scoring defaults.
+1. Read project norms, policy, item sources and current priority decisions. Use
+   available strategic goal evidence when a policy condition or framework calls for
+   it. Apply supported policy conditions even when goal evidence is missing. Leave
+   only decisions that depend on the missing evidence unresolved. If no policy
+   exists, offer framework assessment and keep its scoring defaults scoped to that
+   assessment. Ask only for missing evidence or decisions needed to settle the
+   requested priorities.
 2. Detect the project's declared backlog path and layout. Supported layouts, in
    fallback order, are a directory of item frontmatter (`multi-file`), a single
    file with an `items` YAML array (`yaml-list`), H2 entries followed by YAML blocks
@@ -52,12 +54,10 @@ business policy. Do not run full reassessment merely because promotion needs pri
    policy reference and exceptions. Unknown conditions remain unresolved. A single
    item may receive a policy priority without a comparison batch.
 4. In framework modes, load [four-framework assessment](references/four-frameworks.md)
-   and compare the selected batch using all four methods. For a single item,
-   explain the comparison limitation and ask whether to continue; do not block
-   valid policy application. Show every result and evidence gap, never a weighted
-   average. With missing numeric inputs, report cannot score and obtain evidence
-   rather than calculating invented scores. A gap of two or more levels needs a
-   user decision; a smaller gap yields a provisional RICE suggestion.
+   and assess the selected batch with all four methods. For a single item, explain
+   the comparison limitation and ask whether to continue. Report each method's
+   result or the evidence missing to score it, and apply the comparison rule in
+   the reference to the supported results.
 5. Present a result table with item, old priority, policy or framework basis,
    proposed priority, conflict/unknown and rationale. The user settles material
    trade-offs. Existing authorization or an explicit deterministic project policy
@@ -65,8 +65,9 @@ business policy. Do not run full reassessment merely because promotion needs pri
 6. Write only settled decisions in the detected layout. Preserve source approval
    and execution. Record `priority_decision` with `final`, `previous`, `rationale`,
    `decided_by` (user/auto), `decided_at`, and `mode`. Policy mode adds `policy_ref`;
-   framework modes add `frameworks` (rice/wsjf/moscow/ice results). An upward
-   override of the framework consensus also carries `strategic_override`.
+   framework modes add `frameworks` with the supported results. Record any reason
+   a method was unscorable in the decision rationale. An upward override of an
+   established framework consensus also carries `strategic_override`.
    Auto denotes deterministic authorized application, not invented business judgment.
    Multi-file uses frontmatter; yaml-list uses the matching array entry; h2-yaml
    uses its block; table uses the Priority cell and a linked Priority Decisions
@@ -96,12 +97,12 @@ membership or date changes are made. Missing source facts are explicit limitatio
 
 ## Examples
 
-- A project ranks active-customer blockers P0 and sales requests P2. One new
-  customer blocker receives P0 under that policy; settled items are unchanged.
+- A project has no strategic goal source. Its policy ranks active-customer blockers
+  P0. One new confirmed customer blocker receives P0 under that policy.
 - A user requests complete reassessment after a strategy change. Compare all
   non-declined items afresh, expose policy conflicts and retain overwritten values.
-- A project has no policy and sparse intake. Offer framework comparison, identify
-  missing Reach/Effort evidence and leave unsupported results unresolved.
+- A project has no policy and no evidence of impact on a strategic goal. Report ICE
+  as unscorable and compare the supported results from the other methods.
 
 ## Filled deliverable example
 

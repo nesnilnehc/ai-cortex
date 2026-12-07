@@ -1,0 +1,13 @@
+{
+  "maintainer": "Repository maintainer, explicitly confirmed in current task",
+  "confirmed_at": "2026-12-07",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "The maintainer confirmed the reviewed revision and its distributed files as repository-original.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/prioritize-backlog-3-5-0-20261207.json"
+    }
+  ],
+  "subject_digest": "ea72b32b35ac26a648f8fcac46a410ea9e574b63a30ca10739c174d66c087590"
+}

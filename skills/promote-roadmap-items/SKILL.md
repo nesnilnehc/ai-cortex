@@ -1,7 +1,7 @@
 ---
 name: promote-roadmap-items
 description: Promote prioritized requirements and defects into Now/Next/Later using settled project priorities and dependency readiness; preserve version membership and timing commitments.
-version: 4.0.0
+version: 5.0.0
 license: MIT
 ---
 
@@ -9,7 +9,7 @@ license: MIT
 
 ## Purpose
 
-Promote priority-set backlog items into the roadmap's Now / Next / Later slots in priority order, with strategic-goal traceability and prerequisite checks. Policy-based priorities are valid; numeric scores are not required. This is the supporting skill for the **roadmap planning ceremony**, and it is event-driven.
+Promote priority-set backlog items into the roadmap's Now / Next / Later slots using settled priorities and prerequisite checks. Include verified strategic goal links when available. This skill runs on demand or after a relevant planning change.
 
 ---
 
@@ -21,12 +21,12 @@ Promote priority-set backlog items into the roadmap's Now / Next / Later slots i
 
 1. ✅ Backlog items with a priority set were read (unset ones skipped)
 2. ✅ Current items and eligible backlog items were compared in priority order
-3. ✅ Promotion candidates carry priority, strategic_goal, dependency readiness, and a reason for their proposed tier
+3. ✅ Promotion candidates carry priority, dependency readiness, a reason for their proposed tier, and any verified strategic goal link
 4. ✅ The user confirmed every promotion / demotion decision
 5. ✅ roadmap.md and each item's project-defined planning fields were updated without changing approval status
 6. ✅ A priority-ordered tier report was emitted with reasons for held or deferred items
 
-**Acceptance test**: after promotion, can a reader see straight from roadmap.md which strategic_goal each Now item came from and what its priority is?
+**Acceptance test**: can a reader trace each tier decision to its priority and readiness evidence and see which decisions still need evidence?
 
 ---
 
@@ -46,7 +46,7 @@ Promote priority-set backlog items into the roadmap's Now / Next / Later slots i
 - Task breakdown (the AgentFabric runtime takes it)
 - Requirement capture (`capture-work-items`)
 
-**Handoff point**: promoted Now-tier items go into `capture-work-items` as needed, and the AgentFabric runtime then carries out design / task breakdown / execution.
+**Handoff point**: pass existing Now-tier records to the runtime for the next authorized design, task breakdown or execution step.
 
 ---
 
@@ -65,13 +65,12 @@ Promote priority-set backlog items into the roadmap's Now / Next / Later slots i
 
 1. Read `docs/process-management/roadmap.md` (the current Now / Next / Later state) and [roadmap-quality](../../rules/roadmap-quality.md) for row presentation and source status mapping
 2. Read requirement and defect records in the backlog and select the items whose `priority` is set (not unset) **and whose `status` is not `declined`** — `declined` is the terminal state for never doing it, written by `prioritize-backlog`, and it takes no part in promotion
-3. Read `docs/project-overview/strategic-goals.md` (the list of strategic goals)
-4. Read each item's current tier, priority rationale, and prerequisite state
+3. Read each item's current tier, priority rationale, and prerequisite state
+4. For strategic goal references, use the project-declared source or `docs/project-overview/strategic-goals.md` when available
 
 **halt conditions**:
 
 - roadmap.md does not exist → suggest running `define-roadmap` first
-- strategic-goals.md does not exist → suggest running `design-strategic-goals` first
 - eligible records exist but every one is `priority: unset` → suggest running `prioritize-backlog` first
 - no eligible records exist → emit an empty candidate report; do not request scoring or fabricate items
 
@@ -82,7 +81,7 @@ capacity, approval and pause decisions; no default quota is introduced.
 
 ### Stage 1: compare the current priority order
 
-Combine current roadmap items with eligible backlog items and compare them across all strategic goals by `priority` (P0 > P1 > P2 > P3). Goal mapping provides traceability, not a separate promotion queue or quota.
+Combine current roadmap items with eligible backlog items and compare them by `priority` (P0 > P1 > P2 > P3), regardless of goal grouping.
 
 For equal priorities, consume settled source-backed precedence under the project
 policy. Preserve existing order when no such decision changes it. Genuine ties may
@@ -104,12 +103,17 @@ The dependency check reads each item's frontmatter `depends_on` (registered by `
 | a dependency is needed only later and sources establish independent work now | may enter Now for that work; record the later need-by condition without claiming it resolved |
 | field missing (never checked) | do not wave it through silently. Prompt for a `map-item-dependencies` run first; when the user insists on continuing, mark it "dependencies unchecked" in the candidate table and leave the risk with the user |
 
-Generate candidates across goals in priority order. Apply the default tier mapping,
+Generate candidates in priority order. Apply the default tier mapping,
 next-step prerequisite checks under the [Spec](../../specs/roadmap-modeling.md#prerequisite-readiness),
 and declared project criteria. Keep a P0/P1 item whose next step cannot start in
 Next and explain the condition; do not lower its priority to justify the deferral.
 Unknown evidence remains unchecked, never assumed blocked or ready. Retain existing
 execution facts; a proposed deferral is a placement decision, not proof work stopped.
+
+Show a verified goal link when available. If the goal source or mapping is unavailable,
+mark the association unverified and continue with supported decisions. If a declared
+project criterion or the requested decision requires that evidence, hold only the
+affected decision at its current placement and state what evidence would resolve it.
 
 Emit the candidate table:
 
@@ -120,6 +124,7 @@ Emit the candidate table:
 | --- | --- | --- | --- | --- | --- |
 | Goal 1 | #42 payment optimization | P0 | Checked, none | Later → Now | Highest priority, ready |
 | Goal 3 | #17 auth refactor | P1 | Blocked by #12 | Backlog → Next | Prerequisite unresolved |
+| Unverified | #23 export timeout fix | P1 | Checked, none | Backlog → Now | Priority and readiness support placement |
 ```
 
 ### Stage 3: demotion / deferral decisions
@@ -161,13 +166,14 @@ For each confirmed decision:
 
 - Counts promoted / demoted / held
 - Priority-ordered items by tier, with reasons for held or deferred items
-- The suggested next step (`capture-work-items` for the newly promoted Now items, for example)
+- Missing strategic evidence and any placement decisions that depend on it
+- The next authorized step for newly promoted items, with their existing source links
 
 ---
 
 ## Input and Output
 
-**Input**: roadmap.md + the backlog (priority set) + strategic-goals.md.
+**Inputs** are the roadmap, prioritized backlog and prerequisite evidence. Strategic goal evidence is used when available or when a specific decision requires it.
 
 **Output**: the decision table in chat + the roadmap.md update + the item frontmatter update (project-defined planning fields, if supported; approval status preserved).
 
@@ -209,13 +215,14 @@ For each confirmed decision:
 
 ## Self-Check
 
-- [ ] roadmap.md, the backlog and strategic-goals.md were read successfully
+- [ ] The roadmap and backlog were read, and available strategic goal evidence was checked
 - [ ] Only backlog items with `priority` set and `status` other than `declined` were handled
-- [ ] Current and candidate items were compared across goals in priority order
+- [ ] Current and candidate items were compared in priority order regardless of goal grouping
 - [ ] Promotion candidates were generated by priority order, stage criteria, and dependency readiness
 - [ ] Now-tier candidates passed the dependency check; items missing `depends_on` were told to run `map-item-dependencies` first, not waved through silently
 - [ ] Readiness distinguishes available next-step deliverables, verified parallel work with later conditions and unchecked evidence; same-level precedence follows policy decisions, not a new score
 - [ ] No default resource gate was imposed; explicit project decisions were preserved
+- [ ] Missing strategic evidence was reported, and only placement decisions that required it were held
 - [ ] Only requirement and defect rows were persisted, with separate approval and execution columns; fixed execution labels agree with sources and were not advanced by tier changes
 - [ ] The demotion suggestions weigh priority changes and prerequisite readiness
 - [ ] The user confirmed item by item; nothing was auto-approved
@@ -239,6 +246,10 @@ For each confirmed decision:
 5. Report the resulting priority order and confirmed changes.
 
 **Result**: both items enter Now without resource estimates or goal quotas.
+
+With no goal source, the same priority and readiness evidence supports these proposals.
+If the project requires a confirmed goal for #17, hold #17 at its current placement,
+report the missing link, and still present #42 for confirmation when its criteria are met.
 
 ### Example 2: a priority change causes demotion (edge case)
 

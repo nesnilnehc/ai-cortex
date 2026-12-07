@@ -1,7 +1,7 @@
 ---
 name: capture-work-items
 description: Capture requirements, bugs, or issues from free-form input into structured, persistent artifacts. Use when user wants to record a work item quickly without deep validation.
-version: 2.3.1
+version: 3.0.0
 license: MIT
 ---
 
@@ -22,13 +22,10 @@ Capture a requirement, bug, or issue from free-form input and turn it into a str
 1. ✅ **Type identified**: the work item is classified as a requirement, a bug, or an issue
 2. ✅ **Required fields complete**: every required field for that type is filled in from the user's input or grounded project evidence; ask when a field cannot be established
 3. ✅ **Status set**: the front-matter starts at `status: captured`
-4. ✅ **strategic_goal_id tagged**: `strategic_goal_id` is required on every work item and maps to one of the goals in the project's strategic-goals. Promotion preserves goal traceability while comparing items across goals in priority order
-5. ✅ **priority marked unset**: a new work item's frontmatter carries `priority: unset`, waiting for `prioritize-backlog` to apply project policy or assess priorities
-6. ✅ **Path detected**: the output path is chosen from the project's documentation structure (see Path Detection)
-7. ✅ **Artifact persisted**: the work item is written to the chosen path
-8. ✅ **Priority scoring suggested after a bulk capture**: at the end of a bulk capture, count the unscored backlog entries and suggest running `prioritize-backlog` (**never automatically**)
-
-**Acceptance test**: can a person or a downstream system read the artifact, understand the whole work item, and act on it without asking a clarifying question?
+4. ✅ **priority marked unset**: a new work item's frontmatter carries `priority: unset`, waiting for `prioritize-backlog` to apply project policy or assess priorities
+5. ✅ **Path detected**: the output path is chosen from the project's documentation structure (see Path Detection)
+6. ✅ **Artifact persisted**: the work item is written to the chosen path
+7. ✅ **Priority scoring suggested after a bulk capture**: at the end of a bulk capture, count the unscored backlog entries and suggest running `prioritize-backlog` (**never automatically**)
 
 ---
 
@@ -62,29 +59,21 @@ Capture a requirement, bug, or issue from free-form input and turn it into a str
 
 ## Behavior
 
-### Interaction Policy
-
-- **Default**: the path from the project norms or from the spec / artifact contract; the type comes from the input
-- **Choice options**: gather missing decisions together where practical; offer choices when project evidence does not settle them
-- **Path**: use project norms when present; ask only when competing target paths remain or an existing file would be replaced without clear intent
-
-1. Resolve the project norms in the §8.2 discovery order → determine the `path_pattern` for `backlog-item` (default: `docs/process-management/project-board/backlog/YYYY-MM-DD-{slug}.md`, or the fallback `docs/backlog/YYYY-MM-DD-{slug}.md`; a project can override it with an aggregated form)
-2. Substitute using the §8.3 placeholder syntax; for a placeholder that does not resolve, follow §8.6 and ask the user
-3. If the caller's frontmatter input carries `upstream_ref` (which should point at an upstream roadmap entry or requirement): emit `parent: <upstream_ref>` in the produced artifact's frontmatter
-4. Record resolved_path plus the frontmatter delta, for the write that follows
-
-Note: by default the §3 path detection logic stands (whether `docs/process-management/` exists decides canonical vs fallback), but where a project declares an explicit `path_pattern` in `ARTIFACT_NORMS.md`, the project's declaration wins.
-
 ### Path Detection
 
-Choose the output path from the resolved norms (or the contract default):
+Use the first applicable `backlog-item` path from the caller's `artifact_norms_path`,
+`.ai-cortex/artifact-norms.yaml`, or `docs/ARTIFACT_NORMS.md`. If no source supplies a
+path, use the fallback below.
 
 | Condition | Output path |
 | :--- | :--- |
 | `docs/process-management/` exists | `docs/process-management/project-board/backlog/YYYY-MM-DD-<slug>.md` |
 | Otherwise | `docs/backlog/YYYY-MM-DD-<slug>.md` |
 
-Create the subdirectories if they do not exist. Use today's date for "YYYY-MM-DD"; `<slug>` is the kebab-case form of the title.
+Use today's date for date placeholders and the kebab-case title for `{slug}` or
+`{topic}`. Resolve `{parent_slug}` from `upstream_ref` and `{author}` from the caller
+or local Git configuration. Ask about unresolved path placeholders, competing
+destinations, or an ambiguous existing item before writing.
 
 ### Phase 0: Classify — identify the type
 
@@ -102,16 +91,15 @@ Extract the available fields from the input. Required fields by type:
 
 | Type | Required fields |
 | :--- | :--- |
-| Requirement | Title, problem/need, acceptance criteria, **strategic_goal_id** |
-| Bug | Title, description, steps to reproduce, expected vs actual, severity, **strategic_goal_id** |
-| Issue | Title, description, type (task\|improvement\|question), **strategic_goal_id** |
+| Requirement | Title, problem/need, acceptance criteria |
+| Bug | Title, description, steps to reproduce, expected vs actual, severity |
+| Issue | Title, description, type (task\|improvement\|question) |
 
-**Notes on strategic_goal_id**:
+**Optional strategic goal reference**
 
-- Read `docs/project-overview/strategic-goals.md`; use a goal explicitly named by the user or uniquely supported by the work item and project evidence
-- When several goals plausibly own the item, present the candidates and ask the user to choose
-- If strategic-goals.md does not exist → **halt**, and suggest running `design-strategic-goals` first
-- A bug or tech-debt work item usually maps to the "engineering / governance health" goal — this makes the strategic value of such work visible during prioritization
+- Use the strategic goal source declared by the project, or `docs/project-overview/strategic-goals.md` when present.
+- Add `strategic_goal_id` to the frontmatter only when the project source verifies the user's selection or clearly supports a single goal.
+- If the source is missing or the association is unclear, omit `strategic_goal_id` and continue capturing the item. Mention possible associations in the capture report when useful.
 
 ### Phase 2: Prompt — fill in the missing required fields
 
@@ -119,13 +107,15 @@ Fill required fields from explicit input and reliable project evidence. Label an
 
 ### Phase 3: Persist — write the artifact
 
-1. Run "resolve the project norms", then "path detection" (above)
-2. Use the project-declared path; ask only if the destination is ambiguous or would overwrite unrelated content
-3. Read the template for the classified type and use it to write the Markdown with YAML frontmatter.
+1. Resolve the destination using Path Detection above. Create missing directories for a new file.
+2. Read the template for the item type and use it to structure the record.
    - [Requirement template](references/requirement-template.md)
    - [Bug template](references/bug-template.md)
    - [Issue template](references/issue-template.md)
-4. Set `status: captured` in the front-matter
+3. Write a new record with `status: captured` and `priority: unset`. For a
+   project-declared aggregate, add the record in its existing layout and preserve
+   other entries. When the caller supplies `upstream_ref`, record it as `parent`
+   where the layout supports that field.
 
 ### Phase 4: Report
 
@@ -135,7 +125,7 @@ Report the written artifact's path and any remaining uncertainty. Do not commit 
 
 At the end of a capture (single or bulk), run the following **suggest action**:
 
-1. Scan the backlog directory and count the entries at `priority: unset`
+1. Count entries at `priority: unset` in the resolved backlog layout
 2. If that count is ≥ the threshold (default ≥ 3), or this bulk capture held ≥ 2 items, emit the suggestion:
    > "The backlog currently holds N entries with no priority set. Running `prioritize-backlog` to settle them under project policy or assessment is recommended. This skill does not invoke it automatically — the timing is the user's call (full reassessment is a separate explicit request)."
 3. **Never invoke** `prioritize-backlog` automatically (capture records the need; priority decisions run on their own planning rhythm)
@@ -151,7 +141,8 @@ At the end of a capture (single or bulk), run the following **suggest action**:
 
 ### Output
 
-A structured work-item Markdown file with YAML frontmatter.
+A structured work-item record in the project's Markdown layout, with YAML
+frontmatter for a file-per-item backlog.
 
 ### Status Lifecycle
 
@@ -164,7 +155,6 @@ This skill only sets "status: captured". Downstream processes (milestones, promo
 ### Hard Boundaries
 
 - **Do not skip a required field**: where a required field cannot be grounded, ask the user. Do not leave it blank.
-- **Do not skip strategic_goal_id**: when `strategic-goals.md` does not exist, halt and suggest running `design-strategic-goals` first; it must not be left blank or invented.
 - **Do not invoke prioritize-backlog automatically**: at the end of a capture, only suggest it and let the user decide when to score the batch (policy application can handle a single item; framework assessment benefits from comparison).
 - **No diagnostic flow**: Do not run diagnostic states (RA0–RA5). Where the input is very vague, the suggestion is to capture first, then go deeper on clarification once the intent is confirmed.
 - **Resolve the path before writing**: avoid overwriting unrelated content; ask when the target remains unclear.
@@ -192,7 +182,6 @@ This skill only sets "status: captured". Downstream processes (milestones, promo
 
 - [ ] **Type identified**: the work item is a requirement, a bug, or an issue
 - [ ] **Required fields filled in**: every required field is explicit or grounded in project evidence
-- [ ] **strategic_goal_id tagged**: mapped to a specific goal in strategic-goals
 - [ ] **priority is unset**: the frontmatter carries `priority: unset`
 - [ ] **Status set**: "status: captured" sits in the front-matter
 - [ ] **Path detected**: the output path follows the path detection rules
@@ -202,17 +191,15 @@ This skill only sets "status: captured". Downstream processes (milestones, promo
 ### Process Quality Checks
 
 - [ ] **Questions kept focused**: only decisions that evidence could not resolve were put to the user
+- [ ] **Optional goal reference**: any recorded `strategic_goal_id` resolves to a goal in the project source, and capture proceeds when the reference is unavailable
 - [ ] **No solution language in the requirement**: the problem/need describes the problem, not the implementation
-- [ ] **Path created**: the `backlog/` subdirectory was created where it was needed
-- [ ] **Filename convention**: YYYY-MM-DD-{slug}.md is used
+- [ ] **Destination**: the project path and existing layout were followed, or the dated fallback was used
 
 ### Acceptance Test
 
-**Can a person or a downstream system read the artifact, understand the whole work item, and act on it without asking a clarifying question?**
-
-If no: the required fields are incomplete. Go back to the prompt phase.
-
-If yes: the capture is done. Hand off as needed.
+Capture is complete when the chosen destination contains a readable record with the
+required fields for its type and the initial capture values. Resolve any missing
+required field through Phase 2. An optional goal link can be resolved after capture.
 
 ---
 
@@ -242,7 +229,7 @@ Agent: "What severity would you assign: critical, major, or minor?"
 
 User: "Major."
 
-**Persist**: path detected — `docs/process-management/` exists. Write to "docs/process-management/project-board/backlog/2026-03-06-login-500-special-chars.md".
+**Persist**: `docs/process-management/` exists. The project has no strategic goal source. Save the bug as `captured` at `docs/process-management/project-board/backlog/2026-03-06-login-500-special-chars.md` and omit `strategic_goal_id`.
 
 **Confirm**: "Written. Would you like to adjust anything, or hand it to triage?"
 

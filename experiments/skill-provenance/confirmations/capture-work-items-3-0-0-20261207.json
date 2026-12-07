@@ -1,0 +1,13 @@
+{
+  "maintainer": "Repository maintainer, explicitly confirmed in current task",
+  "confirmed_at": "2026-12-07",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "The maintainer confirmed the reviewed revision and its distributed files as repository-original.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/capture-work-items-3-0-0-20261207.json"
+    }
+  ],
+  "subject_digest": "5404f72c98c368b8d8c066d1d89a1aa2c101ff4e90c1f8a2c5a68148d546ef20"
+}

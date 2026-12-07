@@ -1,10 +1,10 @@
 # Promote Roadmap Items
 
-Promotes scored requirements and defects into the roadmap's Now / Next / Later slots in priority order, with goal traceability and dependency readiness. Event-driven, not tied to a fixed cycle.
+Promotes prioritized requirements and defects into the roadmap's Now / Next / Later slots using settled priorities and dependency readiness. It includes verified strategic goal links when available.
 
 ## Purpose
 
-The skill behind a roadmap planning ceremony: it reads the prioritized backlog, the current roadmap, and the strategic goals, produces promotion and demotion candidates, and — once the user confirms each one — updates the roadmap and supported planning fields while preserving approval status.
+It reads the prioritized backlog and current roadmap, proposes tier changes, and updates the roadmap and supported planning fields after the user confirms each decision. It preserves approval status. If strategic evidence is missing, it holds only decisions that require it and proceeds with supported candidates.
 
 Compare under the existing policy and settled same-level decisions, not another
 scoring scheme. Check the deliverable needed for the next step; verified independent
@@ -22,7 +22,7 @@ readiness pass. Default tier advice and explicit project constraints remain inta
 
 - `docs/process-management/roadmap.md`
 - Backlog items whose priority is already set
-- `docs/project-overview/strategic-goals.md`
+- Strategic goal evidence, when available or required by a specific decision
 
 ## Outputs
 
@@ -38,8 +38,8 @@ Handled centrally by the canonical AI Cortex install; see the repository root [R
 
 - `prioritize-backlog` — upstream: supplies backlog items whose priority is already set
 - `define-roadmap` — upstream structural dependency: defines the roadmap structure and promotion criteria
-- `design-strategic-goals` — upstream dependency: supplies the strategic goals
-- `capture-work-items` — downstream: records the requirements a newly promoted Now item still needs
+- `design-strategic-goals` supplies strategic goals when needed for planning
+- `capture-work-items` records missing requirement or defect sources before promotion
 - `plan-next` — signal source: a large gap reaches Now via capture-work-items → prioritize-backlog → this skill
 
 ## Full definition

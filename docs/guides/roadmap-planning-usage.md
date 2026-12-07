@@ -318,9 +318,7 @@ its occurrence and link to the evidence where it is maintained. See the
 
 ---
 
-## 3. Two places that will stop you
-
-Both are by design, not a fault.
+## 3. Missing priorities and strategic evidence
 
 ### 3.1 Promotion says priorities are missing
 
@@ -330,9 +328,14 @@ Without a policy it offers four-framework assessment; an explicit full reassessm
 can replace settled priorities. If every eligible item is unset, promotion stops
 for that decision; if only some are unset, it continues with the settled items.
 
-Candidates are compared across strategic goals in priority order. P0/P1 default to Now, P2 to Next, and P3 to Later, subject to prerequisite readiness and stage promotion criteria. An explicit user decision can change a proposed tier with its reason recorded. Goal mapping preserves traceability; it does not create resource quotas or separate promotion queues.
+Candidates are compared in priority order. P0/P1 default to Now, P2 to Next, and P3 to Later, subject to prerequisite readiness and project criteria. An explicit user decision can change a proposed tier with its reason recorded.
 
-### 3.2 With the governance documents empty, it does not interrogate you from scratch
+### 3.2 Strategic evidence is missing
+
+Record work items, apply supported priority policy, and check dependencies with the
+evidence available. In a framework assessment, an ICE score without supported
+strategic impact stays unscorable. In promotion, show verified goal links when
+available and hold only placement decisions that require the missing evidence.
 
 Run `design-strategic-goals` on a new project with no vision and no North Star, and it does not ask you for answers one field at a time. It works candidate goals back out of the evidence in the repository: README and AGENTS.md for intent, CHANGELOG and git log for where effort actually went, the code structure for the boundaries of what exists, the backlog for needs not yet met.
 

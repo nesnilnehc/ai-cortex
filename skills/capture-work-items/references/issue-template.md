@@ -10,7 +10,6 @@ subtype: [task|improvement|question]
 date: YYYY-MM-DD
 status: captured
 priority: unset
-strategic_goal_id: [goal-N]
 ---
 
 # [Title]

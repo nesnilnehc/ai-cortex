@@ -9,7 +9,6 @@ type: requirement
 date: YYYY-MM-DD
 status: captured
 priority: unset
-strategic_goal_id: [goal-N]
 source: [user|meeting|email]
 trace_id: optional
 ---

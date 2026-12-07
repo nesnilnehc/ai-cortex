@@ -63,7 +63,9 @@ ICE = Impact × Confidence × Ease
 ```
 
 - Each dimension scored qualitatively from 1-10
-- Impact: the effect on a strategic goal
+- Impact: the effect on a strategic goal supported by project evidence. If the goal
+  or effect cannot be established, report ICE as unscorable for that item and
+  continue assessing the other methods.
 - Confidence: how much the estimate is trusted
 - Ease: how easy it is to build — higher means easier
 
@@ -76,6 +78,8 @@ Mapped:
 | 50 ≤ score < 200 | P2 |
 | < 50 | P3 |
 
-When the widest result gap is at least two levels, surface the competing reasons
-for a user decision. Otherwise use RICE as a provisional suggestion, not authority
-to replace a settled policy or an existing priority.
+Compare levels from the methods with supported results. With at least two scored
+methods, a gap of two or more levels requires a user decision. A smaller gap can
+support a provisional suggestion when RICE is scored. If fewer than two methods
+are scored or RICE is unscorable, present the available results for a decision
+without labeling them as consensus. Keep missing inputs visible in the report.

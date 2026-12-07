@@ -1,7 +1,7 @@
 ---
 name: orchestrate-roadmap-planning
 description: Route roadmap structure-only, content-on-settled-structure, continuous planning or existing-project alignment through scoped atomic skills; preserve decisions, links and authorization boundaries.
-version: 2.12.2
+version: 3.0.0
 license: MIT
 ---
 
@@ -11,7 +11,7 @@ license: MIT
 
 Chain the roadmap-related atomic skills in the applicable route to complete the requested roadmap work. The fixed full-planning sequence applies only when business planning is authorized; structure-only work uses the bounded route below. This skill orchestrates only; it performs no domain analysis. For a single step, call the corresponding atomic skill directly (`promote-roadmap-items` for promotion alone, `review-roadmap` for a health check alone).
 
-**Its reason to exist is satisfying the downstream halt conditions up front.** A missing roadmap or strategic-goals document stops promotion; discovering that only at the final step forces a backtrack. This skill checks and fills preconditions like that before the call.
+Check the prerequisites for each selected step before calling it. Report missing strategic evidence and continue with independently supported planning work.
 
 ---
 
@@ -68,7 +68,7 @@ This workflow owns route selection, handoffs between planning Skills, failure ha
 
 Resolve intent before applying this planning table. An existing-project alignment
 request selects the bounded `align-existing` branch below; the table's mandatory
-strategy/promotion steps apply to the full-planning route, not to alignment or the bounded stage entries above. Preserve relative
+planning steps apply to the full-planning route, not to alignment or the bounded stage entries above. Preserve relative
 order for any steps actually selected. Alignment is not implicit planning intent.
 
 Every step carries a tier — a **mandatory** step runs when its condition is hit and cannot be skipped, a **default** step runs when its condition is hit but the user can skip it explicitly, a **recommended** step is only surfaced and never runs on its own.
@@ -76,8 +76,8 @@ Every step carries a tier — a **mandatory** step runs when its condition is hi
 | Step | Kind | Atomic skill | Tier | Run condition |
 | --- | --- | --- | --- | --- |
 | 0 | Health check | `review-roadmap` | mandatory | Always runs. Read-only, no side effects; its findings are the input to every condition below |
-| 1 | Upstream | `design-strategic-goals` | mandatory | `strategic-goals.md` does not exist |
-| 2 | Structure | `define-roadmap` | mandatory | No roadmap.md / invalid requirement, iteration, phase or milestone structure, selection consistency or document layout / strategic goals out of step with the roadmap |
+| 1 | Upstream | `design-strategic-goals` | recommended | A gap in strategic evidence matters to the requested planning work |
+| 2 | Structure | `define-roadmap` | mandatory | The roadmap is missing or its requirement, iteration, phase, milestone, view selection or document structure is invalid |
 | 3 | Intake | `capture-work-items` | default | Unregistered raw input exists |
 | 4 | Priority decisions | `prioritize-backlog` | mandatory when all are unset or reassessment is explicitly requested; default when only some are | Items with `priority: unset` exist or explicit full reassessment is requested; use policy application or offered framework assessment, never implicit full reassessment |
 | 5 | Dependencies | `map-item-dependencies` | default | Any candidate has missing/stale dependency or required-deliverable evidence, or a relevant dependency changed; even one candidate may need checking |
@@ -89,10 +89,16 @@ A step whose condition does not match is skipped; the final report names which s
 
 **The tiers are not adjustable at will**. The three tiers are a mechanical mapping of constraints the atomic skills already carry, not a domain judgement made here:
 
-- Steps 1 and 2 are mandatory because a missing `strategic-goals.md` and a missing roadmap.md are all halt conditions `promote-roadmap-items` states outright; leave them unfilled and the chain never reaches the end
+- Step 1 can inform later decisions. Step 2 supplies the roadmap structure that promotion needs.
 - The double tier on step 4 mirrors promote's two behaviors: it halts on "all unset" and merely skips those items on "some unset"
 - Step 5 reuses sufficient current evidence rather than rerunning mapping by candidate count. One candidate may depend on existing items, another team or an external service; default tier permits explicit skipping, not an inferred readiness pass
 - Step 8 is recommended because `archive-milestone` removes a directory — a destructive operation — and its own `apply` defaults to `false` (dry-run)
+
+If the user explicitly requests strategic goal design as part of the planning work,
+delegate it to `design-strategic-goals` under that skill's confirmation process.
+Pass only accepted goal evidence downstream. When the source is missing, or proposed
+goals are declined or deferred, keep the gap in the report and let the atomic skills
+hold only decisions that require it.
 
 **Step 5 must come before step 6** when triggered: promotion consumes dependency
 and next-step deliverable evidence. Pass the checked/unchecked distinction; a
@@ -140,19 +146,23 @@ approved/implemented/superseded originals. A missing successor authorization or
 business fact remains a limitation; do not create a new draft ID or approve it
 merely to make alignment pass. Requirement review/repair owns that assessment.
 
-The normal planning modes below remain unchanged for actual planning requests.
-
 Run `review-roadmap` for its findings and map them mechanically to a mode with the table below. When several signatures match at once, take the one earlier in the table, because an earlier mode corresponds to a gap further upstream.
 
 | mode | findings signature | Effect |
 | --- | --- | --- |
-| `bootstrap` | roadmap.md or strategic-goals.md missing | Steps 1 and 2 will run |
-| `refresh` | Invalid requirement/defect entry structure, iteration/document layout or selection consistency, phase scope/exit condition or milestone identity/relations/criterion / strategic goals out of step with the roadmap | Step 2 will run; step 6 re-evaluates tier placement by priority and readiness |
-| `intake` | Priority-set items not yet promoted or explicit priority reassessment intent | Main path 3→4→5→6 |
+| `bootstrap` | The roadmap is missing | Step 2 prepares the roadmap structure |
+| `refresh` | Invalid requirement/defect entry structure, iteration/document layout or selection consistency, phase scope/exit condition, or milestone identity/relations/criterion | Step 2 will run; step 6 re-evaluates tier placement by priority and readiness |
+| `intake` | Unregistered input in scope, unresolved priorities, priority-set items awaiting placement, or an explicit priority or tier decision | Main path 3→4→5→6 |
 | `maintain` | No unpromoted priority-set items, but at-risk / blocked / overdue items, iteration goal/scope/cadence drift, main/detail inconsistency, phase/event timing conflicts, unsupported event states, missing post-adoption revision evidence/broken history links or explicit maintenance intent exist | Step 7 rises from recommended to a default prompt |
 | `healthy` | No unresolved roadmap findings and no explicit reassessment or maintenance intent | Emit the health-check report and end normally; no write operation runs |
 
 `review-roadmap` does not emit a mode itself — it emits findings only, and the mapping happens at this layer.
+
+Record strategic evidence gaps alongside the selected mode. Consider requested work
+and unregistered input as well as review findings before selecting a no-write result.
+If no action is in scope and missing strategic evidence is the only finding, report
+the gap and any relevant follow-up. Pass any expressly requested placement decision
+to step 6 with the applicable evidence and project criteria.
 
 A concise roadmap is not incomplete merely because it omits stage hypotheses or
 metric tables. Only requirements and defects enter promotion; task-level input resolves
@@ -186,10 +196,12 @@ The tier decides the failure semantics. This is a deliberate divergence from the
 | Tier | On failure |
 | --- | --- |
 | mandatory | Terminate the orchestration; emit what completed plus the failure explanation |
-| default | Record it and continue. If a later step depends on its output (step 5 for step 6's dependency guardrail, say), that later step drops to recommended and the report states that the guardrail did not take effect |
+| default | Record the failure and the affected decisions. Continue later steps with independently supported items. Pass affected items as unresolved with the missing evidence or failed condition. |
 | recommended | Not running it does not count as a failure |
 
-**The special halt in step 1**: if the user rejects the candidate goals `design-strategic-goals` produces in fallback mode, this layer does not walk back level by level to fill in the vision / North Star — that is the job of `plan-next`'s goal tree traversal. Then halt and prompt to run `plan-next` first to establish the strategy layer.
+If dependency mapping fails, pass known cycles, unchecked items and independently
+verified readiness separately to promotion. Keep the promotion skill's readiness
+checks and summarize which decisions remain held.
 
 ### Step 4: aggregate the output
 
@@ -231,7 +243,7 @@ A single report, containing:
 | `orchestrate-governance-step` | Cross-layer, executes 1 suggestion | Generic single-step executor | May call this skill as one executable action |
 | `orchestrate-roadmap-planning` | The roadmap vertical slice only | Runs the fixed sequence end to end | Must not call either of the two above in reverse |
 
-In one line: `plan-next` answers "what the whole project does next", this skill answers "the roadmap line, from strategy through promotion, in a single pass".
+`plan-next` recommends actions across the project. This skill coordinates the requested roadmap work.
 
 ### Skill Boundaries
 
@@ -249,7 +261,8 @@ business work; it does not fabricate priority order or source evidence.
 - [ ] Intent selects structure-only, content-on-settled-structure, continuous, review-only, alignment or planning first; within that branch, review findings determine actions without independent roadmap assessment
 - [ ] Selected planning steps retain order, with step 5 ahead of step 6; alignment additionally re-runs read-only review after repair
 - [ ] Skipped steps carry their reason in the report
-- [ ] Failure semantics follow the tier; when a default step fails, the report states whether the downstream guardrail is void
+- [ ] Missing or unconfirmed strategic evidence was reported and independent planning steps continued
+- [ ] A failed default step leaves affected decisions unresolved and independently supported decisions eligible for their normal checks
 - [ ] The archive target for step 8 has a definite source and was not guessed
 - [ ] The report carries separate applicable stage results and unresolved findings; priority order appears only when promotion ran
 - [ ] Alignment intent was resolved before normal planning routes; no skipped strategy/intake/scoring/promotion/archive action ran implicitly, and post-repair review checked preservation

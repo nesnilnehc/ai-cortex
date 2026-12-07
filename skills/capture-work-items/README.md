@@ -20,8 +20,9 @@ This skill gives you a fast structured record without the deep validation that `
 
 ## Outputs
 
-- Structured work item Markdown with YAML front-matter
-- Path: one file each, under "docs/process-management/project-board/backlog/" (canonical) or "docs/backlog/" (fallback)
+- A structured work item in Markdown, with YAML frontmatter for a file-per-item backlog
+- Optional `strategic_goal_id` when project evidence supports a clear association
+- Path and layout follow project norms. The fallback is a dated file per item.
 - Types: requirement, bug, issue
 - Status: starts at "captured" (downstream updates: triaged, in-progress, done, blocked, cancelled)
 

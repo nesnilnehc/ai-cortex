@@ -6,7 +6,8 @@ reassessment must be requested. A single item can receive a policy-based priorit
 
 ## Inputs and outputs
 
-Read project goals, priority policy and backlog records in their declared layout.
+Read the priority policy and backlog records in their declared layout. Use strategic
+goal evidence where it informs a policy decision or framework result.
 Produce the decision table and updated source priority records, preserving previous
 values, policy/assessment rationale and approval/execution status. Missing evidence
 remains unresolved; no tier or version changes occur here.

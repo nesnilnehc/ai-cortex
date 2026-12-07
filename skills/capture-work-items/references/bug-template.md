@@ -9,7 +9,6 @@ type: bug
 date: YYYY-MM-DD
 status: captured
 priority: unset
-strategic_goal_id: [goal-N]
 severity: [critical|major|minor]
 ---
 

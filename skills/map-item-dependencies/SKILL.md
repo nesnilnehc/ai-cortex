@@ -1,7 +1,7 @@
 ---
 name: map-item-dependencies
 description: Identify dependencies among backlog and roadmap items across five categories, record depends_on and required-deliverable evidence, and assess next-step readiness with need-by dates and reduction options before promotion.
-version: 1.3.0
+version: 1.3.1
 license: MIT
 ---
 
@@ -69,7 +69,7 @@ whole requirement need not finish when its needed deliverable is already availab
 ### Interaction policy
 
 - **Default**: the scope is the current promotion candidates; the user can widen it to the whole backlog or to a named set of items
-- **Inference and confirmation**: prefer to infer a dependency from the item body, `strategic_goal_id`, and the existing roadmap order; an inferred dependency must be confirmed by the user before it is written back, and is never persisted automatically
+- **Inference and confirmation**: use item descriptions and existing roadmap order to identify possible dependencies. A verified `strategic_goal_id` is an optional clue. Check the required deliverable and need-by point against source evidence, and get user confirmation before writing an inferred dependency back.
 - **halt**: on finding a dependency cycle, stop and report it; the user decides how to break it
 
 ### The five dependency categories
@@ -85,7 +85,7 @@ whole requirement need not finish when its needed deliverable is already availab
 ### Execution
 
 1. **Fix the scope**: the promotion candidates by default; the user can name the full set or a subset.
-2. **Check category by category**: for every item in scope, ask about each of the five categories in the table above, skipping none. A category with no dependency is recorded as none, never left blank.
+2. **Check all five categories** from the item sources. Ask about unresolved facts that affect a dependency decision. Distinguish checked categories with no dependency from categories with insufficient evidence.
 3. **Build the graph and look for cycles**: assemble the dependencies into a directed graph and test it for cycles. **A cycle halts the run immediately**: output the cycle path and ask the user which edge to cut — this skill does not break a cycle itself.
 4. **Annotate required deliverable, need-by point and owner**: identify the next intended step and the specific result it requires from source evidence. Record whether the result is available now or needed later, who supplies it, and when. Keep these details in existing item/dependency evidence; the `depends_on` shape below does not acquire mandatory fields. An unknown owner is high risk. Missing availability or step evidence stays unchecked, never guessed as none/blocked/ready.
 5. **Give reduction suggestions**: for each high-risk dependency, ask four questions —
@@ -153,7 +153,7 @@ With no dependency, write `depends_on: —`, never blank — a blank cannot sepa
 
 ## Self-Check
 
-- [ ] The scope was confirmed with the user
+- [ ] The scope follows the user's request or the default promotion candidate set. Any material ambiguity was resolved before writing.
 - [ ] Every item was checked against all five categories, and categories with no dependency were recorded as none explicitly
 - [ ] Cycle detection was run; a cycle led to a halt and the cycle path was output
 - [ ] Every dependency carries kind / need_by / owner; those without an owner are flagged as high risk

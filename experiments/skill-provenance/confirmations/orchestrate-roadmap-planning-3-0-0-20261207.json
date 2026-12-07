@@ -1,0 +1,13 @@
+{
+  "maintainer": "Repository maintainer, explicitly confirmed in current task",
+  "confirmed_at": "2026-12-07",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "The maintainer confirmed the reviewed revision and its distributed files as repository-original.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/orchestrate-roadmap-planning-3-0-0-20261207.json"
+    }
+  ],
+  "subject_digest": "55c7cedf2a152354e7bf295ce990a6802174442a4482bfc3696fed11588e121f"
+}
