@@ -1,7 +1,7 @@
-import {initializeNavigation} from './site-navigation.mjs?v=upgrade-dependencies-2-0-0-20261204';
-import { initializeTheme } from './theme.mjs?v=upgrade-dependencies-2-0-0-20261204';
-import { initializeLanguage } from './language.mjs?v=upgrade-dependencies-2-0-0-20261204';
-import { bindCopyButton } from './copy.mjs?v=upgrade-dependencies-2-0-0-20261204';
+import {initializeNavigation} from './site-navigation.mjs?v=skill-catalog-20261207';
+import { initializeTheme } from './theme.mjs?v=skill-catalog-20261207';
+import { initializeLanguage } from './language.mjs?v=skill-catalog-20261207';
+import { bindCopyButton } from './copy.mjs?v=skill-catalog-20261207';
 
 initializeLanguage(window, document.documentElement.lang === 'zh-CN' ? 'zh' : 'en');
 
@@ -17,4 +17,4 @@ bindCopyButton(
 
 initializeNavigation(window,document);
 
-import './explore/explorer-host.mjs?v=upgrade-dependencies-2-0-0-20261204';
+import './explore/explorer-host.mjs?v=skill-catalog-20261207';

@@ -368,7 +368,7 @@
         "skills/orchestrate-ui-design/SKILL.md"
       ],
       "sourceHashes": {
-        "skills/orchestrate-ui-design/SKILL.md": "7b241448cf8af4ef68a08455c9d8ffd171097bde9c3ff68f27734f97316d6fa5"
+        "skills/orchestrate-ui-design/SKILL.md": "a42eac73be44726f2a2d7f884e32521af37ba3ce96c49030392eeea1ad84c851"
       },
       "entry": "public"
     },
@@ -860,7 +860,7 @@
         "skills/inspect-artifact-state/SKILL.md"
       ],
       "sourceHashes": {
-        "skills/inspect-artifact-state/SKILL.md": "b178298bb1587537a152dcaf5d3c1004fa6e5e563ec7102238abec68e1cf2daf"
+        "skills/inspect-artifact-state/SKILL.md": "a3cd62688d541acca75e7e00cd03fc43431bf7a735043bf13ce68f215cf9e62a"
       },
       "entry": "public"
     },
@@ -944,7 +944,7 @@
         "skills/rename-session/SKILL.md"
       ],
       "sourceHashes": {
-        "skills/rename-session/SKILL.md": "a17fc930e420ec7395852368401b448c4b1f82c5e59670674e4b867e5f64d8aa"
+        "skills/rename-session/SKILL.md": "574fc3cbc06af1739480bac488ea167d76201cf4949058c9e65e840eed2069f2"
       },
       "entry": "public"
     }
