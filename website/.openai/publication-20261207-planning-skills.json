@@ -654,5 +654,53 @@
   "checked_files": 49,
   "byte_identical_files": 45,
   "pinned_github_files": 21,
-  "catalogue_skill_count_per_language": 79
+  "catalogue_skill_count_per_language": 79,
+  "skillhub": {
+    "namespace": "mbs-pdc",
+    "registry": "https://skillhub.recloud.com.cn",
+    "source_commit": "acee7335f651a0f75ca5e78a01da81d5a2d3ad0e",
+    "canonical_installation_commit": "e09e9b563952c4b0ff7600f64826abaa862b054e",
+    "uploads": [
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "capture-work-items",
+        "version": "3.0.0",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/capture-work-items",
+        "visibility": "public"
+      },
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "map-item-dependencies",
+        "version": "1.3.1",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/map-item-dependencies",
+        "visibility": "public"
+      },
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "orchestrate-roadmap-planning",
+        "version": "3.0.0",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/orchestrate-roadmap-planning",
+        "visibility": "public"
+      },
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "prioritize-backlog",
+        "version": "3.5.0",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/prioritize-backlog",
+        "visibility": "public"
+      },
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "promote-roadmap-items",
+        "version": "5.0.0",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/promote-roadmap-items",
+        "visibility": "public"
+      }
+    ]
+  }
 }

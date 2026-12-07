@@ -7,7 +7,8 @@ The deployment uses GitHub commit `62c2660`. Both language editions list 79
 skills and link to five revised planning skills. Work-item capture and planning
 can proceed when strategic goals are unavailable and the decision has enough
 other evidence. Public HTTPS checks verified 49 runtime files and 21 pinned
-GitHub files. See the [deployment receipt](.openai/deployment.json) and
+GitHub files. SkillHub accepted all five uploads in `mbs-pdc`. See the
+[deployment receipt](.openai/deployment.json) and
 [publication checks](.openai/publication-20261207-planning-skills.json).
 
 ## Prior publication of the catalogue skills
