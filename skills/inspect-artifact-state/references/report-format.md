@@ -47,14 +47,14 @@ Optional detail layouts:
 
 ## Status and evidence vocabulary
 
-| Status | Chinese | Meaning |
-| --- | --- | --- |
-| Confirmed | 已确认 | Sufficient evidence establishes the narrowly stated result. Confirmed absence requires adequate access and search coverage. |
-| Anomaly | 异常 | Observed inconsistency, failed check, or violation of an identified expectation; state that expectation and evidence. |
-| Unverified | 未核实 | Not checked, inaccessible, incomplete, unsupported, or ambiguous; state why when material. |
-| Not applicable | 不适用 | The check has no meaning for the artifact/source or documented workflow. Missing records alone do not justify this status. |
+| Status | Meaning |
+| --- | --- |
+| Confirmed | Sufficient evidence establishes the narrowly stated result. Confirmed absence requires adequate access and search coverage. |
+| Anomaly | Observed inconsistency, failed check, or violation of an identified expectation. State that expectation and evidence. |
+| Unverified | Not checked, inaccessible, incomplete, unsupported, or ambiguous. State why when material. |
+| Not applicable | The check has no meaning for the artifact/source or documented workflow. Missing records alone do not justify this status. |
 
-Evidence bases are **Observation / 直接观察**, **Recorded claim / 记录声明**, and **Inference / 推断**. Use explicit labels in detailed evidence tables; in the brief, clear wording such as "registry currently lists" or "accompanying manifest states" is enough. Status and evidence basis are separate: seeing a digest in metadata does not verify the artifact bytes. A recorded successful test establishes artifact approval only when it is linked to the inspected artifact through a digest or an unambiguous immutable build/artifact identifier.
+Evidence bases are **Observation**, **Recorded claim**, and **Inference**. Use explicit labels in detailed evidence tables and render them in the report's language. In the brief, clear wording such as "registry currently lists" or "accompanying manifest states" is enough. Status and evidence basis are separate. Seeing a digest in metadata does not verify the artifact bytes. A recorded successful test establishes artifact approval only when it is linked to the inspected artifact through a digest or an unambiguous immutable build/artifact identifier.
 
 If digests are shown, include the algorithm and distinguish recorded values from values recomputed from the bytes. Redact credentials and signed URL parameters. A publication event must identify artifact and destination; promotion must also identify its source. Neither establishes production deployment. Preserve conflicting evidence rather than replacing it with an inferred clean status.
 

@@ -1035,12 +1035,12 @@
     },
     "inspect-artifact-state": {
       "classification": "native",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "reviewed_files": {
-        "SKILL.md": "b178298bb1587537a152dcaf5d3c1004fa6e5e563ec7102238abec68e1cf2daf",
+        "SKILL.md": "a3cd62688d541acca75e7e00cd03fc43431bf7a735043bf13ce68f215cf9e62a",
         "agents/openai.yaml": "fe110054749dfcb4c0d95b6a7fb6d37996b2e484baec3b39a17ccb1b3fde1735",
         "references/inspection-methods.md": "5e9f5e59b3eaeb921e75a5cbd1f4ee18cd8129723a5051d1bb77331c1396f953",
-        "references/report-format.md": "edafb7b45dceda9e1848e2e0bc2fba93a92ac2d49bcb0fc844f59f49369dd6e8",
+        "references/report-format.md": "b6e39b8bbd6282f65b5b8b2f29b694749ecab05f8170b7bcb58dbab881e3149d",
         "references/source-binding.md": "762028fc6cbb55bd77f9d86e182fdf4657ced18faed423af326a4fce4325445f",
         "references/source-revisions.md": "98678410082cf948cadad8c6ca9fde28e6fc170285567744401295b5852c7f60"
       },
@@ -1126,7 +1126,7 @@
           "path": "experiments/skill-provenance/evidence/inspect-artifact-state-source-revisions.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/inspect-artifact-state-source-revisions.json"
+          "path": "experiments/skill-provenance/confirmations/inspect-artifact-state-1-0-1-20261207.json"
         }
       ],
       "creation": {
@@ -1136,17 +1136,17 @@
         }
       },
       "decision": {
-        "maintainer": "Repository maintainer confirming in chat 01a1a54c-2a7d-7862-b0a1-6670b415dad1",
-        "confirmed_at": "2026-11-04",
+        "maintainer": "AI Cortex repository maintainer",
+        "confirmed_at": "2026-12-07",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer explicitly confirmed the 1.0.0 draft and native/MIT registration for bounded source-association collection and comparison-oriented evidence/gap reporting. Added official documentation is parameter/field lookup only. The independent major version reflects new execution/output obligations, without selecting a release baseline or comparing Git history.",
+        "rationale": "The maintainer confirmed the English report terminology and retained the native classification. The report-format edit introduced no new creative reference.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/inspect-artifact-state-source-revisions.json"
+            "path": "experiments/skill-provenance/confirmations/inspect-artifact-state-1-0-1-20261207.json"
           }
         ],
-        "subject_digest": "5f6ca6fb9566bd4af095e924ec44b8b553d310e1eb881b77484cf54bca34e52f"
+        "subject_digest": "f99114c253c2d05cec6d68fd34361130f2d045b6cb60ec76ffa19e108a82ccb3"
       }
     },
     "integrate-branches": {
@@ -1525,9 +1525,9 @@
     },
     "orchestrate-ui-design": {
       "classification": "native",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "reviewed_files": {
-        "SKILL.md": "7b241448cf8af4ef68a08455c9d8ffd171097bde9c3ff68f27734f97316d6fa5"
+        "SKILL.md": "a42eac73be44726f2a2d7f884e32521af37ba3ce96c49030392eeea1ad84c851"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/orchestrate-ui-design.json": "0487329c2b975b93df75eb3d90c6e80f6cd64df9536d8f0e30687ecccfcc9fc4"
@@ -1538,7 +1538,7 @@
           "path": "experiments/skill-provenance/evidence/orchestrate-ui-design.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-2-20261130.json"
+          "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-3-20261207.json"
         }
       ],
       "creation": {
@@ -1549,16 +1549,16 @@
       },
       "decision": {
         "maintainer": "AI Cortex repository maintainer",
-        "confirmed_at": "2026-11-30",
+        "confirmed_at": "2026-12-07",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed the native classification for the exact reviewed 0.1.2 file and creation evidence. The draft defines AI Cortex’s own deliverable-first lead selection and handoff. It identifies external capabilities as delegation candidates.",
+        "rationale": "The maintainer confirmed the revised link to the repository external-skill policy and retained the native classification. The link update introduced no new creative reference.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-2-20261130.json"
+            "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-3-20261207.json"
           }
         ],
-        "subject_digest": "f207430288f28559433af096dc455998df2ee0c0eb6c73847f2374d232bdb9a7"
+        "subject_digest": "98608026c7a3c71522e0d492bbdf2b1a2c6b64355b63bb520ca4a1b0dbcb99f2"
       }
     },
     "plan-milestones": {
@@ -2132,9 +2132,9 @@
     },
     "rename-session": {
       "classification": "third_party_adapted",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "reviewed_files": {
-        "SKILL.md": "a17fc930e420ec7395852368401b448c4b1f82c5e59670674e4b867e5f64d8aa"
+        "SKILL.md": "574fc3cbc06af1739480bac488ea167d76201cf4949058c9e65e840eed2069f2"
       },
       "reviewed_evidence": {
         "experiments/session-naming/source-review.json": "aefa00d1d6dfa20e390e77e297f8f084f6065d66755908a9cae61d9331c42984",
@@ -2148,7 +2148,7 @@
           "path": "docs/process-management/backlog/2026-11-10-agent-session-naming.md"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/rename-session-0-1-1-20261124.json"
+          "path": "experiments/skill-provenance/confirmations/rename-session-0-2-0-20261207.json"
         }
       ],
       "sources": [
@@ -2165,16 +2165,16 @@
       ],
       "decision": {
         "maintainer": "AI Cortex repository maintainer",
-        "confirmed_at": "2026-11-24",
+        "confirmed_at": "2026-12-07",
         "action": "confirmed",
         "classification": "third_party_adapted",
-        "rationale": "The maintainer confirmed the Rename Session 0.1.1 title convention and its third-party-adapted classification. When a project or domain defines the topic scope, Chinese titles use a full-width colon and English titles use a half-width colon followed by one space. The existing creative references still support the classification.",
+        "rationale": "The maintainer confirmed the new title conventions and generic English examples. The original creative references still support the third-party-adapted classification.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/rename-session-0-1-1-20261124.json"
+            "path": "experiments/skill-provenance/confirmations/rename-session-0-2-0-20261207.json"
           }
         ],
-        "subject_digest": "ce7421fd4427bbc20cee540fccc99448f0ac2ccfba8cd934ae34b3e25e4cc8b7"
+        "subject_digest": "0177ca10fa956ba7f23186ecb9b06a5f9291c6f7b768749389500d1aedf45bc4"
       }
     },
     "review-architecture": {

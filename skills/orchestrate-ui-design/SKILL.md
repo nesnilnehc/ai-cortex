@@ -3,7 +3,7 @@ name: orchestrate-ui-design
 description: Coordinate interface design and review from an approved requirement through functional-design handoff for a new interface or a significant change to interaction, navigation, or visuals. Select one lead per deliverable, record the rationale, and preserve the selected design through handoff.
 license: MIT
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Orchestrate UI Design
@@ -101,7 +101,7 @@ unverified prerequisite and return the recommendation.
 1. For AI Cortex delegation, locate the local entry in the
    [skill index](../../skills/INDEX.md) and read its instructions. For an
    external skill, verify that the reviewed local copy and its pin are
-   recorded under the [external skill policy](../../docs/adr/0011-vendor-external-skills.md#决策)
+   recorded under the [external skill policy](../../CONTRIBUTING.md#externally-derived-skills)
    and [source registry](../../skills/SOURCES.yaml). A named candidate without
    that evidence remains a recommendation.
 2. For an available skill or project workflow, discover the host capabilities

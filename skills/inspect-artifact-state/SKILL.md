@@ -1,6 +1,6 @@
 ---
 name: inspect-artifact-state
-version: 1.0.0
+version: 1.0.1
 license: MIT
 description: Inspect artifacts in npm, Maven, NuGet, Python indexes, OCI registries, or directories using bound repository/account access. Report versions, tags, integrity and recorded source commits read-only; expose source-association evidence and gaps when preparing later version or release-scope comparisons.
 ---

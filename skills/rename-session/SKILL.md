@@ -1,7 +1,7 @@
 ---
 name: rename-session
 description: Suggest or change the current AI agent session title using its actual topic and the user's preferences. Use when asked to name or rename the current conversation; do not organize other sessions.
-version: 0.1.1
+version: 0.2.0
 license: MIT
 ---
 
@@ -20,8 +20,25 @@ other sessions.
    with a full-width colon and no surrounding spaces. For English titles, use
    `project or domain: subject and goal` with a half-width colon followed by one
    space. Omit any part that is uncertain or unwanted. A working directory alone
-   does not establish the topic.
-   For recurring work, include a period only when known and useful.
+   does not establish the topic. When a confirmed iteration or recurring period
+   helps define the scope, put it before the topic.
+
+   Choose the topic and goal based on what the session is trying to accomplish.
+
+   - **One primary work item.** Name its goal, including supporting work when
+     that helps describe the goal. Append a ticket number only when one confirmed
+     ticket identifies the primary work and helps people find the session. Use
+     `（#ID）` directly after a Chinese title or add a space followed by `(#ID)`
+     after an English title.
+     For example, `Account Management: Launch default privacy settings for new accounts (#1234)`.
+   - **Several requirements with a shared goal.** Name the shared outcome, such
+     as planning an iteration, preparing a release, or getting ready for
+     acceptance. For example, `Project Delivery: Iteration 2 scope and acceptance prep`.
+   - **Several independent to-dos handled together.** Name the action the session
+     takes, such as reviewing or prioritizing the to-dos. Mention the two most
+     important topics if that makes the title easier to recognize. For example,
+     `Data Operations: Review to-dos for collection alerts and ingestion monitoring`.
+
 2. Never place credentials or other sensitive information in the title or output.
    If the subject is unclear, say so and offer a safe, general suggestion.
 3. If the user requests suggestions only, return the suggestion without changing

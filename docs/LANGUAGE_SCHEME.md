@@ -16,6 +16,11 @@ status: active
 
 **English is the default. Write English unless this document names an exception.**
 
+Use English for general examples. For bilingual examples, give the English
+example first and place its Chinese equivalent alongside it. Preserve exact
+Chinese literals when their spelling or punctuation is part of the behavior
+being documented.
+
 AI Cortex is consumed by AI agents and by developers worldwide. Its skills are indexed by open ecosystems (skills.sh, agentskills.io) and installed into Claude Code, Cursor, Codex and other agents. English keeps the contributor pool and the user base unbounded.
 
 ---

@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-07",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "The maintainer confirmed the English report terminology and retained the native classification. The report-format edit introduced no new creative reference.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/inspect-artifact-state-1-0-1-20261207.json"
+    }
+  ],
+  "subject_digest": "f99114c253c2d05cec6d68fd34361130f2d045b6cb60ec76ffa19e108a82ccb3"
+}

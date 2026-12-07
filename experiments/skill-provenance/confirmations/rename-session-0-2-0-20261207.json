@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-07",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "The maintainer confirmed the new title conventions and generic English examples. The original creative references still support the third-party-adapted classification.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/rename-session-0-2-0-20261207.json"
+    }
+  ],
+  "subject_digest": "0177ca10fa956ba7f23186ecb9b06a5f9291c6f7b768749389500d1aedf45bc4"
+}

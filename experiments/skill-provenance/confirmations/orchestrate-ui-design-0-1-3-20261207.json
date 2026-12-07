@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-07",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "The maintainer confirmed the revised link to the repository external-skill policy and retained the native classification. The link update introduced no new creative reference.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-3-20261207.json"
+    }
+  ],
+  "subject_digest": "98608026c7a3c71522e0d492bbdf2b1a2c6b64355b63bb520ca4a1b0dbcb99f2"
+}
