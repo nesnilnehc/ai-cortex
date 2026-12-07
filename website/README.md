@@ -2,14 +2,23 @@
 
 ## Current publication
 
-Sites version 47 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Sites version 48 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment uses GitHub commit `62c2660`. Both language editions list 79
+skills and link to five revised planning skills. Work-item capture and planning
+can proceed when strategic goals are unavailable and the decision has enough
+other evidence. Public HTTPS checks verified 49 runtime files and 21 pinned
+GitHub files. See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20261207-planning-skills.json).
+
+## Prior publication of the catalogue skills
+
+Sites version 47 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
 The deployment uses GitHub commit `a194389`. Both language editions list 79
 skills and link to `rename-session` 0.2.0 (third-party adapted),
 `inspect-artifact-state` 1.0.1 (native), and `orchestrate-ui-design` 0.1.3
 (native). Public HTTPS checks verified all 49 runtime files and six pinned
 GitHub files. SkillHub accepted uploads for all three versions in `mbs-pdc`.
-See the [deployment receipt](.openai/deployment.json) and
-[publication checks](.openai/publication-20261207-catalogue-skills.json).
+See the [publication checks](.openai/publication-20261207-catalogue-skills.json).
 
 ## Prior publication of dependency upgrades for runtime services
 

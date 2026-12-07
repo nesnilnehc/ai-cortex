@@ -1,9 +1,9 @@
 {
   "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
-  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_8b96710654f081919f0aa6b2b1bf547e",
-  "version_number": 47,
-  "deployment_id": "appgdep_6b1645c2724481918ed7f026e9a43afc",
-  "source_commit": "1a23a8c6ebac364a743b37d86c0c5d8c84bf50c8",
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_3898275ef0b481919d22d31ae14ae9b1",
+  "version_number": 48,
+  "deployment_id": "appgdep_6b167d1bb3608191b0a1560760fb8829",
+  "source_commit": "3cfcbafc99e48558bcbdc8921aba7b25c1da16d3",
   "deployment_status": "succeeded",
   "access_mode": "public",
   "origin_url": "https://ai-cortex.nesnilnehc.chatgpt.site",
@@ -42,41 +42,51 @@
     "personal site project entry"
   ],
   "known_good_version": {
-    "version_number": 46,
-    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_96e0992e5c30819180ee65dee8c4fafc",
-    "deployment_id": "appgdep_6b12643c98f481918e58a1121b2f9ac7",
-    "source_commit": "775186ea1b568f4a1e664d815b63f01578ad78c0"
+    "version_number": 47,
+    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_8b96710654f081919f0aa6b2b1bf547e",
+    "deployment_id": "appgdep_6b1645c2724481918ed7f026e9a43afc",
+    "source_commit": "1a23a8c6ebac364a743b37d86c0c5d8c84bf50c8"
   },
   "public_verification": {
     "status": "verified",
     "checked_files": 49,
     "byte_identical_files": 45,
     "html_provider_insertions": 4,
-    "pinned_skills_and_evidence_files": 6,
+    "pinned_skills_and_evidence_files": 21,
     "catalogue_skill_count_per_language": 79,
     "skills": [
       {
-        "id": "rename-session",
-        "version": "0.2.0",
-        "classification": "third_party_adapted"
-      },
-      {
-        "id": "inspect-artifact-state",
-        "version": "1.0.1",
+        "id": "capture-work-items",
+        "version": "3.0.0",
         "classification": "native"
       },
       {
-        "id": "orchestrate-ui-design",
-        "version": "0.1.3",
+        "id": "map-item-dependencies",
+        "version": "1.3.1",
+        "classification": "native"
+      },
+      {
+        "id": "orchestrate-roadmap-planning",
+        "version": "3.0.0",
+        "classification": "native"
+      },
+      {
+        "id": "prioritize-backlog",
+        "version": "3.5.0",
+        "classification": "native"
+      },
+      {
+        "id": "promote-roadmap-items",
+        "version": "5.0.0",
         "classification": "native"
       }
     ],
-    "report": "publication-20261207-catalogue-skills.json"
+    "report": "publication-20261207-planning-skills.json"
   },
-  "repository_source_revision": "a1943898ec0e39c82d8bd6c9c7bc970faea4c7aa",
-  "assets_revision": "e390d2c48e47288222306f46600d722b3d8ed470",
-  "cache_key": "skill-catalog-20261207",
+  "repository_source_revision": "62c26606e711864896907e24fa410795197d4aea",
+  "assets_revision": "acee7335f651a0f75ca5e78a01da81d5a2d3ad0e",
+  "cache_key": "skill-catalog-20261207-acee733",
   "deployment_method": "sites_native",
-  "verified_at": "2026-12-07T13:37:30+08:00",
+  "verified_at": "2026-12-07T17:34:46+08:00",
   "provenance_revision": "e390d2c48e47288222306f46600d722b3d8ed470"
 }
