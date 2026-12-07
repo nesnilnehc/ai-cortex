@@ -542,5 +542,36 @@
       "byteIdentical": false,
       "sha256": "8013dba9a8977d7511f4f774d9735e1bc2065a87b0f3bbf45800cca529944da2"
     }
-  ]
+  ],
+  "skillhub": {
+    "registry": "https://skillhub.recloud.com.cn",
+    "namespace": "mbs-pdc",
+    "source_commit": "00d109801d33daac18a6aadd55b6cffbc858905e",
+    "uploads": [
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "rename-session",
+        "version": "0.2.0",
+        "visibility": "public",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/rename-session"
+      },
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "inspect-artifact-state",
+        "version": "1.0.1",
+        "visibility": "public",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/inspect-artifact-state"
+      },
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "orchestrate-ui-design",
+        "version": "0.1.3",
+        "visibility": "public",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/orchestrate-ui-design"
+      }
+    ]
+  }
 }

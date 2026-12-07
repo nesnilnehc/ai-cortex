@@ -7,7 +7,8 @@ The deployment uses GitHub commit `a194389`. Both language editions list 79
 skills and link to `rename-session` 0.2.0 (third-party adapted),
 `inspect-artifact-state` 1.0.1 (native), and `orchestrate-ui-design` 0.1.3
 (native). Public HTTPS checks verified all 49 runtime files and six pinned
-GitHub files. See the [deployment receipt](.openai/deployment.json) and
+GitHub files. SkillHub accepted uploads for all three versions in `mbs-pdc`.
+See the [deployment receipt](.openai/deployment.json) and
 [publication checks](.openai/publication-20261207-catalogue-skills.json).
 
 ## Prior publication of dependency upgrades for runtime services
