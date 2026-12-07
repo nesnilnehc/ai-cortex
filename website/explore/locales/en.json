@@ -1391,7 +1391,7 @@
   "topicEdges": {
     "goal-basis": {
       "label": "Goal basis",
-      "condition": "Planning compares candidates against existing strategic goals; it does not require redefining goals each time."
+      "condition": "Use existing strategic goals when they inform the decision. Continue planning where priorities and readiness provide enough evidence."
     },
     "planning-design": {
       "label": "Plan detail",
@@ -1604,12 +1604,12 @@
       "condition": "Quality lenses apply their own applicability rules; they do not replace functional alignment or actual acceptance."
     },
     "design-strategic-goals__capture-work-items": {
-      "label": "Link to goals",
-      "condition": "Link work items to existing strategic goals; recording an item does not require redefining goals."
+      "label": "Optional goal link",
+      "condition": "Link a work item to a goal when the project source supports it. Save the work item even if a goal cannot be confirmed."
     },
     "design-strategic-goals__promote-roadmap-items": {
-      "label": "Goals inform choices",
-      "condition": "Compare candidates across goals. A goal link does not give each goal a fixed allocation."
+      "label": "Optional goal evidence",
+      "condition": "Show verified goal links when available. Hold only placement decisions that require missing goal evidence."
     },
     "prioritize-backlog__promote-roadmap-items": {
       "label": "Priority input",

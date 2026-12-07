@@ -1391,7 +1391,7 @@
   "topicEdges": {
     "goal-basis": {
       "label": "目标作依据",
-      "condition": "规划使用已有战略目标比较候选工作；不是每次规划都要重新定义目标。"
+      "condition": "已有战略目标可以作为规划依据。优先级和就绪证据充分时，可以继续作出安排。"
     },
     "planning-design": {
       "label": "规划事项细化",
@@ -1604,12 +1604,12 @@
       "condition": "工程质量专项按规则检查适用范围；不替代功能对齐或实际验收。"
     },
     "design-strategic-goals__capture-work-items": {
-      "label": "关联目标",
-      "condition": "工作项关联已有战略目标；不是每次记录都重新制定目标。"
+      "label": "可选的目标关联",
+      "condition": "有项目依据时关联战略目标。目标无法确认时，照常保存工作项。"
     },
     "design-strategic-goals__promote-roadmap-items": {
-      "label": "目标提供依据",
-      "condition": "跨目标比较候选工作；目标关联不意味着每个目标有固定名额。"
+      "label": "参考战略目标",
+      "condition": "有依据时展示目标关联。只暂缓确实需要补充目标证据的分层决定。"
     },
     "prioritize-backlog__promote-roadmap-items": {
       "label": "优先级作为依据",

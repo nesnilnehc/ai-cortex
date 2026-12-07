@@ -1,6 +1,6 @@
-import loops from './topic-map.json?v=skill-catalog-20261207' with {type:'json'};
-import {dictionary} from './locale.mjs?v=skill-catalog-20261207';
-import metadata from './skill-metadata.json?v=skill-catalog-20261207' with {type:'json'};
+import loops from './topic-map.json?v=skill-catalog-20261207-acee733' with {type:'json'};
+import {dictionary} from './locale.mjs?v=skill-catalog-20261207-acee733';
+import metadata from './skill-metadata.json?v=skill-catalog-20261207-acee733' with {type:'json'};
 export const getTopicMap=()=>structuredClone({...dictionary.extras.topicMap,loops:loops.map(loop=>({...loop,...dictionary.loops[loop.id]}))});
 export function createTopicState(){
  const valid=new Set(metadata.groupOrder),open=new Set();

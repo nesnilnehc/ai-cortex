@@ -425,7 +425,7 @@
     "to": "capture-work-items",
     "kind": "input",
     "source": "skills/capture-work-items/SKILL.md",
-    "quote": "- **Do not skip strategic_goal_id**: when `strategic-goals.md` does not exist, halt and suggest running `design-strategic-goals` first; it must not be left blank or invented.",
+    "quote": "- If the source is missing or the association is unclear, omit `strategic_goal_id` and continue capturing the item. Mention possible associations in the capture report when useful.",
     "overview": false
   },
   {
@@ -434,7 +434,7 @@
     "to": "promote-roadmap-items",
     "kind": "input",
     "source": "skills/promote-roadmap-items/SKILL.md",
-    "quote": "3. Read `docs/project-overview/strategic-goals.md` (the list of strategic goals)",
+    "quote": "4. For strategic goal references, use the project-declared source or `docs/project-overview/strategic-goals.md` when available",
     "overview": false
   },
   {

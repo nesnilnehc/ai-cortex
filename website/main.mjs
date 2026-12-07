@@ -1,7 +1,7 @@
-import {initializeNavigation} from './site-navigation.mjs?v=skill-catalog-20261207';
-import { initializeTheme } from './theme.mjs?v=skill-catalog-20261207';
-import { initializeLanguage } from './language.mjs?v=skill-catalog-20261207';
-import { bindCopyButton } from './copy.mjs?v=skill-catalog-20261207';
+import {initializeNavigation} from './site-navigation.mjs?v=skill-catalog-20261207-acee733';
+import { initializeTheme } from './theme.mjs?v=skill-catalog-20261207-acee733';
+import { initializeLanguage } from './language.mjs?v=skill-catalog-20261207-acee733';
+import { bindCopyButton } from './copy.mjs?v=skill-catalog-20261207-acee733';
 
 initializeLanguage(window, document.documentElement.lang === 'zh-CN' ? 'zh' : 'en');
 
@@ -17,4 +17,4 @@ bindCopyButton(
 
 initializeNavigation(window,document);
 
-import './explore/explorer-host.mjs?v=skill-catalog-20261207';
+import './explore/explorer-host.mjs?v=skill-catalog-20261207-acee733';

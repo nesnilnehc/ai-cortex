@@ -8,7 +8,7 @@
     "sources": [
       {
         "path": "skills/promote-roadmap-items/SKILL.md",
-        "quote": "3. Read `docs/project-overview/strategic-goals.md` (the list of strategic goals)"
+        "quote": "4. For strategic goal references, use the project-declared source or `docs/project-overview/strategic-goals.md` when available"
       }
     ],
     "bidirectional": false
@@ -22,7 +22,7 @@
     "sources": [
       {
         "path": "skills/promote-roadmap-items/SKILL.md",
-        "quote": "**Handoff point**: promoted Now-tier items go into `capture-work-items` as needed, and the AgentFabric runtime then carries out design / task breakdown / execution."
+        "quote": "**Handoff point**: pass existing Now-tier records to the runtime for the next authorized design, task breakdown or execution step."
       }
     ],
     "bidirectional": false
