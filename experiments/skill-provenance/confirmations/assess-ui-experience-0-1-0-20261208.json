@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-08",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "New local assessment instructions. Public design and usability methods informed problem framing and task comparison; no external files were copied.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/assess-ui-experience-0-1-0-20261208.json"
+    }
+  ],
+  "subject_digest": "7cf20081af59fb20a55e5ae1cc66fba40183ed2dd962004039dd50b02391a0de"
+}

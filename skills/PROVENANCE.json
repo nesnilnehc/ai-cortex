@@ -38,6 +38,49 @@
         "subject_digest": "361e795a81b935ae3bb9b63ed28abd18b43b6f2451f681ba61f416338aac21d3"
       }
     },
+    "assess-ui-experience": {
+      "classification": "third_party_adapted",
+      "reviewed_evidence": {
+        "experiments/skill-provenance/evidence/assess-ui-experience-0-1-0.json": "7237e4e7bfbac4acf3926aa6aec49f4222816db777b76bccb6400f79b2c6b58f"
+      },
+      "evidence": [
+        {
+          "path": "experiments/skill-provenance/evidence/assess-ui-experience-0-1-0.json"
+        },
+        {
+          "path": "experiments/skill-provenance/confirmations/assess-ui-experience-0-1-0-20261208.json"
+        }
+      ],
+      "sources": [
+        {
+          "id": "reference:ui-assessment-double-diamond",
+          "role": "creative_reference",
+          "adaptation": "Distinguish evidence about the problem from possible solutions. Compare alternatives when they would materially affect the scoped goal instead of imposing a full design process."
+        },
+        {
+          "id": "reference:ui-assessment-task-observation",
+          "role": "creative_reference",
+          "adaptation": "Contrast the current and proposed experience with the same task and relevant context. Use a practical verification step suited to the available evidence without requiring a formal research study."
+        }
+      ],
+      "version": "0.1.0",
+      "reviewed_files": {
+        "SKILL.md": "a0c76c4d9c33d86a76644091ee0c3f83b8c6944dbb38b4d96a6dec6199628cf4"
+      },
+      "decision": {
+        "maintainer": "AI Cortex repository maintainer",
+        "confirmed_at": "2026-12-08",
+        "action": "confirmed",
+        "classification": "third_party_adapted",
+        "rationale": "New local assessment instructions. Public design and usability methods informed problem framing and task comparison; no external files were copied.",
+        "evidence": [
+          {
+            "path": "experiments/skill-provenance/confirmations/assess-ui-experience-0-1-0-20261208.json"
+          }
+        ],
+        "subject_digest": "7cf20081af59fb20a55e5ae1cc66fba40183ed2dd962004039dd50b02391a0de"
+      }
+    },
     "automate-tests": {
       "classification": "native",
       "version": "1.1.0",
@@ -1525,9 +1568,9 @@
     },
     "orchestrate-ui-design": {
       "classification": "native",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "reviewed_files": {
-        "SKILL.md": "a42eac73be44726f2a2d7f884e32521af37ba3ce96c49030392eeea1ad84c851"
+        "SKILL.md": "670df23dea96b34adadb81dbcb731e87631a13309784e28fd30e0073469365ab"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/orchestrate-ui-design.json": "0487329c2b975b93df75eb3d90c6e80f6cd64df9536d8f0e30687ecccfcc9fc4"
@@ -1538,7 +1581,7 @@
           "path": "experiments/skill-provenance/evidence/orchestrate-ui-design.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-3-20261207.json"
+          "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-2-0-20261208.json"
         }
       ],
       "creation": {
@@ -1549,16 +1592,16 @@
       },
       "decision": {
         "maintainer": "AI Cortex repository maintainer",
-        "confirmed_at": "2026-12-07",
+        "confirmed_at": "2026-12-08",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed the revised link to the repository external-skill policy and retained the native classification. The link update introduced no new creative reference.",
+        "rationale": "Adds an optional local route to the assessment and carries its result into existing handoff. No external material was used to write the orchestration change.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-1-3-20261207.json"
+            "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-2-0-20261208.json"
           }
         ],
-        "subject_digest": "98608026c7a3c71522e0d492bbdf2b1a2c6b64355b63bb520ca4a1b0dbcb99f2"
+        "subject_digest": "3274ae830b45cb8ca32f12900e205d07c7c3488178d5f8911d54e34a1cb5b73f"
       }
     },
     "plan-milestones": {

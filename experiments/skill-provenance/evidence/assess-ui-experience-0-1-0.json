@@ -1,0 +1,23 @@
+{
+  "skill": "assess-ui-experience",
+  "version": "0.1.0",
+  "creation": "Authored in AI Cortex for a stand-alone, read-only assessment of an existing interface. The project design separates assessment from lead selection, design production, and approval.",
+  "distribution": "Locally written MIT Skill. No external Skill, source text, code, images, or other files are copied into the distribution.",
+  "creative_references": [
+    {
+      "id": "ui-assessment-double-diamond",
+      "url": "https://www.designcouncil.org.uk/resources/framework-for-innovation",
+      "accessed_at": "2026-12-08",
+      "locator": "The process: using the Double Diamond",
+      "adaptation": "Distinguish evidence about the problem from possible solutions. Compare alternatives when they would materially affect the scoped goal instead of imposing a full design process."
+    },
+    {
+      "id": "ui-assessment-task-observation",
+      "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
+      "accessed_at": "2026-12-08",
+      "locator": "When to use moderated usability testing; Design the tasks",
+      "adaptation": "Contrast the current and proposed experience with the same task and relevant context. Use a practical verification step suited to the available evidence without requiring a formal research study."
+    }
+  ],
+  "tool_documentation_only": []
+}

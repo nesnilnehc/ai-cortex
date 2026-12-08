@@ -24,6 +24,20 @@ skills:
       - expanded validation and output contract
 
 references:
+  ui-assessment-double-diamond:
+    url: https://www.designcouncil.org.uk/resources/framework-for-innovation
+    title: Design Council Framework for Innovation
+    accessed_at: "2026-12-08"
+    kind: method
+    evidence:
+      path: experiments/skill-provenance/evidence/assess-ui-experience-0-1-0.json
+  ui-assessment-task-observation:
+    url: https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing
+    title: GOV.UK Service Manual on moderated usability testing
+    accessed_at: "2026-12-08"
+    kind: method
+    evidence:
+      path: experiments/skill-provenance/evidence/assess-ui-experience-0-1-0.json
   product-grilling-method:
     url: https://github.com/Dengk3Li/product-manager-skill/blob/main/skills/product-grilling/SKILL.md
     title: Product Grilling

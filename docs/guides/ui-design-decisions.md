@@ -28,6 +28,12 @@ Before designing a new interface or a significant interaction, navigation or vis
 
 The paths in that entry are reader instructions, not automatic variable expansion or a new configuration schema. Respect the consumer's nearer `AGENTS.md`, approved requirements, stack and design assets. `.ai-cortex/config.yaml` supplies existing engineering parameters; it has no UI auto-activation switch. The installed `review-functional-design` Skill loads the canonical Spec and Rule and links this guide, providing a reusable review entry even when the host does not preload Rules. Creating decisions still requires explicit project adoption or a user request. See [engineering quality governance](./engineering-quality-governance.md) for the surrounding gates.
 
+## Improve an existing interface
+
+Use [`assess-ui-experience`](../../skills/assess-ui-experience/SKILL.md) for a read-only recommendation on an existing feature, flow, or product. For example, ask it to look at why users miss an action in an existing screen and recommend a change with a way to verify it. Supply a running flow, screenshot, feedback, or design assets when available. Include any interaction or brand choices already settled.
+
+Use [`orchestrate-ui-design`](../../skills/orchestrate-ui-design/SKILL.md) when you also want to select a delivery lead, make a prototype, or carry an authorized change through functional design. If an open design problem could change the result, the workflow can reuse the assessment evidence. An already selected design can go directly into the existing delivery route.
+
 ## Decide from existing assets first
 
 1. Read the requirement's user tasks, acceptance criteria and constraints. Decide whether the UI trigger holds. For backend-only work, small copy edits or a repair preserving an existing pattern, record the skip reason in the existing handoff; create no empty UI design artifact.

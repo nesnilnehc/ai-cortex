@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-08",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "Adds an optional local route to the assessment and carries its result into existing handoff. No external material was used to write the orchestration change.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-2-0-20261208.json"
+    }
+  ],
+  "subject_digest": "3274ae830b45cb8ca32f12900e205d07c7c3488178d5f8911d54e34a1cb5b73f"
+}

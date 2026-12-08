@@ -1,23 +1,26 @@
 ---
 name: orchestrate-ui-design
-description: Coordinate interface design and review from an approved requirement through functional-design handoff for a new interface or a significant change to interaction, navigation, or visuals. Select one lead per deliverable, record the rationale, and preserve the selected design through handoff.
+description: Coordinate UI experience improvement, interface design, and review. Route requests for advice on an existing interface to an assessment, or select one lead per prototype, implementation, review, or functional-design handoff.
 license: MIT
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
 ---
 
 # Orchestrate UI Design
 
 ## Purpose and entry
 
-Coordinate a new interface or significant change from requirement through
-functional-design review. Own the decision to reuse or explore, the selection
-of one lead for the current deliverable, and the readiness of the handoff.
+Coordinate advice on an existing interface or the delivery of a new interface
+or significant change. Own the decision to reuse or explore, the selection of
+one lead for the current deliverable, and the readiness of the handoff.
 
 Choose the entry from the requested result:
 
-- **Recommendation only.** Select one lead, give the reason and switch
-  condition, and return the recommendation.
+- **Lead recommendation only.** When the user asks which skill, tool, or
+  workflow to use, select one lead, give the reason and switch condition, and
+  return the recommendation.
+- **Experience improvement.** When the user asks what to improve in an
+  existing interface, use [Assess the current experience](#assess-the-current-experience).
 - **Delivery without a formal design handoff.** Select one lead for each
   explicitly requested prototype, implementation, or review deliverable.
   Complete each authorized stage in order, carrying verified artifacts and
@@ -47,6 +50,23 @@ Choose the entry from the requested result:
    requested change. A redesign may reopen the decisions within its
    authorized scope.
 
+## Assess the current experience
+
+Use a suitable project assessment workflow or
+[`assess-ui-experience`](../assess-ui-experience/SKILL.md) for design advice.
+For a requested redesign, take this step when an unresolved problem could
+change the choice or scope of the deliverable. An approved design that settles
+the requested delivery can proceed directly to lead selection. Advice can
+proceed without an approved parent requirement.
+
+Pass the concern, target, available evidence, and constraints to the assessment
+lead. Return its recommended change, rationale, scope, and verification step
+when the user asks for advice only. For authorized delivery, carry the relevant
+evidence or design revision, selected recommendation, reuse constraints, and
+verification criteria into the normal handoff. Keep material product choices
+open for the decision owner. An assessment can support a later deliverable
+while its production has its own lead.
+
 ## Select one lead
 
 Classify **this deliverable** before choosing a lead. Match the target
@@ -61,6 +81,7 @@ the project workflow with zero visual-design or prototype calls.
 
 | Deliverable | Scenario | Recommended lead | Why | Change the choice when |
 | --- | --- | --- | --- | --- |
+| Design advice | An existing interface needs improvement and no suitable project assessment workflow covers it | `assess-ui-experience` | It recommends a scoped change with evidence and a verification step | An equivalent project workflow is available or the user only asks which lead to use |
 | Functional design | The existing pattern covers the new interface | This workflow using the approved project pattern | Existing components answer the design gap and support consistent interaction | A concrete interaction or visual question remains and a prototype would help answer it |
 | Functional design | An unresolved native iOS interaction needs platform guidance | `mobile-ios-design` | The decision depends on native iOS navigation, layout, or interaction conventions | The requested result becomes an editable prototype or SwiftUI code |
 | Functional design | An unresolved native Android decision needs Material 3 guidance and the project has adopted the skill | `mobile-android-design` | The decision depends on Material 3 and Android navigation or adaptive layout | The project uses other Android conventions or the requested result becomes code |
@@ -95,7 +116,7 @@ generation.
 
 ### Check and dispatch the lead
 
-Use these steps for execution. In recommendation-only mode, describe any
+Use these steps for execution. In lead-recommendation-only mode, describe any
 unverified prerequisite and return the recommendation.
 
 1. For AI Cortex delegation, locate the local entry in the
@@ -167,6 +188,9 @@ only independent work.
 
 - Every current deliverable has one recommended lead, with a reason and an
   observable condition for switching.
+- A design-advice result gives the assessed change, evidence, rationale, and
+  verification step. Delivery preserves unresolved product choices and the
+  assessment's relevant constraints.
 - A reusable pattern or approved design is carried forward with its constraints.
 - The recommendation is distinguishable from actual tool or skill execution.
 - Each dispatched lead receives the necessary inputs and returns a verifiable
