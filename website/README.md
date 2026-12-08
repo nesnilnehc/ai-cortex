@@ -8,7 +8,8 @@ skills and link to `assess-ui-experience` 1.0.1 (third-party adapted) and
 `orchestrate-ui-design` 0.2.1 (native). The assessment verifies unity, economy,
 and simplicity, and the workflow carries that evidence through handoff and
 acceptance. Public HTTPS checks verified 49 runtime files and eight pinned
-GitHub files. See the [deployment receipt](.openai/deployment.json) and
+GitHub files. SkillHub accepted both uploads in `mbs-pdc`. See the
+[deployment receipt](.openai/deployment.json) and
 [publication checks](.openai/publication-20261208-ui-experience.json).
 
 ## Prior publication of the planning skills

@@ -674,5 +674,29 @@
       "sha256": "b28387dfd1490c30109c80d2110d2a219593511b67935b6edb40b6d07d052973",
       "passed": true
     }
-  ]
+  ],
+  "skillhub": {
+    "namespace": "mbs-pdc",
+    "registry": "https://skillhub.recloud.com.cn",
+    "source_commit": "19cf68256fbf765c2e100b8e5404ae3f43197b66",
+    "canonical_installation_commit": "f7b0bd20fec0a829af69176a12af10d89855fbdd",
+    "uploads": [
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "assess-ui-experience",
+        "version": "1.0.1",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/assess-ui-experience",
+        "visibility": "public"
+      },
+      {
+        "ok": true,
+        "namespace": "mbs-pdc",
+        "slug": "orchestrate-ui-design",
+        "version": "0.2.1",
+        "detailUrl": "https://skillhub.recloud.com.cn/space/mbs-pdc/orchestrate-ui-design",
+        "visibility": "public"
+      }
+    ]
+  }
 }
