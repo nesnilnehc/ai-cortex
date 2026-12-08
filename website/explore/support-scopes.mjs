@@ -1,7 +1,7 @@
-import records from './support-scopes.json?v=skill-catalog-20261208-639d8e4' with {type:'json'};
-import {dictionary,locale as currentLocale} from './locale.mjs?v=skill-catalog-20261208-639d8e4';
-import en from './locales/en.json?v=skill-catalog-20261208-639d8e4' with {type:'json'};
-import zh from './locales/zh.json?v=skill-catalog-20261208-639d8e4' with {type:'json'};
+import records from './support-scopes.json?v=skill-catalog-20261208-19cf682' with {type:'json'};
+import {dictionary,locale as currentLocale} from './locale.mjs?v=skill-catalog-20261208-19cf682';
+import en from './locales/en.json?v=skill-catalog-20261208-19cf682' with {type:'json'};
+import zh from './locales/zh.json?v=skill-catalog-20261208-19cf682' with {type:'json'};
 export function validateSupportScopes(items){
  if(!Array.isArray(items)||items.length!==2||new Set(items.map(i=>i.providerTopicId)).size!==2)throw Error('Missing support providers');
  const seen=new Set(),topics=new Set(Object.keys(dictionary.topics));
