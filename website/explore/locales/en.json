@@ -19,11 +19,9 @@
     "c11fbdf42ea": "This map records no direct call or input relationship for this skill. Sharing a topic does not mean skills must run in order.",
     "ccef6f94950": "{0}Connections: {1}",
     "c8aa3366c49": "{0}. Direct relations: {1}. Lines explain recorded relationships; they do not run skills.",
-    "c4fc6828042": "Skills open inside their topic. Long lists scroll within that topic.",
+    "c4fc6828042": "Select a topic title to expand its skills.",
     "ce0a244d87b": "{0}{1} skills",
-    "c13611c1d54": "Expand {0} skills",
     "cb68a20e391": "Complete topic relationship map",
-    "c52c3548da1": "Skills in {0}",
     "cc06e6abec6": "Skill list for {0}",
     "c0106763057": "{0} {1} {2}: {3}. Read the conditions and sources.",
     "c251a5b1b9d": "Collapse all skills",
@@ -31,7 +29,6 @@
     "c578ddb44d7": "Orange solid: conditional call or returned issue",
     "c45c99a67bb": "Green dashed: support when needed; two arrows: work in both directions",
     "ceb5e906633": "Select a relationship for its conditions. Expand a topic, then select a skill for its usage guide.",
-    "c7eaca64fc4": "{0} {1} skills",
     "c0d3ff8f53d": "Illustration for {0}",
     "cc7ecc18347": "Example: a code issue",
     "c07f643c0bc": "Example: an unclear requirement",
@@ -95,8 +92,8 @@
     "c6d31f0c3cc": "Map unavailable? Read the skill catalogue",
     "cb85f99d2f2": "Support · ",
     "ce21265bf25": "Coordinator · ",
-    "cafd4b78353": "Collapse",
-    "c00bd3960fe": "Expand"
+    "topicDetails": "About this topic",
+    "topicSkillCount": "{0}{1} skills"
   },
   "skills": {
     "archive-milestone": {
@@ -763,7 +760,7 @@
       "name": "Clarify the work",
       "purpose": "Review an existing requirement for gaps that affect implementation.",
       "note": "",
-      "hint": "Describe the intended result"
+      "hint": "Requirements, interface design and tasks"
     },
     "quality": {
       "name": "Check & repair",

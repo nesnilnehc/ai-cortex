@@ -15,20 +15,19 @@
 @media(max-width:767px){#classification-view,.capability-host .map-workspace:has(.detail-panel[data-open=true]) #classification-view{grid-template-columns:1fr}.classification-card>summary{min-height:0}.classification-card{padding:16px}.classification-body{max-height:45dvh}.capability-host:has(.detail-panel[data-open=true]) .classification-body{max-height:27dvh}.directory-type ul{grid-template-columns:1fr}.capability-host #page-title{font-size:27px}.view-switch{flex-wrap:wrap}}
 .capability-host .view-switch{position:sticky;top:0;z-index:15;background:var(--bg);padding-block:7px}
 .classification-support{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}.classification-support button{font:inherit;font-size:12px;line-height:1.7;border:0;border-left:2px dashed var(--support-color);background:var(--surface);color:var(--ink);padding:7px 10px;text-align:left}
-.capability-host .view-switch #find-tools{margin-left:auto;font-size:12px;border:1px solid var(--line);border-radius:var(--radius);padding:7px 10px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.capability-host .view-switch #find-tools{margin-left:auto;font-size:13px;font-weight:650;border:1px solid var(--accent);border-radius:var(--radius);padding:9px 12px;background:var(--accent-tint);color:var(--ink);white-space:nowrap}
 .capability-host .graph-toolbar[hidden]{display:none}
 /* A single local column keeps call indentation readable and routes in the reserved gutter. */
-#relations-view .expanded-skill-branch .standalone-roots{display:flex;flex-direction:column;gap:10px}
+#relations-view .expanded-skill-branch .standalone-roots{display:flex;flex-direction:column;gap:5px}
 #relations-view .expanded-skill-branch .skill-node{display:block}
-#relations-view .expanded-skill-branch .skill-node small{max-width:none;display:block;margin-top:4px;font-size:10px;line-height:1.4}
+#relations-view .expanded-skill-branch .skill-node small{max-width:none;display:block;margin-top:1px;font-size:10px;line-height:1.3;text-align:left}
 #relations-view .expanded-skill-branch .skill-node-list{padding-right:40px}
 @media(min-width:768px) and (max-width:1199px){body[data-panel-open=true] #relations-view .local-skill-scroll{max-height:220px}.capability-host .detail-panel[data-open=true]{max-height:50dvh}.capability-host #panel-content{height:calc(50dvh - 44px)}}
 @media(max-width:767px){body[data-panel-open=true] #relations-view .local-skill-scroll{max-height:200px}}
 .capability-host:not([data-ready=true]) .view-switch{display:none}
 
 #relations-view .expanded-skill-branch .skill-tree{display:block}
-#relations-view .expanded-skill-branch .skill-children{margin-top:8px;padding-left:0}
-#relations-view .expanded-skill-branch .skill-node small{font-size:10px;line-height:1.4}
+#relations-view .expanded-skill-branch .skill-children{margin-top:4px;padding-left:6px}
 @media(max-width:767px){body[data-panel-open=true] #relations-view .local-skill-scroll{max-height:150px}}
 
 @media(max-width:767px){#relations-view .global-topic-board{min-width:560px}body[data-panel-open=true] #relations-view .local-skill-scroll{max-height:170px}}
@@ -46,13 +45,25 @@
 .call-condition{padding-block:5px;font-weight:550}
 .classification-reference{padding-block:5px}
 .call-condition:focus-visible,.classification-reference:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#relations-view .skill-group-heading{display:block;text-align:left}
+#relations-view .skill-group-heading{display:block;position:relative;text-align:left;padding:4px 18px 4px 0;min-height:44px}
+#relations-view .skill-group-heading::after{content:'+' / '';position:absolute;top:4px;right:2px;color:var(--accent);font-size:16px}
+#relations-view .skill-group-heading[aria-expanded=true]::after{content:'−' / ''}
 #relations-view .skill-group-heading strong{display:block;font-size:15px;line-height:1.45;overflow-wrap:normal;word-break:normal;hyphens:none}
-#relations-view .skill-group-heading span{display:block;max-width:none;white-space:normal;text-align:left;font-size:11px;line-height:1.5;margin-top:5px}
-#relations-view .expanded-skill-branch .skill-node .skill-display-name+code{font-size:11px;line-height:1.4}
+#relations-view .skill-group-heading span{display:block;max-width:none;white-space:normal;text-align:left;font-size:11px;line-height:1.4;margin-top:2px}
+#relations-view .topic-help-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:28px;padding:3px 0}
+#relations-view .expanded-skill-branch .skill-node .skill-display-name{line-height:1.35}
+#relations-view .expanded-skill-branch .skill-node .skill-display-name+code{font-size:11px;line-height:1.3;margin-top:1px}
+#relations-view .expanded-skill-branch .skill-node strong{line-height:1.3;margin-top:1px}
 #relations-view .map-key{font-size:12px;line-height:1.6}
 #relations-view .map-view-note{font-size:13px}
 @media(max-width:767px){#relations-view .skill-group-heading strong{font-size:14px}#relations-view .skill-group-heading span{font-size:10px;margin-top:3px}}
+@media(max-width:767px){
+ #relations-view .global-topic-board:has(.skill-group[data-expanded=true]){min-width:700px}
+ body:not([data-panel-open=true]) #relations-view .local-skill-scroll{max-height:none;overflow:visible}
+}
+@media(max-width:1199px){
+ body[data-panel-open=true] #relations-view .local-skill-scroll:has(.skill-node[aria-pressed=true]){max-height:var(--selected-list-height,170px)}
+}
 
 /* Keep every locally scrolled reference reachable above the tablet detail sheet. */
 @media(min-width:768px) and (max-width:1199px){.capability-host:has(.detail-panel[data-open=true]) .classification-body{max-height:max(100px,min(220px,calc(50dvh - 240px)))}}

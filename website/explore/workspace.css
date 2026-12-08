@@ -167,12 +167,11 @@
 /* Skill branches are contained by their owning topic; peers remain compact. */
 .global-topic-board .skill-group[data-context]{align-self:start}
 .global-topic-board .expanded-skill-branch{margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--accent);min-width:0}
-.expanded-skill-branch>h3{font-size:11px;line-height:1.6;color:var(--accent);margin:0 0 7px;font-weight:500}
-.local-skill-scroll{max-height:min(290px,40dvh);overflow:auto;overscroll-behavior:contain;position:relative;scrollbar-width:thin;scroll-padding:8px}
+.local-skill-scroll{max-height:min(360px,50dvh);overflow:auto;overscroll-behavior:contain;position:relative;scrollbar-width:thin;scroll-padding:8px}
 .local-skill-content{position:relative;min-width:0}.local-skill-connections{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);pointer-events:none;z-index:1;overflow:visible}
 .local-skill-paths path{fill:none;stroke:currentColor;stroke-width:1.2}.local-skill-paths path[data-kind=input]{stroke-dasharray:5 4}.local-skill-paths path[data-kind=suggest]{stroke-dasharray:2 4}
-.expanded-skill-branch .skill-node-list{display:flex;flex-direction:column;gap:10px;padding:0 24px 2px 0;margin:0}
-.expanded-skill-branch .skill-tree,.expanded-skill-branch .standalone-roots{display:flex;flex-direction:column;gap:10px;min-width:0}
+.expanded-skill-branch .skill-node-list{display:flex;flex-direction:column;gap:5px;padding:0 24px 2px 0;margin:0}
+.expanded-skill-branch .skill-tree,.expanded-skill-branch .standalone-roots{display:flex;flex-direction:column;gap:5px;min-width:0}
 .expanded-skill-branch .skill-children{padding-left:6px;margin-top:0;gap:8px}.expanded-skill-branch .skill-children .skill-children{padding-left:6px}
 .expanded-skill-branch .skill-node{width:100%;padding:5px 6px;min-height:40px;column-gap:4px}.expanded-skill-branch .skill-node code{font-size:11px;line-height:1.35}.expanded-skill-branch .skill-node strong{font-size:12px;line-height:1.4}.expanded-skill-branch .skill-node small{font-size:9px;line-height:1.4;max-width:38px}
 .local-skill-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.global-topic-board .skill-group[data-expanded=true]{border-color:var(--accent);box-shadow:inset 2px 0 var(--accent)}

@@ -1,4 +1,4 @@
-import {decorateSkill} from './provenance.mjs?v=skill-catalog-20261208-19cf682';
+import {decorateSkill} from './provenance.mjs?v=skill-catalog-20261208-19cf682-relations';
 // DOM adapter: graph rendering/routing remains native and is wired by the shared host.
 export function mountRelationships(container,{getExpanded,revealSkill,revealWork,onRestore}){
  return {capture(){return {expandedTopicId:getExpanded(),scrollByRegion:Object.fromEntries([...container.querySelectorAll('[data-context]')].map(n=>[n.dataset.context,n.querySelector('.local-skill-scroll')?.scrollTop??0])),pan:{x:container.querySelector('.relations-canvas').scrollLeft,y:container.scrollTop}};},restore(saved){onRestore(saved);container.querySelector('.relations-canvas').scrollLeft=saved.pan.x;container.scrollTop=saved.pan.y;for(const n of container.querySelectorAll('[data-context]')){const port=n.querySelector('.local-skill-scroll');if(port)port.scrollTop=saved.scrollByRegion[n.dataset.context]??0;}},reveal(target){if(target.kind==='skill')return revealSkill(target.id);if(target.kind==='work'||target.kind==='support')return revealWork(target.id);}};
@@ -24,10 +24,20 @@ function drawSkillEdges(id=getGraphSelection()){
 function ensureTopicVisible(id){
  if(getActiveView()!=="relations")return;
  const section=document.querySelector(`.skill-group[data-context="${id}"]`),viewport=$('.relations-canvas'),v=viewport.getBoundingClientRect();let rect=section.getBoundingClientRect();if(rect.left<v.left+8)viewport.scrollLeft+=rect.left-v.left-8;else if(rect.right>v.right-8)viewport.scrollLeft+=rect.right-v.right+8;rect=section.getBoundingClientRect();
- const limit=matchMedia('(max-width:1199px)').matches&&$('#detail-panel').dataset.open==='true'?$('#detail-panel').getBoundingClientRect().top-10:innerHeight-12;
+ const top=$('.view-switch').getBoundingClientRect().height+8;
+ const sheetOpen=innerWidth<1200&&$('#detail-panel').dataset.open==='true';
+ const limit=sheetOpen?$('#detail-panel').getBoundingClientRect().top-10:innerHeight-12;
  const port=section.querySelector('.local-skill-scroll'),selected=section.querySelector('.skill-node[aria-pressed=true]');
- if(port&&selected&&$('#detail-panel').dataset.open==='true'&&innerWidth<1200){const header=port.getBoundingClientRect().top-rect.top;port.style.maxHeight=`${Math.max(selected.getBoundingClientRect().height+2,Math.min(innerWidth<768?170:220,limit-24-header))}px`;alignLocalSkill(selected.dataset.skill);rect=section.getBoundingClientRect();}
- const delta=rect.top<12?rect.top-12:rect.bottom>limit?Math.min(rect.bottom-limit,rect.top-12):0;
+ if(selected&&sheetOpen){
+  const headerHeight=port.getBoundingClientRect().top-rect.top;
+  const availableHeight=Math.min(innerWidth<768?170:220,limit-top-headerHeight);
+  const minimumHeight=selected.getBoundingClientRect().height+2;
+  port.style.setProperty('--selected-list-height',`${Math.max(minimumHeight,availableHeight)}px`);
+  alignLocalSkill(selected.dataset.skill);
+  rect=section.getBoundingClientRect();
+ }
+ let delta=rect.top<top?rect.top-top:rect.bottom>limit?Math.min(rect.bottom-limit,rect.top-top):0;
+ if(selected&&sheetOpen)delta=Math.max(delta,selected.getBoundingClientRect().bottom-limit);
  if(delta)window.scrollBy({top:delta,behavior:'instant'});
 }
 function alignLocalSkill(id){
@@ -38,11 +48,12 @@ function alignLocalSkill(id){
 function renderMap(){
  const groups=graph.groups.map(group=>{
   const section=document.createElement('section');section.className='skill-group';section.dataset.context=group.id;
-  const heading=document.createElement('button');heading.type='button';heading.dataset.node=group.id;heading.className='skill-group-heading';heading.setAttribute('aria-controls','detail-panel');
-  const title=document.createElement('strong'),count=document.createElement('span');title.textContent=group.title;count.textContent=t('ce0a244d87b',[group.availability==='anytime'?t('cb85f99d2f2'):'',group.skills.length]);heading.append(title,count);heading.addEventListener('click',()=>{openNode(group.id,heading);setPanelMode('work');highlightSkill(null);});
   const list=document.createElement('div');list.className='skill-node-list';list.id=`skills-${group.id}`;list.hidden=true;
-  const toggle=document.createElement('button');toggle.type='button';toggle.className='topic-toggle';toggle.dataset.toggle=group.id;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',list.id);toggle.textContent=t('c13611c1d54',[group.skills.length]);
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='skill-group-heading topic-toggle';toggle.dataset.toggle=group.id;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',list.id);
+  const title=document.createElement('strong'),count=document.createElement('span');title.textContent=group.title;count.textContent=t('topicSkillCount',[group.availability==='anytime'?t('cb85f99d2f2'):'',group.skills.length]);toggle.append(title,count);
   toggle.addEventListener('click',()=>{topicState.toggle(group.id);if(getSelectedNode()&&(!topicState.expanded().includes(group.id)||getSelectedNode()!==group.id)){closePanel();toggle.focus();}syncTopics();if(topicState.expanded().includes(group.id))ensureTopicVisible(group.id);});
+  const details=document.createElement('button');details.type='button';details.className='topic-help-link';details.dataset.node=group.id;details.textContent=t('topicDetails');details.setAttribute('aria-label',`${details.textContent} · ${group.title}`);details.setAttribute('aria-controls','detail-panel');
+  details.addEventListener('click',()=>{openNode(group.id,details);setPanelMode('work');highlightSkill(null);});
   const summary=document.createElement('p');summary.className='topic-summary';summary.textContent=group.summary;
 
   function createTree(node){
@@ -60,19 +71,19 @@ function renderMap(){
    const scopeButton=document.createElement('button');scopeButton.className='support-scope-label';scopeButton.textContent=scope.label;scopeButton.dataset.supportScope=group.id;scopeButton.addEventListener('click',()=>showSupport(group.id,scopeButton));section.append(scopeButton);
   }
   const note=document.createElement('p');note.className='skill-group-note';note.textContent=group.note;note.hidden=!group.note;const loop=topicMap.loops.find(loop=>loop.from===group.id);
-  section.append(heading,summary,toggle);if(loop){const button=document.createElement('button');button.type='button';button.className='topic-loop';button.dataset.topicRelation=loop.id;button.textContent=`↶ ${loop.label}`;button.addEventListener('click',()=>showTopicRelation(loop));section.append(button);}section.append(note,list);return section;
+  section.append(toggle,summary,details);if(loop){const button=document.createElement('button');button.type='button';button.className='topic-loop';button.dataset.topicRelation=loop.id;button.textContent=`↶ ${loop.label}`;button.addEventListener('click',()=>showTopicRelation(loop));section.append(button);}section.append(note,list);return section;
  });
  const board=document.createElement('div');board.className='global-topic-board';board.setAttribute('aria-label',t('cb68a20e391'));
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='topic-connections';svg.setAttribute('aria-hidden','true');svg.innerHTML='<defs><marker id="topic-support-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0,0 L7,3.5 L0,7" fill="var(--support-color)"/></marker><marker id="topic-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0,0 L7,3.5 L0,7" fill="currentColor"/></marker></defs><g id="topic-edge-paths"></g>';board.append(svg);
  for(const node of globalTopics.nodes){
   const section=groups.find(group=>group.dataset.context===node.id);section.style.setProperty('--topic-row',node.row);section.style.setProperty('--topic-column',node.column);
   const list=section.querySelector('.skill-node-list');const branch=document.createElement('section');branch.className='expanded-skill-branch';branch.dataset.branch=node.id;branch.hidden=true;
-  const title=document.createElement('h3');title.textContent=t('c52c3548da1',[getNodeDetails(node.id).title]);
   const port=document.createElement('div');port.className='local-skill-scroll';port.setAttribute('aria-label',t('cc06e6abec6',[getNodeDetails(node.id).title]));port.tabIndex=0;
   const content=document.createElement('div');content.className='local-skill-content';
   const lines=document.createElementNS('http://www.w3.org/2000/svg','svg');lines.classList.add('local-skill-connections');lines.setAttribute('aria-hidden','true');lines.innerHTML=`<defs><marker id="local-arrow-${node.id}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="currentColor"/></marker></defs><g class="local-skill-paths"></g>`;
-  content.append(lines,list);port.append(content);branch.append(title,port);section.append(branch);
-  const hint=document.createElement('p');hint.className='topic-purpose';hint.textContent=node.hint;section.insertBefore(hint,section.querySelector('.topic-toggle'));
+  content.append(lines,list);port.append(content);branch.append(port);section.append(branch);
+  const hint=document.createElement('p');hint.className='topic-purpose';hint.id=`topic-purpose-${node.id}`;hint.textContent=node.hint;section.insertBefore(hint,section.querySelector('.topic-help-link'));
+  section.querySelector('.topic-toggle').setAttribute('aria-describedby',hint.id);
   section.querySelector('.topic-summary').hidden=true;section.querySelector('.skill-group-note').hidden=true;board.append(section);
  }
  const labels=globalTopics.edges.map(edge=>{const button=document.createElement('button');button.type='button';button.className='global-topic-edge-label';button.dataset.topicRelation=edge.id;button.dataset.kind=edge.kind;button.textContent=edge.label;button.setAttribute('aria-label',t('c0106763057',[getNodeDetails(edge.from).title,edge.bidirectional?'↔':'→',getNodeDetails(edge.to).title,edge.label]));button.addEventListener('click',()=>showTopicRelation(edge));board.append(button);return button;});
@@ -99,7 +110,7 @@ function drawTopicEdges(){
 }
 function syncTopics(){
  const active=globalTopics.nodes.find(node=>topicState.expanded().includes(node.id));for(let column=1;column<=4;column++)$('.global-topic-board').style.setProperty(`--topic-col-${column}`,active?.column===column?'2fr':'1fr');
- for(const group of graph.groups){const open=topicState.expanded().includes(group.id),section=document.querySelector(`.skill-group[data-context="${group.id}"]`);section.dataset.expanded=String(open);document.getElementById(`skills-${group.id}`).hidden=!open;document.querySelector(`[data-branch="${group.id}"]`).hidden=!open;const button=section.querySelector('.topic-toggle');button.setAttribute('aria-expanded',String(open));button.textContent=t('c7eaca64fc4',[open?t('cafd4b78353'):t('c00bd3960fe'),group.skills.length]);}
+ for(const group of graph.groups){const open=topicState.expanded().includes(group.id),section=document.querySelector(`.skill-group[data-context="${group.id}"]`);section.dataset.expanded=String(open);document.getElementById(`skills-${group.id}`).hidden=!open;document.querySelector(`[data-branch="${group.id}"]`).hidden=!open;section.querySelector('.topic-toggle').setAttribute('aria-expanded',String(open));}
  drawSkillEdges();drawTopicEdges();
 }
 function revealTopic(id){topicState.reveal(id);syncTopics();}
