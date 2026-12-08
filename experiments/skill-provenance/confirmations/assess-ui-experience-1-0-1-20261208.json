@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-08",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "Clarifies the existing read-only scope, stop point before a possible write, and source fallback when a reliable recommendation cannot be made. Creative method sources are unchanged.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-1-20261208.json"
+    }
+  ],
+  "subject_digest": "06684ade3cc6761b598e7031c1c1895d1a4d87873072852eaaa8fc54ca4f4699"
+}

@@ -3,7 +3,7 @@ name: orchestrate-ui-design
 description: Coordinate UI experience improvement, interface design, and review. Route requests for advice on an existing interface to an assessment, or select one lead per prototype, implementation, review, or functional-design handoff.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Orchestrate UI Design
@@ -55,17 +55,20 @@ Choose the entry from the requested result:
 Use a suitable project assessment workflow or
 [`assess-ui-experience`](../assess-ui-experience/SKILL.md) for design advice.
 For a requested redesign, take this step when an unresolved problem could
-change the choice or scope of the deliverable. An approved design that settles
+change the design direction or scope of the work. An approved design that settles
 the requested delivery can proceed directly to lead selection. Advice can
 proceed without an approved parent requirement.
 
-Pass the concern, target, available evidence, and constraints to the assessment
-lead. Return its recommended change, rationale, scope, and verification step
-when the user asks for advice only. For authorized delivery, carry the relevant
-evidence or design revision, selected recommendation, reuse constraints, and
-verification criteria into the normal handoff. Keep material product choices
-open for the decision owner. An assessment can support a later deliverable
-while its production has its own lead.
+Use [Check and dispatch the lead](#check-and-dispatch-the-lead) with the user's
+concern, target, available evidence, and constraints. When the user asks for
+advice only, return the assessment result and preserve its evidence, rationale,
+scope, verification criteria and statuses, and open choices. A concise reply
+still accounts for each design-principle check the assessment returned.
+For authorized delivery, carry the selected recommendation, evidence and
+applicable revision, reuse constraints, and checks with their statuses into the
+[existing handoff](../../docs/guides/ui-design-decisions.md#hand-off-to-implementation-and-acceptance).
+Keep material product choices open for the decision owner. A later deliverable
+has its own production lead.
 
 ## Select one lead
 
@@ -130,9 +133,9 @@ unverified prerequisite and return the recommendation.
    variants, or exporting the result. Check the target workspace, output
    format, and [authorization for external actions and disclosures](../../AGENTS.md#external-resources-and-links).
 3. Carry the decision to resolve, project constraints, source revision, and
-   required output to the selected lead. Check that its output meets the
-   requested format and record the returned artifact and revision. Report the
-   intended lead and actual calls distinctly.
+   required output to the selected lead. Check that the result meets the
+   requested output. Record any returned artifact and revision. Advice may be
+   delivered in the reply. Report the intended lead and actual calls distinctly.
 
 If an optional lead is unavailable, apply the same selection order to the
 remaining eligible workflows. A required format may use another authorized
@@ -141,11 +144,11 @@ required a particular lead. If the required lead, workspace, or format is
 unavailable, name the blocker and continue independent work in scope. Accept
 a supplied artifact when it satisfies the intended handoff.
 
-If a call fails, times out, or returns an unverified format or revision,
-check the target for any partial or completed write before retrying or
-switching leads. Dependent stages require a verified artifact. When the
-target state cannot be verified within scope, report the gap and continue
-only independent work.
+If a call that could write fails, times out, or returns an unverified format or
+revision, check the target for a partial or completed write before retrying or
+switching leads. Verify each dependent result in its required form, including
+the revision of any artifact. If a dependency cannot be verified within scope,
+report the gap and continue only independent work.
 
 ## Compose, review, and hand off
 
@@ -188,12 +191,11 @@ only independent work.
 
 - Every current deliverable has one recommended lead, with a reason and an
   observable condition for switching.
-- A design-advice result gives the assessed change, evidence, rationale, and
-  verification step. Delivery preserves unresolved product choices and the
-  assessment's relevant constraints.
+- Advice replies and delivery handoffs preserve evidence, rationale, checks and
+  their statuses, and unresolved choices from the assessment.
 - A reusable pattern or approved design is carried forward with its constraints.
 - The recommendation is distinguishable from actual tool or skill execution.
 - Each dispatched lead receives the necessary inputs and returns a verifiable
-  artifact, or the handoff identifies the missing capability or evidence.
+  result in the requested form, or the handoff identifies the gap.
 - The handoff names the reviewed revision and reports review and approval as
   distinct facts.

@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-08",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "Preserves the existing assessment result and per-check verification statuses in advice and delivery. Clarifies that advice can be returned as prose and limits write recovery checks to calls with possible writes. No new creative sources informed the change.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-2-1-20261208.json"
+    }
+  ],
+  "subject_digest": "be4e9857f23536afe47f2416fd89f93b7641bf5b2b0c04fe25a23fe1a73889b9"
+}

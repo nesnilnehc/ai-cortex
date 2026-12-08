@@ -3,7 +3,7 @@ name: assess-ui-experience
 description: Assess an existing interface when a user is unhappy with how a feature, screen, or product looks or works and wants advice on what to change and why. Return a read-only recommendation grounded in the tasks and evidence in scope.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Assess UI Experience
@@ -38,13 +38,14 @@ adding work to the main task.
    they want to improve, and which screens or flows are in scope. Use the
    project's accessible materials to resolve ambiguity. If the target cannot be
    identified, ask for the screen, flow, or artifact needed to identify it.
-2. Inspect the current experience and relevant project constraints. Prefer a
-   running flow for behavior when access permits. Use screenshots, approved
-   designs, product principles, shared components, feedback, or code as evidence
-   for what each can show. Name the source or observed state. A screenshot
-   supports observations about visible content and hierarchy. Treat behavior
-   inferred from it, and causal explanations of feedback, as hypotheses until
-   checked. State what the available evidence could not establish.
+2. Inspect the current experience and relevant project constraints. Use an
+   available, authorized way to inspect a running flow without changing user or
+   project data. Stop before a control that might write to that data. Where the
+   flow is unavailable or stops there, use an existing recording, screenshots,
+   approved designs, feedback, or local code and tests. Inspect relevant product
+   principles and shared components for context. Name what each source
+   establishes. A screenshot shows visible content and hierarchy. Behavior
+   inferred from it and explanations of feedback remain hypotheses until checked.
 3. Tie each material issue to the task or visual goal it affects. Apply the
    three principles to the observed design decision. If you propose an additional
    product principle, label it as a proposal. Show how the decision is expressed
@@ -64,8 +65,9 @@ adding work to the main task.
   still open. Compare alternatives against the same task or visual goal when
   they offer meaningfully different outcomes.
 - **Limited evidence.** Give a provisional recommendation when the available
-  evidence supports one. Name the smallest observation that could change the
-  recommendation. A single symptom does not establish a system-wide cause.
+  evidence supports one. If it does not support a choice, report the usable
+  observations and the smallest missing observation needed to make one. Keep
+  the scope within the evidence.
 
 Return the scope, material observations and hypotheses, the preferred change
 and its rationale, relevant constraints, and verification criteria. For each

@@ -48,7 +48,7 @@
           "path": "experiments/skill-provenance/evidence/assess-ui-experience-0-1-0.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-0-20261208.json"
+          "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-1-20261208.json"
         }
       ],
       "sources": [
@@ -63,22 +63,22 @@
           "adaptation": "Contrast the current and proposed experience with the same task and relevant context. Use a practical verification step suited to the available evidence without requiring a formal research study."
         }
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "reviewed_files": {
-        "SKILL.md": "23832b0576596ad6714d6c8528764f9ee77017522987b1191d0429c23f8206c3"
+        "SKILL.md": "5a2e8b8a25e2ecc9ee66cd385c288dc4ba1c6dc26883ac36948b166164c634a7"
       },
       "decision": {
         "maintainer": "AI Cortex repository maintainer",
         "confirmed_at": "2026-12-08",
         "action": "confirmed",
         "classification": "third_party_adapted",
-        "rationale": "The maintainer supplied Consistency, Economy, and Simplicity as the top-level design principles. The revision requires an observable check for each applicable principle using the existing handoff and acceptance. The previously reviewed creative sources remain applicable; no sources or distributed files were added.",
+        "rationale": "Clarifies the existing read-only scope, stop point before a possible write, and source fallback when a reliable recommendation cannot be made. Creative method sources are unchanged.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-0-20261208.json"
+            "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-1-20261208.json"
           }
         ],
-        "subject_digest": "df9d1481b679236376562aa85f5a8f4a33fb4efe27dd93afdcbb987ac15a8db6"
+        "subject_digest": "06684ade3cc6761b598e7031c1c1895d1a4d87873072852eaaa8fc54ca4f4699"
       }
     },
     "automate-tests": {
@@ -1568,9 +1568,9 @@
     },
     "orchestrate-ui-design": {
       "classification": "native",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "reviewed_files": {
-        "SKILL.md": "670df23dea96b34adadb81dbcb731e87631a13309784e28fd30e0073469365ab"
+        "SKILL.md": "b28387dfd1490c30109c80d2110d2a219593511b67935b6edb40b6d07d052973"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/orchestrate-ui-design.json": "0487329c2b975b93df75eb3d90c6e80f6cd64df9536d8f0e30687ecccfcc9fc4"
@@ -1581,7 +1581,7 @@
           "path": "experiments/skill-provenance/evidence/orchestrate-ui-design.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-2-0-20261208.json"
+          "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-2-1-20261208.json"
         }
       ],
       "creation": {
@@ -1595,13 +1595,13 @@
         "confirmed_at": "2026-12-08",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "Adds an optional local route to the assessment and carries its result into existing handoff. No external material was used to write the orchestration change.",
+        "rationale": "Preserves the existing assessment result and per-check verification statuses in advice and delivery. Clarifies that advice can be returned as prose and limits write recovery checks to calls with possible writes. No new creative sources informed the change.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-2-0-20261208.json"
+            "path": "experiments/skill-provenance/confirmations/orchestrate-ui-design-0-2-1-20261208.json"
           }
         ],
-        "subject_digest": "3274ae830b45cb8ca32f12900e205d07c7c3488178d5f8911d54e34a1cb5b73f"
+        "subject_digest": "be4e9857f23536afe47f2416fd89f93b7641bf5b2b0c04fe25a23fe1a73889b9"
       }
     },
     "plan-milestones": {
