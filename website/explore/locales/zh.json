@@ -107,6 +107,14 @@
       "result": "有来源的归档快照或预览；不会因归档就把未完成工作改成完成，写入需在授权范围内。",
       "name": "归档里程碑"
     },
+    "assess-ui-experience": {
+      "purpose": "评估现有界面并提出改进建议",
+      "when": "你能指出哪个界面不好用，希望知道怎么改以及为什么。",
+      "provide": "不满意之处、界面或操作流程，以及已有反馈、设计或交互证据。",
+      "use": "请用 assess-ui-experience 建议怎么改，说明理由并给出验证方法。",
+      "result": "一份只读改进建议，说明证据、适用范围、需要保留的约束和验证方法。",
+      "name": "评估界面体验"
+    },
     "automate-tests": {
       "purpose": "发现并运行项目测试",
       "when": "想运行项目已有测试，不确定正确命令和环境限制。",
@@ -340,11 +348,11 @@
       "name": "协调路线图规划"
     },
     "orchestrate-ui-design": {
-      "purpose": "为每项界面设计交付物选定一个主力，协调后续交接",
-      "when": "新建界面，或显著调整交互、导航或视觉时，需要选用设计技能或完成设计交接。",
-      "provide": "交付物、目标平台、所需格式、已有组件，以及已批准的需求或设计。",
-      "use": "请用 orchestrate-ui-design 为每项交付物推荐一个主力，说明理由和改选条件。如果需要交接，把选定的设计带入评审。",
-      "result": "带理由和改选条件的推荐，或包含所选设计版本、评审状态和下一责任人的交接记录。",
+      "purpose": "协调界面改进、设计与交接",
+      "when": "你希望获得存量界面的改进建议、选择主导技能，或完成交付交接。",
+      "provide": "体验问题或所需交付物、平台、格式，以及已有证据或批准的设计。",
+      "use": "请用 orchestrate-ui-design 安排界面体验评估，或为本次交付选择一个主导技能。",
+      "result": "设计改进建议、主导技能推荐，或包含设计版本和评审状态的交接记录。",
       "name": "协调界面设计"
     },
     "plan-milestones": {
@@ -1045,6 +1053,7 @@
       "stage": "design",
       "summary": "搜索哪些内容？没有结果时怎么办？动手前，把这些问题讲清楚，再检查有没有遗漏。",
       "skills": [
+        "assess-ui-experience",
         "orchestrate-ui-design",
         "orchestrate-repair-requirements-loop",
         "review-requirements",
@@ -1057,7 +1066,7 @@
         "review-functional-design",
         "review-technical-design"
       ],
-      "boundary": "界面设计先选定主力，再交接选定的方案。评审发现的问题回到对应的需求、设计或任务中修订并复核。",
+      "boundary": "现有界面的问题尚未解决时先评估体验。需要交付时选择主导技能，并传递选定的设计方案。",
       "prompt": "请先直接追问并补充现有需求中没说清楚的内容，保留需要我决定的业务取舍。沿用项目已采用的约定；需要统一文档结构或正式审查时，再参考适用的 AI Cortex Spec、Rule 或 Skill，不强制每次对话都走一套流程。",
       "examples": [
         "requirements"
@@ -1646,6 +1655,10 @@
     "order__review-observability__review-testing": {
       "label": "工程审查顺序",
       "condition": "在已选择的代码审查工程门内，按固定顺序评估；不适用的检查记录原因，不代表所有工作都要执行此链。"
+    },
+    "orchestrate-ui-design__assess-ui-experience": {
+      "label": "评估现有界面",
+      "condition": "用户需要设计改进建议，且项目没有适用的评估流程时，界面设计编排调用体验评估技能。"
     }
   },
   "loops": {
@@ -1783,6 +1796,7 @@
         "id": "design",
         "title": "协调设计与审查项目工作",
         "skills": [
+          "assess-ui-experience",
           "orchestrate-ui-design",
           "orchestrate-repair-requirements-loop",
           "review-functional-design",

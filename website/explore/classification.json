@@ -38,6 +38,7 @@
     {
       "id": "map-quality",
       "skillIds": [
+        "assess-ui-experience",
         "orchestrate-ui-design",
         "review-architecture",
         "review-codebase",

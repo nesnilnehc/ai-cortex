@@ -107,6 +107,14 @@
       "result": "A source-backed archive snapshot or preview. Archiving does not mark unfinished work complete; writes stay within authorization.",
       "name": "archive-milestone"
     },
+    "assess-ui-experience": {
+      "purpose": "Recommend improvements to an existing interface",
+      "when": "You know which interface feels wrong and want a reasoned design recommendation.",
+      "provide": "The concern, screen or flow, and any available feedback, design, or interaction evidence.",
+      "use": "Use assess-ui-experience to recommend what to change, explain why, and propose a verification step.",
+      "result": "A scoped read-only recommendation with evidence, constraints, and a way to verify the improvement.",
+      "name": "assess-ui-experience"
+    },
     "automate-tests": {
       "purpose": "Discover and run project tests",
       "when": "You want to run existing project tests but do not know the correct commands or environment limits.",
@@ -340,11 +348,11 @@
       "name": "orchestrate-roadmap-planning"
     },
     "orchestrate-ui-design": {
-      "purpose": "Choose one lead per interface design deliverable and coordinate the handoff",
-      "when": "You need a recommendation or a design handoff for a new interface or a significant change to interaction, navigation, or visuals.",
-      "provide": "Requested deliverable, platform, required format, existing components, and any approved requirements or designs.",
-      "use": "Use orchestrate-ui-design to recommend one lead per deliverable, explain why it fits, and state when to switch. Carry the selected design into review and handoff when requested.",
-      "result": "A recommendation with its rationale and switch condition, or a handoff with the selected design revision, review status, and next owner.",
+      "purpose": "Coordinate interface improvement, design, and handoff",
+      "when": "You want advice on an existing interface, a design lead recommendation, or a delivery handoff.",
+      "provide": "Your concern or requested deliverable, platform, required format, and any available evidence or approved design.",
+      "use": "Use orchestrate-ui-design to route an interface assessment or select one lead for the requested deliverable.",
+      "result": "A design recommendation, a lead recommendation, or a handoff with the design revision and review status.",
       "name": "orchestrate-ui-design"
     },
     "plan-milestones": {
@@ -1045,6 +1053,7 @@
       "stage": "design",
       "summary": "What does search include? What happens with no matches? Clarify those questions before coding, then check for omissions.",
       "skills": [
+        "assess-ui-experience",
         "orchestrate-ui-design",
         "orchestrate-repair-requirements-loop",
         "review-requirements",
@@ -1057,7 +1066,7 @@
         "review-functional-design",
         "review-technical-design"
       ],
-      "boundary": "For interface design, choose a lead and carry the selected design into handoff. Review findings go back to the affected requirement, design or task for repair and re-review.",
+      "boundary": "Assess an existing experience when the design problem is open. Choose a lead for a requested deliverable and carry the selected design into handoff.",
       "prompt": "First ask directly about unclear parts of the existing requirement and update them, leaving business trade-offs for me. Follow adopted conventions; use relevant AI Cortex Specs, Rules or Skills when structure/review warrants them, without forcing a workflow on every conversation.",
       "examples": [
         "requirements"
@@ -1646,6 +1655,10 @@
     "order__review-observability__review-testing": {
       "label": "Engineering review order",
       "condition": "Within the selected code-review engineering gate, evaluate in the fixed order; record inapplicable checks. This is not a mandatory workflow for every task."
+    },
+    "orchestrate-ui-design__assess-ui-experience": {
+      "label": "Assess the current interface",
+      "condition": "The UI design workflow invokes an assessment when design advice is requested and no equivalent project workflow covers it."
     }
   },
   "loops": {
@@ -1783,6 +1796,7 @@
         "id": "design",
         "title": "Coordinate design and review project work",
         "skills": [
+          "assess-ui-experience",
           "orchestrate-ui-design",
           "orchestrate-repair-requirements-loop",
           "review-functional-design",

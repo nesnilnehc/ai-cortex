@@ -12,6 +12,18 @@
       },
       "entry": "public"
     },
+    "assess-ui-experience": {
+      "id": "assess-ui-experience",
+      "description": "Assess an existing interface when a user is unhappy with how a feature, screen, or product looks or works and wants advice on what to change and why. Return a read-only recommendation grounded in the tasks and evidence in scope.",
+      "owner": "design",
+      "sourcePaths": [
+        "skills/assess-ui-experience/SKILL.md"
+      ],
+      "sourceHashes": {
+        "skills/assess-ui-experience/SKILL.md": "a0c76c4d9c33d86a76644091ee0c3f83b8c6944dbb38b4d96a6dec6199628cf4"
+      },
+      "entry": "public"
+    },
     "automate-tests": {
       "id": "automate-tests",
       "description": "Discover and execute repository test commands safely with evidence-based command selection and safety guardrails.",
@@ -362,13 +374,13 @@
     },
     "orchestrate-ui-design": {
       "id": "orchestrate-ui-design",
-      "description": "Coordinate interface design and review from an approved requirement through functional-design handoff for a new interface or a significant change to interaction, navigation, or visuals. Select one lead per deliverable, record the rationale, and preserve the selected design through handoff.",
+      "description": "Coordinate UI experience improvement, interface design, and review. Route requests for advice on an existing interface to an assessment, or select one lead per prototype, implementation, review, or functional-design handoff.",
       "owner": "design",
       "sourcePaths": [
         "skills/orchestrate-ui-design/SKILL.md"
       ],
       "sourceHashes": {
-        "skills/orchestrate-ui-design/SKILL.md": "a42eac73be44726f2a2d7f884e32521af37ba3ce96c49030392eeea1ad84c851"
+        "skills/orchestrate-ui-design/SKILL.md": "670df23dea96b34adadb81dbcb731e87631a13309784e28fd30e0073469365ab"
       },
       "entry": "public"
     },
