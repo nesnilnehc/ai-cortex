@@ -2,13 +2,23 @@
 
 ## Current publication
 
-Sites version 48 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
-The deployment uses GitHub commit `62c2660`. Both language editions list 79
-skills and link to five revised planning skills. Work-item capture and planning
-can proceed when strategic goals are unavailable and the decision has enough
-other evidence. Public HTTPS checks verified 49 runtime files and 21 pinned
-GitHub files. SkillHub accepted all five uploads in `mbs-pdc`. See the
-[deployment receipt](.openai/deployment.json) and
+Sites version 49 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment uses GitHub commit `86882ed`. Both language editions list 80
+skills and link to `assess-ui-experience` 1.0.1 (third-party adapted) and
+`orchestrate-ui-design` 0.2.1 (native). The assessment verifies unity, economy,
+and simplicity, and the workflow carries that evidence through handoff and
+acceptance. Public HTTPS checks verified 49 runtime files and eight pinned
+GitHub files. See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20261208-ui-experience.json).
+
+## Prior publication of the planning skills
+
+Sites version 48 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment used GitHub commit `62c2660`. Both language editions listed 79
+skills and linked to five revised planning skills. Work-item capture and
+planning can proceed when strategic goals are unavailable and the decision has
+enough other evidence. Public HTTPS checks verified 49 runtime files and 21
+pinned GitHub files. SkillHub accepted all five uploads in `mbs-pdc`. See the
 [publication checks](.openai/publication-20261207-planning-skills.json).
 
 ## Prior publication of the catalogue skills
