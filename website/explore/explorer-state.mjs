@@ -1,6 +1,6 @@
-import metadata from './skill-metadata.json?v=skill-catalog-20261208-ed15aa6' with {type:'json'};
-import {classification,relationships} from './relationship-model.mjs?v=skill-catalog-20261208-ed15aa6';
-import {getGlobalTopicGraph} from './global-topic-graph.mjs?v=skill-catalog-20261208-ed15aa6';
+import metadata from './skill-metadata.json?v=skill-catalog-20261208-639d8e4' with {type:'json'};
+import {classification,relationships} from './relationship-model.mjs?v=skill-catalog-20261208-639d8e4';
+import {getGlobalTopicGraph} from './global-topic-graph.mjs?v=skill-catalog-20261208-639d8e4';
 const relationIds=new Set([...relationships,...getGlobalTopicGraph().edges,...getGlobalTopicGraph().loops].map(e=>e.id));
 export function createExplorerState(initial={}){
  const state={view:'classification',selectedSkillId:null,selectedWorkId:null,selectedRelationId:null,detail:{open:false,target:null,mode:'usage'},lookup:{open:false,query:''},viewState:{classification:{expandedCategoryIds:[],scrollByRegion:{}},relations:{expandedTopicId:null,scrollByRegion:{},pan:{x:0,y:0}}}};

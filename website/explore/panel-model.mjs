@@ -1,6 +1,6 @@
-import {dictionary} from './locale.mjs?v=skill-catalog-20261208-ed15aa6';
-import {catalog} from './workflow.mjs?v=skill-catalog-20261208-ed15aa6';
-import metadata from './skill-metadata.json?v=skill-catalog-20261208-ed15aa6' with {type:'json'};
+import {dictionary} from './locale.mjs?v=skill-catalog-20261208-639d8e4';
+import {catalog} from './workflow.mjs?v=skill-catalog-20261208-639d8e4';
+import metadata from './skill-metadata.json?v=skill-catalog-20261208-639d8e4' with {type:'json'};
 export function getNodeDetails(id){
  if(!Object.hasOwn(dictionary.contexts,id))throw Error('Unknown node');
  const detail=structuredClone(dictionary.contexts[id]);
