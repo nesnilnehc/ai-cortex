@@ -3,7 +3,7 @@ name: assess-ui-experience
 description: Assess an existing interface when a user is unhappy with how a feature, screen, or product looks or works and wants advice on what to change and why. Return a read-only recommendation grounded in the tasks and evidence in scope.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Assess UI Experience
@@ -12,6 +12,25 @@ Use the user's concern, a locatable interface, and available project evidence to
 recommend an improvement. A formal requirement or design system is optional. The
 result is advice. Leave prototypes, implementation, and approval to the workflow
 the user authorizes for those results.
+
+## Design principles
+
+- **Consistency.** Use the same terms, meanings, and feedback for equivalent
+  actions and states. Use native patterns when the interface spans platforms.
+  Compare the affected flows for matching labels and expected behavior.
+- **Economy.** Reduce the work people need to complete or recover a task. Reuse
+  suitable components and patterns to reduce maintenance. Compare the steps,
+  waiting, rework, or variants that the decision could change.
+- **Simplicity.** Make the current task, essential information, and next action
+  easy to identify. Keep secondary actions discoverable when needed. Check
+  whether people can identify the next step and find a relevant secondary action
+  without prompting.
+
+Use the project's design principles and constraints to resolve trade-offs.
+When these principles compete, protect the core task and accessibility, then
+explain which improvement matters most in the user's context. For example,
+putting a frequent action in overflow can clarify a crowded toolbar while
+adding work to the main task.
 
 ## Establish what needs to improve
 
@@ -26,12 +45,11 @@ the user authorizes for those results.
    supports observations about visible content and hierarchy. Treat behavior
    inferred from it, and causal explanations of feedback, as hypotheses until
    checked. State what the available evidence could not establish.
-3. Tie each material issue to the task or visual goal it affects. Use the
-   project's design principles to explain which experience to protect in a
-   trade-off. If none is documented, label any principle you propose for this
-   decision. Show how the project can express it through its design language,
-   such as the wording, component, layout, or feedback. Preserve the task
-   behavior and accessibility or platform constraints relevant to the change.
+3. Tie each material issue to the task or visual goal it affects. Apply the
+   three principles to the observed design decision. If you propose an additional
+   product principle, label it as a proposal. Show how the decision is expressed
+   in wording, components, layout, or feedback. Preserve relevant task behavior
+   and accessibility or platform constraints.
 
 ## Recommend and verify
 
@@ -50,11 +68,17 @@ the user authorizes for those results.
   recommendation. A single symptom does not establish a system-wide cause.
 
 Return the scope, material observations and hypotheses, the preferred change
-and its rationale, relevant constraints, and a practical verification step.
-State any open choice or evidence gap that could change the recommendation.
-Describe a check that can distinguish the proposed result from the current
-experience. For a task, use the same goal and relevant context for both. For a
-visual change, check the relevant appearance in addition to any affected task.
+and its rationale, relevant constraints, and verification criteria. For each
+principle, state what the decision changes or preserves and how to check it. If
+a principle has no material effect, explain why within the assessed scope.
+Name any open choice or evidence gap that could change the recommendation.
+
+Use the same goal and relevant context when comparing the current and proposed
+designs. Check appearance for visual changes as well as any affected task.
+Tie verification results to the version and evidence actually checked. Mark
+unrun and inconclusive checks as pending. When the recommendation moves into
+delivery, carry the rationale and checks into the existing
+[handoff and acceptance](../../docs/guides/ui-design-decisions.md#hand-off-to-implementation-and-acceptance).
 
 ## Example
 
@@ -62,14 +86,18 @@ A notes screen labels its primary action `On-device AI`. User feedback says
 people cannot find how to organize a note, and an interaction trace shows that
 the action opens organization options. Recommend `Organize note` as the visible
 action and surface processing-location information where it informs a choice.
-Preserve the options sheet. Check whether users can find the entry without a
-hint and still find the processing information when they need it. Keep the
-recommendation local unless other flows show the same naming problem.
+For consistency, compare the label with other entry points for the same action.
+For economy, confirm it still opens the existing options sheet in one action.
+For simplicity, ask people to find the entry without a hint and locate the
+processing information when needed. Keep the recommendation local unless other
+flows show the same naming problem.
 
 ## Self-check
 
 - Each recommendation can be traced to an observation, reported feedback, or a
   labeled hypothesis.
 - Its scope matches the affected tasks and available evidence.
-- The rationale explains the expected improvement and what to preserve.
-- The proposed check can reveal whether the expected improvement occurred.
+- Each principle has an observable check or a scope-specific reason that it
+  has no material effect. The rationale explains any material trade-off.
+- Reported outcomes cite evidence from the checked version. Proposed checks
+  remain pending until executed.

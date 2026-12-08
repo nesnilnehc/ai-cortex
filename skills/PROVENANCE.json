@@ -48,7 +48,7 @@
           "path": "experiments/skill-provenance/evidence/assess-ui-experience-0-1-0.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/assess-ui-experience-0-1-0-20261208.json"
+          "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-0-20261208.json"
         }
       ],
       "sources": [
@@ -63,22 +63,22 @@
           "adaptation": "Contrast the current and proposed experience with the same task and relevant context. Use a practical verification step suited to the available evidence without requiring a formal research study."
         }
       ],
-      "version": "0.1.0",
+      "version": "1.0.0",
       "reviewed_files": {
-        "SKILL.md": "a0c76c4d9c33d86a76644091ee0c3f83b8c6944dbb38b4d96a6dec6199628cf4"
+        "SKILL.md": "23832b0576596ad6714d6c8528764f9ee77017522987b1191d0429c23f8206c3"
       },
       "decision": {
         "maintainer": "AI Cortex repository maintainer",
         "confirmed_at": "2026-12-08",
         "action": "confirmed",
         "classification": "third_party_adapted",
-        "rationale": "New local assessment instructions. Public design and usability methods informed problem framing and task comparison; no external files were copied.",
+        "rationale": "The maintainer supplied Consistency, Economy, and Simplicity as the top-level design principles. The revision requires an observable check for each applicable principle using the existing handoff and acceptance. The previously reviewed creative sources remain applicable; no sources or distributed files were added.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/assess-ui-experience-0-1-0-20261208.json"
+            "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-0-20261208.json"
           }
         ],
-        "subject_digest": "7cf20081af59fb20a55e5ae1cc66fba40183ed2dd962004039dd50b02391a0de"
+        "subject_digest": "df9d1481b679236376562aa85f5a8f4a33fb4efe27dd93afdcbb987ac15a8db6"
       }
     },
     "automate-tests": {

@@ -52,6 +52,8 @@ Use a research Skill only for a material unresolved question that could change t
 
 Review the functional design against its canonical Spec and Rule before technical design. Hand off task paths, key states and recovery behavior, the chosen pattern and rationale, reuse constraints, asset revisions and numbered acceptance criteria.
 
+When the handoff includes a UI experience assessment, carry its design-principle rationale into the existing selection rationale and its observable checks into the applicable acceptance criteria. During acceptance, check those outcomes against the implemented version and identify any pending checks.
+
 The technical design uses its existing component, test and acceptance sections to map those decisions to state ownership, responsive layout, keyboard/focus behavior and accessible semantics and feedback. It cites the functional design and upstream business rules rather than duplicating them. Missing decisions that prevent implementation remain blocking open questions; no additional UI section is required.
 
 For each UI acceptance item, specify the implemented path, expected result, target viewport and input mode, method and responsible role. Use suitable browser/interaction tests, keyboard checks, accessibility inspection and manual visual comparison to the linked asset. Record evidence from the final implementation and explicitly identify checks not executed. Code review is an engineering gate; it does not replace visual or real interaction acceptance.

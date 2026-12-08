@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-08",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "The maintainer supplied Consistency, Economy, and Simplicity as the top-level design principles. The revision requires an observable check for each applicable principle using the existing handoff and acceptance. The previously reviewed creative sources remain applicable; no sources or distributed files were added.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-0-20261208.json"
+    }
+  ],
+  "subject_digest": "df9d1481b679236376562aa85f5a8f4a33fb4efe27dd93afdcbb987ac15a8db6"
+}
