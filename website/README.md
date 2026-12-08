@@ -2,14 +2,25 @@
 
 ## Current publication
 
-Sites version 49 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
-The deployment uses GitHub commit `86882ed`. Both language editions list 80
-skills and link to `assess-ui-experience` 1.0.1 (third-party adapted) and
+Sites version 50 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment uses GitHub commit `548ff3d`. Selecting a topic title in
+Relationships expands its skill list. On the Chinese production page,
+selecting the design topic showed both `orchestrate-ui-design` and
+`assess-ui-experience` in one action at 1280 × 720 and 390 × 844, with no
+scrolling inside the list. The mobile check used Chromium touch emulation.
+HTTPS checks verified all 31 changed runtime files.
+See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20261208-relationship-discovery.json).
+
+## Prior publication of the UI experience skills
+
+Sites version 49 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment used GitHub commit `86882ed`. Both language editions listed 80
+skills and linked to `assess-ui-experience` 1.0.1 (third-party adapted) and
 `orchestrate-ui-design` 0.2.1 (native). The assessment verifies unity, economy,
 and simplicity, and the workflow carries that evidence through handoff and
 acceptance. Public HTTPS checks verified 49 runtime files and eight pinned
 GitHub files. SkillHub accepted both uploads in `mbs-pdc`. See the
-[deployment receipt](.openai/deployment.json) and
 [publication checks](.openai/publication-20261208-ui-experience.json).
 
 ## Prior publication of the planning skills

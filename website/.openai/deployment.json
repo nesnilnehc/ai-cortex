@@ -1,9 +1,9 @@
 {
   "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
-  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_7d8b121b481c8191ae762c1e743c203f",
-  "version_number": 49,
-  "deployment_id": "appgdep_6b17d77f7704819181d89e71c547aea0",
-  "source_commit": "b7ac90a2b8902a60c1110b0c0294c518fa69f2bd",
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_673e1715a7d8819194fe8cf1dc1fd6bf",
+  "version_number": 50,
+  "deployment_id": "appgdep_6b17dfaa4c9c8191bc03c7446ad519a1",
+  "source_commit": "6a533f2ffaed814aa43032e58990375512aad41c",
   "deployment_status": "succeeded",
   "access_mode": "public",
   "origin_url": "https://ai-cortex.nesnilnehc.chatgpt.site",
@@ -42,17 +42,17 @@
     "personal site project entry"
   ],
   "known_good_version": {
-    "version_number": 48,
-    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_3898275ef0b481919d22d31ae14ae9b1",
-    "deployment_id": "appgdep_6b167d1bb3608191b0a1560760fb8829",
-    "source_commit": "3cfcbafc99e48558bcbdc8921aba7b25c1da16d3"
+    "version_number": 49,
+    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_7d8b121b481c8191ae762c1e743c203f",
+    "deployment_id": "appgdep_6b17d77f7704819181d89e71c547aea0",
+    "source_commit": "b7ac90a2b8902a60c1110b0c0294c518fa69f2bd"
   },
   "public_verification": {
     "status": "verified",
-    "checked_files": 49,
-    "byte_identical_files": 45,
+    "checked_files": 31,
+    "byte_identical_files": 27,
     "html_provider_insertions": 4,
-    "pinned_skills_and_evidence_files": 8,
+    "pinned_skills_and_evidence_files": 2,
     "catalogue_skill_count_per_language": 80,
     "skills": [
       {
@@ -66,12 +66,13 @@
         "classification": "native"
       }
     ],
-    "report": "publication-20261208-ui-experience.json"
+    "browser_acceptance": "passed",
+    "report": "publication-20261208-relationship-discovery.json"
   },
-  "repository_source_revision": "86882ed3a5e7c1a569a981b85d6b4edfc988af30",
+  "repository_source_revision": "548ff3d1dd3f5e7acbae8ff8d890a4552ef2c493",
   "assets_revision": "19cf68256fbf765c2e100b8e5404ae3f43197b66",
-  "cache_key": "skill-catalog-20261208-19cf682",
+  "cache_key": "skill-catalog-20261208-19cf682-relations",
   "deployment_method": "sites_native",
-  "verified_at": "2026-12-08T18:11:27+08:00",
+  "verified_at": "2026-12-08T18:48:42+08:00",
   "provenance_revision": "19cf68256fbf765c2e100b8e5404ae3f43197b66"
 }
