@@ -87,6 +87,7 @@ _rule_title() {
 # ---------------------------------------------------------------------------
 _has_claude() { [ -d "$HOME/.claude" ]; }
 _has_cursor() { [ -d "$HOME/.cursor" ]; }
+_has_workbuddy() { [ -d "$HOME/.workbuddy" ]; }
 _has_antigravity() {
   [ -d "$HOME/.gemini/config" ] || [ -d "$HOME/.gemini/antigravity" ] ||
     [ -d "$HOME/.gemini/antigravity-cli" ] || [ -d "$HOME/Applications/Antigravity.app" ] ||
@@ -136,6 +137,41 @@ _link_skill() {
   fi
   ln -sfn "$_src" "$_dst"
   _ok "linked skill $_skill"
+}
+
+# WorkBuddy loads skills from ~/.workbuddy/skills/<skill>/SKILL.md. Skill bodies
+# reference ../../specs, ../../rules, ../SOURCES.yaml and similar paths, which
+# resolve relative to that installed directory. Mirroring the referenced
+# top-level assets as links keeps those references valid without copying the
+# library or breaking the single canonical source.
+_workbuddy_assets() {
+  printf '%s\n' specs rules docs protocols AGENTS.md CONTRIBUTING.md \
+    skills/INDEX.md skills/SOURCES.yaml skills/PROVENANCE.json
+}
+
+_is_cortex_asset_target() {
+  _candidate=${1%/}
+  for _owned in $(_workbuddy_assets); do
+    if [ "$_candidate" = "$CORTEX_HOME/$_owned" ]; then return 0; fi
+  done
+  return 1
+}
+
+_link_asset() {
+  _src="$1"; _dst="$2"; _label=$(basename "$_src")
+  if [ -e "$_dst" ] && [ ! -L "$_dst" ]; then
+    _warn "skip asset $_label: real file or directory exists at $_dst"
+    return 0
+  fi
+  if [ -L "$_dst" ]; then
+    _cur=$(readlink "$_dst" 2>/dev/null || true)
+    if [ "$_cur" != "$_src" ] && ! _is_cortex_asset_target "$_cur"; then
+      _warn "skip asset $_label: non-cortex symlink at $_dst -> $_cur"
+      return 0
+    fi
+  fi
+  ln -sfn "$_src" "$_dst"
+  _ok "mirrored asset $_label"
 }
 
 _link_rule_md() {
@@ -302,6 +338,26 @@ PY
 }
 
 # ---------------------------------------------------------------------------
+# WorkBuddy: per-skill links plus mirrors of the assets those skills reference
+# ---------------------------------------------------------------------------
+_sync_workbuddy() {
+  _info "WorkBuddy detected"
+  mkdir -p "$HOME/.workbuddy/skills"
+  for _skill_dir in "$CORTEX_HOME/skills"/*/; do
+    if [ -d "$_skill_dir" ]; then
+      _name=$(basename "$_skill_dir")
+      _link_skill "$_skill_dir" "$HOME/.workbuddy/skills/$_name"
+    fi
+  done
+  for _asset in $(_workbuddy_assets); do
+    _src="$CORTEX_HOME/$_asset"
+    if [ -e "$_src" ]; then
+      _link_asset "$_src" "$HOME/.workbuddy/$_asset"
+    fi
+  done
+}
+
+# ---------------------------------------------------------------------------
 # _sync: push skills + rules to all detected IDEs
 # ---------------------------------------------------------------------------
 _sync() {
@@ -361,8 +417,12 @@ _sync() {
     done
   fi
 
-  if ! _has_claude && ! _has_cursor; then
-    _warn "No Claude Code or Cursor install detected; synced ~/.agents/skills for Codex-compatible skill discovery"
+  if ! _has_claude && ! _has_cursor && ! _has_workbuddy; then
+    _warn "No Claude Code, Cursor or WorkBuddy install detected; synced ~/.agents/skills for Codex-compatible skill discovery"
+  fi
+
+  if _has_workbuddy; then
+    _sync_workbuddy
   fi
 
   if _has_antigravity; then
@@ -374,7 +434,7 @@ _sync() {
 # prune cortex-owned obsolete links and generated rules during resync
 # ---------------------------------------------------------------------------
 _prune_stale() {
-  for _ide_skills in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.cursor/skills"; do
+  for _ide_skills in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.cursor/skills" "$HOME/.workbuddy/skills"; do
     if [ ! -d "$_ide_skills" ]; then continue; fi
     for _link in "$_ide_skills"/*; do
       if [ -L "$_link" ] && [ ! -e "$_link" ]; then
@@ -398,6 +458,17 @@ _prune_stale() {
         fi
       fi
     done
+  done
+
+  for _asset in $(_workbuddy_assets); do
+    _mirror="$HOME/.workbuddy/$_asset"
+    if [ -L "$_mirror" ] && [ ! -e "$_mirror" ]; then
+      _target=$(readlink "$_mirror" 2>/dev/null || true)
+      if _is_cortex_asset_target "$_target"; then
+        rm "$_mirror"
+        _ok "pruned stale WorkBuddy mirror $_asset"
+      fi
+    fi
   done
 
   _cursor_rules="$HOME/.cursor/rules"
@@ -430,7 +501,7 @@ _detect_legacy() {
   done
 
   # B: broken symlinks in skill/rule target dirs
-  for _dir in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.cursor/skills" "$HOME/.claude/rules" "$HOME/.cursor/rules"; do
+  for _dir in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.cursor/skills" "$HOME/.workbuddy/skills" "$HOME/.claude/rules" "$HOME/.cursor/rules"; do
     if [ ! -d "$_dir" ]; then continue; fi
     for _link in "$_dir"/*; do
       if [ -L "$_link" ] && [ ! -e "$_link" ]; then
@@ -715,7 +786,7 @@ cmd_clean() {
   done
 
   # B: broken symlinks
-  for _dir in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.cursor/skills" "$HOME/.claude/rules" "$HOME/.cursor/rules"; do
+  for _dir in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.cursor/skills" "$HOME/.workbuddy/skills" "$HOME/.claude/rules" "$HOME/.cursor/rules"; do
     if [ ! -d "$_dir" ]; then continue; fi
     for _link in "$_dir"/*; do
       if [ -L "$_link" ] && [ ! -e "$_link" ]; then
@@ -851,6 +922,7 @@ cmd_status() {
   _info "  Codex-compatible agents path (~/.agents/skills)"
   if _has_claude; then _info "  Claude Code (~/.claude)"; else _info "  Claude Code: not detected"; fi
   if _has_cursor; then _info "  Cursor (~/.cursor)"; else _info "  Cursor: not detected"; fi
+  if _has_workbuddy; then _info "  WorkBuddy (~/.workbuddy)"; else _info "  WorkBuddy: not detected"; fi
 
   printf '\n'
   _info "Skills:"
@@ -891,6 +963,26 @@ cmd_status() {
       fi
     done
     _info "  Cursor: $_linked/$_skill_count linked"
+  fi
+
+  if _has_workbuddy; then
+    _linked=0
+    for _s in "$CORTEX_HOME/skills"/*/; do
+      if [ -d "$_s" ]; then
+        _n=$(basename "$_s")
+        if [ -L "$HOME/.workbuddy/skills/$_n" ]; then _linked=$((_linked + 1)); fi
+      fi
+    done
+    _info "  WorkBuddy: $_linked/$_skill_count linked"
+
+    _mirrored=0
+    for _asset in $(_workbuddy_assets); do
+      _mirror="$HOME/.workbuddy/$_asset"
+      if [ -L "$_mirror" ] && _is_cortex_asset_target "$(readlink "$_mirror" 2>/dev/null || true)"; then
+        _mirrored=$((_mirrored + 1))
+      fi
+    done
+    _info "  WorkBuddy asset mirrors: $_mirrored/$(_workbuddy_assets | wc -l | tr -d ' ')"
   fi
 
   printf '\n'
@@ -958,7 +1050,7 @@ cmd_uninstall() {
   _info "Removing cortex-managed symlinks and generated files..."
 
   # Remove cortex-owned skill symlinks
-  for _dir in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.cursor/skills"; do
+  for _dir in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.cursor/skills" "$HOME/.workbuddy/skills"; do
     if [ ! -d "$_dir" ]; then continue; fi
     for _link in "$_dir"/*; do
       if [ -L "$_link" ]; then
@@ -995,6 +1087,18 @@ cmd_uninstall() {
       fi
     done
   fi
+
+  # Remove cortex-owned WorkBuddy asset mirrors (never their canonical targets)
+  for _asset in $(_workbuddy_assets); do
+    _mirror="$HOME/.workbuddy/$_asset"
+    if [ -L "$_mirror" ]; then
+      _t=$(readlink "$_mirror" 2>/dev/null || true)
+      if _is_cortex_asset_target "$_t"; then
+        rm "$_mirror"
+        _ok "Removed WorkBuddy mirror $_asset"
+      fi
+    fi
+  done
 
   # Remove the cortex-owned command symlink only
   _local_bin="$HOME/.local/bin/cortex"

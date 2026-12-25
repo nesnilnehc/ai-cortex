@@ -67,6 +67,18 @@ class InstallerTests(unittest.TestCase):
         (self.source / 'rules' / f'{name}.md').write_text(
             f'---\nname: {name}\nrecommended_scope: {scope}\n---\n# Rule: {name}\n\nFixture body.\n')
 
+    def enable_workbuddy(self):
+        """Create a WorkBuddy-like home and every canonical asset that is mirrored."""
+        (self.home / '.workbuddy/skills').mkdir(parents=True, exist_ok=True)
+        (self.source / 'docs').mkdir(exist_ok=True)
+        (self.source / 'specs/findings-list.md').write_text('# Fixture findings\n')
+        (self.source / 'CONTRIBUTING.md').write_text('# Fixture contributing\n')
+        (self.source / 'skills/SOURCES.yaml').write_text('sources: []\n')
+        (self.source / 'skills/PROVENANCE.json').write_text('{}\n')
+        (self.source / 'skills/kept/SKILL.md').write_text(
+            '---\nname: kept\ndescription: Fixture\n---\n'
+            'Read [findings](../../specs/findings-list.md) before reporting.\n')
+
     def cli(self, *args, success=True):
         result = subprocess.run([str(self.bootstrap), *args], env=self.env, cwd=self.root,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -570,6 +582,103 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse((self.home / '.cursor/rules/global.mdc').exists())
         self.assertFalse((self.home / '.local/bin/cortex').is_symlink())
         self.assertTrue((self.source / 'skills/kept/SKILL.md').is_file())
+
+
+    def test_install_syncs_workbuddy_skills_and_asset_mirrors(self):
+        """Covers: WorkBuddy gets per-skill links and resolvable relative assets."""
+        self.enable_workbuddy()
+
+        self.cli('install')
+
+        self.assert_link_target(self.home / '.workbuddy/skills/kept', self.source / 'skills/kept')
+        for asset in ('specs', 'rules', 'docs', 'protocols', 'AGENTS.md',
+                      'CONTRIBUTING.md', 'skills/INDEX.md', 'skills/SOURCES.yaml',
+                      'skills/PROVENANCE.json'):
+            self.assert_link_target(self.home / '.workbuddy' / asset, self.source / asset)
+        # The link inside the installed SKILL.md must reach real canonical content.
+        installed = self.home / '.workbuddy/skills/kept/SKILL.md'
+        self.assertEqual((installed.parent / '../../specs/findings-list.md').resolve(),
+                         self.source / 'specs/findings-list.md')
+        self.assertIn('findings', installed.read_text())
+
+    def test_install_preserves_user_owned_workbuddy_destinations(self):
+        """Covers: real files, real skill dirs and foreign links are left alone."""
+        self.enable_workbuddy()
+        (self.home / '.workbuddy/skills/kept').mkdir()
+        (self.home / '.workbuddy/skills/kept/mine').write_text('Keep\n')
+        (self.home / '.workbuddy/AGENTS.md').write_text('Personal instructions\n')
+        foreign = self.root / 'personal-specs'
+        foreign.mkdir()
+        (self.home / '.workbuddy/specs').symlink_to(foreign)
+
+        result = self.cli('install')
+
+        self.assertEqual((self.home / '.workbuddy/skills/kept/mine').read_text(), 'Keep\n')
+        self.assertEqual((self.home / '.workbuddy/AGENTS.md').read_text(), 'Personal instructions\n')
+        self.assert_link_target(self.home / '.workbuddy/specs', foreign)
+        self.assertIn('skip', result.stdout)
+        self.assert_link_target(self.home / '.workbuddy/rules', self.source / 'rules')
+
+    def test_install_refreshes_cortex_owned_workbuddy_mirror(self):
+        """Covers: a mirror whose link target is a canonical asset stays managed."""
+        self.enable_workbuddy()
+        (self.home / '.workbuddy/docs').symlink_to(self.source / 'docs')
+        self.cli('install')
+        # Point it at another canonical asset, then resync.
+        (self.home / '.workbuddy/docs').unlink()
+        (self.home / '.workbuddy/docs').symlink_to(self.source / 'rules')
+
+        self.cli('install')
+
+        self.assert_link_target(self.home / '.workbuddy/docs', self.source / 'docs')
+
+    def test_resync_prunes_stale_workbuddy_skill_links(self):
+        """Covers: a rolled-back asset set removes WorkBuddy skill links too."""
+        self.enable_workbuddy()
+        old = self.init_source()
+        self.add_skill('newer')
+        self.git('add', '.')
+        self.git('commit', '-m', 'Newer asset set')
+        self.cli('install')
+        self.assertTrue((self.home / '.workbuddy/skills/newer').is_symlink())
+
+        self.git('checkout', '--detach', old)
+        self.cli('install')
+
+        self.assertEqual(sorted(p.name for p in (self.home / '.workbuddy/skills').iterdir()
+                                if not p.name.startswith('.')),
+                         sorted(['INDEX.md', 'SOURCES.yaml', 'PROVENANCE.json', 'kept']))
+        self.assert_link_target(self.home / '.workbuddy/skills/kept', self.source / 'skills/kept')
+
+    def test_uninstall_removes_workbuddy_mirrors_and_keeps_user_content(self):
+        """Covers: uninstall removes managed mirrors without touching canonical assets."""
+        self.enable_workbuddy()
+        self.cli('install')
+        personal = self.home / '.workbuddy/skills/personal'
+        personal.mkdir()
+        (personal / 'notes').write_text('Keep\n')
+
+        self.cli('uninstall', '--yes')
+
+        self.assertFalse((self.home / '.workbuddy/skills/kept').is_symlink())
+        for asset in ('specs', 'rules', 'docs', 'protocols', 'AGENTS.md',
+                      'CONTRIBUTING.md', 'skills/INDEX.md', 'skills/SOURCES.yaml',
+                      'skills/PROVENANCE.json'):
+            self.assertFalse((self.home / '.workbuddy' / asset).is_symlink())
+        self.assertEqual((personal / 'notes').read_text(), 'Keep\n')
+        self.assertTrue((self.source / 'specs/findings-list.md').is_file())
+        self.assertTrue((self.source / 'skills/kept/SKILL.md').is_file())
+
+    def test_status_reports_workbuddy_links_and_mirrors(self):
+        """Covers: status exposes the WorkBuddy install state read-only."""
+        self.enable_workbuddy()
+        self.cli('install')
+
+        result = self.cli('status')
+
+        self.assertIn('WorkBuddy (~/.workbuddy)', result.stdout)
+        self.assertRegex(result.stdout, r'WorkBuddy: 1/\d+ linked')
+        self.assertRegex(result.stdout, r'WorkBuddy asset mirrors: 9/9')
 
 
 if __name__ == '__main__':

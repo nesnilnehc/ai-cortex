@@ -30,7 +30,7 @@ for the four asset layers and the [website guide](website/README.md) for site ma
 
 Builds, artifact distribution, store submissions and release announcements are implemented by consuming projects. AI Cortex does not require a shared release workflow or Release Package; see the [scope decision](docs/adr/0017-project-owned-releases.md).
 
-Skills are callable from Claude Code, Cursor, Codex and 20+ other agents. For roadmap capabilities, presentation forms and a worked flow, see the [roadmap planning guide](docs/guides/roadmap-planning-usage.md); to find an entry point by collaboration stage, see the [stage-to-skill table](docs/guides/proactive-suggestions.md).
+Skills are callable from Claude Code, Cursor, Codex, WorkBuddy and 20+ other agents. For roadmap capabilities, presentation forms and a worked flow, see the [roadmap planning guide](docs/guides/roadmap-planning-usage.md); to find an entry point by collaboration stage, see the [stage-to-skill table](docs/guides/proactive-suggestions.md).
 
 For open research, focused policy/market/competitive studies and product opportunity decisions, see the [research Skills usage guide](docs/guides/research-skills-usage.md).
 
@@ -61,7 +61,9 @@ git clone --depth 1 https://github.com/nesnilnehc/ai-cortex.git ~/.local/share/a
 
 `cortex install` also puts the command itself at `~/.local/bin/cortex`, which is where the short `cortex` used below comes from; it warns if `~/.local/bin` is not on your `PATH`, and until it is, call the script by its full path.
 
-It symlinks the skills shipped with AI Cortex, including reviewed local copies derived from upstream projects, into `~/.agents/skills/<skill>`, where Codex and other agents reading that path discover them in a new session. It also detects installed IDEs (Claude Code, Cursor) and syncs their skill paths. User-scoped Rules are symlinked for Claude Code and converted to `.mdc` for Cursor; project-scoped engineering Rule sets stay in the canonical clone and are loaded on demand by their review Skills, avoiding permanent context inflation. `specs/` and `protocols/` need no installation — agents read them from the canonical path. Nothing is ever installed from skills.sh or GitHub at runtime.
+It symlinks the skills shipped with AI Cortex, including reviewed local copies derived from upstream projects, into `~/.agents/skills/<skill>`, where Codex and other agents reading that path discover them in a new session. It also detects installed IDEs (Claude Code, Cursor, WorkBuddy) and syncs their skill paths. User-scoped Rules are symlinked for Claude Code and converted to `.mdc` for Cursor; project-scoped engineering Rule sets stay in the canonical clone and are loaded on demand by their review Skills, avoiding permanent context inflation. For agents reading the canonical path, `specs/` and `protocols/` need no installation. Nothing is ever installed from skills.sh or GitHub at runtime.
+
+**WorkBuddy.** When `~/.workbuddy` exists, the installer links every skill into `~/.workbuddy/skills/<skill>`, so the complete library appears in the skills list and can be invoked with `/` in a new session. Skill bodies reference assets such as `../../specs/findings-list.md`, `../../rules/`, `../SOURCES.yaml` and `../../docs/`; relative to an installed skill these resolve under `~/.workbuddy/`. The installer therefore mirrors the referenced top-level assets as links — `specs/`, `rules/`, `docs/`, `protocols/`, `AGENTS.md`, `CONTRIBUTING.md` and the `skills/` index, sources and provenance files — pointing at the canonical clone. This keeps cross-asset references readable without copying the library or breaking the single source of truth. User-owned files, real directories and foreign links at those destinations are preserved. `cortex update` re-syncs the links, `cortex status` reports the counts, and `cortex uninstall` removes only cortex-owned links.
 
 When the installer detects Antigravity or its shared Gemini configuration,
 it uses Python 3 to add the canonical skill directory to
@@ -139,7 +141,7 @@ See [installer recovery](docs/guides/installer-recovery.md) for the complete pro
 cortex status
 ```
 
-Shows `CORTEX_HOME`, the current commit, link counts per IDE, and any legacy artifacts detected.
+Shows `CORTEX_HOME`, the current commit, link counts per IDE, WorkBuddy asset mirror counts, and any legacy artifacts detected.
 
 ### Clean up legacy artifacts
 
