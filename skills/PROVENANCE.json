@@ -1194,14 +1194,14 @@
     },
     "integrate-branches": {
       "classification": "native",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "reviewed_files": {
         "README.md": "de70ee529a98fb381b36cc0b6a50dc4d6d289eb499c9add223d216685d4917a7",
-        "SKILL.md": "2e490cff9b53831e1a36c182c49fd5c7318f9cebd394ca4d77360922ca85a98e",
+        "SKILL.md": "45e1876fd198f375753bb5abfe988002d75889980d0102f3a555a4df6805a632",
         "references/examples.md": "c6145df897b54e61d608eb656431ad6a58a9b78273cd4d8ca666f9c3b7d5232b"
       },
       "reviewed_evidence": {
-        "experiments/skill-provenance/evidence/integrate-branches.json": "4dbf286fb157b7fe70d04cac20db796e4da32af149ea295052343e723202a110"
+        "experiments/skill-provenance/evidence/integrate-branches.json": "b975c7bc16e556d24ff4903e61a6fe78387c8e94bb8f70ec7475d8f153bb74f8"
       },
       "sources": [],
       "evidence": [
@@ -1217,17 +1217,17 @@
         "revision": "a0efd067bfd5201dc8defc83d10a22a0863e69e8"
       },
       "decision": {
-        "maintainer": "Repository maintainer confirming in task 01a181c7-9cfa-7263-bbc8-2852ce982adc",
-        "confirmed_at": "2026-10-28",
+        "maintainer": "Repository maintainer confirming in conversation 459d8922-14a4-43a8-97ff-18d1e7a8e595",
+        "confirmed_at": "2026-12-25",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed that this Skill was built in this repository without external creative reference; tool/API/command-use lookup alone is excluded.",
+        "rationale": "The maintainer confirmed that integrate-branches v2.2.0 changes remain native to this repository without external creative reference.",
         "evidence": [
           {
             "path": "experiments/skill-provenance/confirmations/integrate-branches.json"
           }
         ],
-        "subject_digest": "fd2ff681e620165fbce62fe783cba43b5a4dd8a22ae58c89b0fb8112a16ed467"
+        "subject_digest": "7f4d7ef450e7459be2fc857d4ca21ed7732825e8e8e23510e4dd6cd18139be0b"
       }
     },
     "manage-secret": {

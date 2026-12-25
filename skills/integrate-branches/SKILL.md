@@ -1,7 +1,7 @@
 ---
 name: integrate-branches
-description: From the main repo on the main branch, scan all linked worktrees and local branches, let the user multi-select, then merge --no-ff + push them sequentially and clean up succeeded worktrees together.
-version: 2.1.0
+description: From the main repo on the main branch, scan all linked worktrees and local branches, triage merged vs unmerged entries, let the user multi-select, then merge --no-ff + push sequentially and clean up succeeded worktrees together.
+version: 2.2.0
 license: MIT
 ---
 
@@ -9,379 +9,183 @@ license: MIT
 
 ## Purpose
 
-Wrap up feature branches in bulk from the main repository: scan every active linked worktree plus the local branches that have no worktree, let the user pick which ones land, check each working tree is clean, merge + push them one after another, then clean up every successfully merged worktree in one pass. It removes the `cd` into each directory followed by a manual delivery.
+Wrap up feature branches in bulk from the main repository: verify context and cleanliness, discover linked worktrees and standalone local branches, separate already-merged or patch-equivalent branches from unmerged ones, merge and push selected unmerged branches sequentially, then remove succeeded worktrees in one pass.
 
 ---
 
 ## Core Objective
 
-**Primary goal**: on the main repository's main branch, merge the branches the user selected (from a worktree or standalone) into main, push to origin, and clean up the worktrees that succeeded — leaving the repository in a known clean state.
+Leave `<main-repo>` on `<main-branch>` clean and synced with `origin/<main-branch>`, with one `--no-ff` merge commit per newly merged branch, only failed or skipped worktrees still attached, and a complete per-branch summary.
 
-**Success criteria** (all must be satisfied):
-
-1. ✅ **Invocation context verified**: CWD is the main repository root (not inside a linked worktree), and the current branch is the main branch
-2. ✅ **All candidates discovered**: both `git worktree list --porcelain` and `git branch` are parsed; the non-main entries are presented to the user as one list with type markers
-3. ✅ **Pre-flight finished before any merge**: every selected worktree entry was checked for a clean working tree; every dirty entry is reported together in one block
-4. ✅ **Sequential merge + push**: each selected clean branch is merged with `--no-ff` and pushed in turn; the status of each is recorded (`succeeded` / `failed`)
-5. ✅ **Cleanup in one pass**: every `succeeded` worktree entry is removed together; branch-only entries skip the worktree removal; failed entries get no cleanup at all
-6. ✅ **Summary report emitted**: the merge / push / cleanup / branch-deletion status of every branch is covered
-
-**Acceptance test**: after the skill finishes, `git log --oneline <main-branch>` holds one merge commit per successful branch; `git worktree list` holds only the main repository plus the failed or skipped worktree entries; `git ls-remote origin <main-branch>` matches the local state.
+**Acceptance check**: `git log --oneline <main-branch>` holds one merge commit per newly merged branch; `git worktree list` holds only `<main-repo>` plus failed or skipped worktrees; `git ls-remote origin <main-branch>` matches local `HEAD`.
 
 ---
 
-## Scope Boundaries
+## Hard Boundaries
 
-**This skill does**:
+- **Main repo, main branch, clean tree**: run only from `<main-repo>` on `<main-branch>` with a clean `<main-repo>` working tree.
+- **No auto-stash**: report dirty trees and let the user commit, stash, or discard them.
+- **Pre-flight before merge**: finish Step 4 for every selected entry before starting Step 5.
+- **Safe git operations**: merge with `--no-ff` only (no rebase, squash, or conflict auto-resolution), push without `--force` or `--force-with-lease`, and delete local branches with `-d` only unless the user explicitly authorizes `-D` after verifying tree equivalence.
+- **No cleanup on failure**: remove a worktree only when both its merge and push succeeded; skip worktree removal for `type: branch` entries.
+- **Sequential execution**: process one branch at a time (`pull` → `merge --no-ff` → `push`).
 
-- Verify the invocation context (main repository root + main branch)
-- Determine the main branch (auto-detected; the user is asked only when it cannot be determined)
-- Scan linked worktrees (`git worktree list --porcelain`) and local branches with no worktree (`git branch`)
-- Deduplicate: a branch already covered by a worktree entry is not shown twice
-- Let the user multi-select the branches to merge (`all`, or a subset by index)
-- Pre-flight the working tree: worktree entries through `git -C <path> status --porcelain`; branch-only entries skip the dirty check (they have no working tree of their own)
-- Run pull → `--no-ff` merge → push in turn for each selected branch
-- After each failure, ask the user: continue with the remaining entries, or abort
-- Clean up every successfully merged worktree entry in one pass (`git worktree remove`)
-- Optional feature-branch deletion (user-confirmed, `-d` only)
-- A per-branch summary report
+**Out of scope / handoff**:
 
-**This skill does not do**:
-
-- Single-worktree delivery (use `deliver-feature` from inside the worktree)
-- Commit uncommitted changes (use `commit-work` inside each worktree first)
-- Rebase or squash before merging
-- Resolve merge conflicts (on a conflict it stops and reports to the user)
-- Create or manage pull requests
-- Force-push to any branch
-- Parallel merge execution (execution is always sequential)
-
-**Handoff points**:
-
-- **→ `deliver-feature`**: the user is inside a single worktree and wants to deliver only that branch, without a `cd` back to the main repository
-- **Stop and prompt the user**: invoked inside a linked worktree, or invoked on a non-main branch of the main repository
-- **A branch hits a merge conflict**: stop that one, and ask whether to continue with the rest
-- **A branch's push is rejected**: stop that one, and ask whether to continue with the rest
+- Inside a single linked worktree → use `deliver-feature`
+- Uncommitted edits to save → use `commit-work` first
+- Code review / PR creation / rebase / squash → handle before invoking this skill
 
 ---
 
-## Use Cases
+## Workflow
 
-- A developer has 2–4 feature branches (some in worktrees, some standalone) ready to land on main in one go
-- End-of-sprint wrap-up in bulk: merge, push, and clean up every finished feature branch from the main repository
-- A CI or automation run produced several parallel worktrees plus a handful of topic branches, and the results are now being consolidated
-
----
-
-## Behavior
-
-### Workflow (Checklist)
-
-**Step 1 — verify the invocation context**
+### Step 1 — Verify invocation context
 
 ```bash
-git rev-parse --git-dir              # main repo: <root>/.git ; linked worktree: <main-root>/.git/worktrees/<name>
-git rev-parse --git-common-dir       # same value in both contexts: <main-root>/.git
+git rev-parse --git-dir              # main repo: .git ; linked worktree: <main-root>/.git/worktrees/<name>
+git rev-parse --git-common-dir       # same value in both: <main-root>/.git
 git rev-parse --abbrev-ref HEAD      # current branch
-git rev-parse --show-toplevel        # current repository root
+git rev-parse --show-toplevel        # record as <main-repo>
+git status --porcelain               # main repo cleanliness check
 ```
 
-For a linked worktree `git-dir != git-common-dir`; in the main repository the two are equal.
+Stop if:
 
-- If `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir` (that is, CWD is inside a linked worktree) → **stop**:
-  > "This skill must run from the main repository root, not from inside a worktree. Current location: `<cwd>`. To deliver the current worktree's branch, use `deliver-feature`."
+- `git-dir != git-common-dir` → *"Run this skill from the main repository root, not from inside a linked worktree (`<cwd>`). Use `deliver-feature` to deliver this worktree."*
+- `HEAD != <main-branch>` (Step 2) → *"Current branch is `<current-branch>`, not `<main-branch>`. Switch first: `git checkout <main-branch>`."*
+- `git status --porcelain` in `<main-repo>` is non-empty → *"The main repository has uncommitted changes (`<files>`). Commit, stash, or clean them before merging."* Do not proceed to Step 5 while `<main-repo>` is dirty.
 
-- If the current branch is not the detected main branch (step 2) → **stop**:
-  > "The current branch is `<current-branch>`, not `<main-branch>`. Switch to the main branch first: `git checkout <main-branch>`."
+Keep CWD at `<main-repo>` for all remaining steps.
 
-Record `<main-repo>` (= `git rev-parse --show-toplevel`). CWD stays there for every step that follows.
-
-**Step 2 — determine the main branch**
+### Step 2 — Determine the main branch
 
 ```bash
 git remote show origin | grep 'HEAD branch'
 ```
 
-- The result is unambiguous (such as `HEAD branch: main`) → use it directly.
-- The command fails or returns nothing → look for `origin/main` in `git branch -r`, then `origin/master`.
-- Still undetermined → **ask the user**:
-  > "The main branch could not be determined automatically. Enter the main branch name (main, master, develop, and so on):"
+- Unambiguous result (e.g. `HEAD branch: main`) → use it.
+- Otherwise check `origin/main`, then `origin/master` in `git branch -r`.
+- Still ambiguous → ask the user for `<main-branch>`.
 
-Record `<main-branch>`.
-
-**Step 3 — scan and present the selectable branches**
+### Step 3 — Scan and triage candidates
 
 ```bash
-# Source 1: linked worktrees
 git worktree list --porcelain
-
-# Source 2: all local branches
 git branch --format='%(refname:short)'
+git branch --merged <main-branch> --format='%(refname:short)'
 ```
 
-Parse the porcelain output. The first worktree record is the main repository itself — skip it. Record each of the others as a `type: worktree` candidate.
+- Skip the first worktree record (`<main-repo>` itself) and detached entries (mark unavailable). Record remaining worktrees as `type: worktree`.
+- From `git branch`, exclude `<main-branch>` and branches already covered by a worktree entry (deduplicate by branch name). Record the rest as `type: branch`.
+- Mark each candidate's merge state:
+  - Present in `git branch --merged <main-branch>` → `merged` (skip pull/merge/push; eligible directly for Step 6/7).
+  - Not in `--merged` → run **count-only** patch check first (avoid `git cherry -v` on unknown large branches):
 
-Exclude from the `git branch` output:
+    ```bash
+    git cherry <main-branch> <branch> | grep -c '^+' || true
+    ```
 
-- `<main-branch>` itself
-- Branches already covered by a worktree entry (deduplicated by branch name)
+    - `0` unique patches → mark `patch-equivalent (0 unique; verify tree vs main ancestor before deleting)`. Do not run `merge --no-ff`.
+    - `> 0` unique patches → mark `unmerged`.
 
-Record the remaining branches as `type: branch` candidates (with no associated worktree path).
-
-Build one list of `{path, branch, type}` tuples. Skip detached entries and mark them unavailable.
-
-- No candidates → **stop**:
-  > "No active linked worktree or local branch was found; there is nothing to integrate."
-
-Present the list with an index, a type marker, the path where applicable, the branch name, and a hint about recent activity:
+If no candidates exist, stop and report nothing to integrate. Otherwise present one indexed list with type, path (or `—`), branch name, last commit age, and merge state:
 
 ```text
 Available branches to integrate:
-  [1]  worktree  /repos/myapp-auth      feat/user-auth      (last commit: 2 days ago)
-  [2]  worktree  /repos/myapp-api       feat/api-v2         (last commit: 5 days ago)
-  [3]  branch    —                      feat/dashboard      (last commit: 14 days ago — STALE)
+  [1]  worktree  /repos/myapp-auth  feat/user-auth    (2 days ago — unmerged)
+  [2]  branch    —                  feat/dashboard    (14 days ago — merged)
+  [3]  branch    —                  fix/old-rewrite   (9 weeks ago — patch-equivalent, 0 unique)
 ```
 
-If the user's request already names the branches or says `all`, use that selection. Otherwise ask:
+If the user already specified branch names or `all`, use that selection; otherwise ask for comma-separated indexes or `all`.
 
-> "Select the branches to integrate. Enter the indexes (comma-separated) or `all`:"
+### Step 4 — Pre-flight dirty check (worktrees)
 
-Record `<selected-list>`.
+For each selected entry `E`:
 
-**Step 4 — pre-flight: check every selected entry**
+- `E.type == worktree` → run `git -C <E.path> status --porcelain`.
+- `E.type == branch` → no working tree; treat as clean.
 
-For each entry `E` in `<selected-list>`:
-
-- If `E.type == worktree`:
-
-  ```bash
-  git -C <E.path> status --porcelain
-  ```
-
-- If `E.type == branch`: it has no working tree of its own — skip the dirty check and treat it as clean.
-
-Collect the results into `<clean-list>` and `<dirty-list>` respectively.
-
-If `<dirty-list>` is not empty, report every dirty entry together before any merge starts:
-
-```text
-Pre-flight check — dirty worktrees (will be skipped):
-  /repos/myapp-api  (feat/api-v2)    — 3 uncommitted file(s)
-```
-
-Ask:
-
-> "The worktrees above hold uncommitted changes. Continue merging the remaining clean entries, or stop everything? [continue / halt]"
+If any selected worktrees are dirty, report them together before any merge starts and ask `[continue / halt]`:
 
 - `halt` → stop; run no merges.
-- `continue` → carry on with `<clean-list>` only. If `<clean-list>` is empty → stop and report "nothing to act on".
+- `continue` → proceed with `<clean-list>` only (stop if empty).
 
-Nothing is stashed automatically under any circumstances.
+### Step 5 — Sequential merge + push (`unmerged` entries only)
 
-**Step 5 — bulk merge + push (sequential)**
+Skip `pull`/`merge`/`push` for `merged` and `patch-equivalent` entries (record `merged` entries as `succeeded (already merged)` so they proceed to cleanup/deletion).
 
-For each entry `E` in `<clean-list>`:
+For each `unmerged` entry `E` in `<clean-list>`:
 
 ```bash
-# stay current across a multi-branch run
 git pull origin <main-branch>
-
-# --no-ff merge
 git merge --no-ff <E.branch> -m "Merge branch '<E.branch>' into <main-branch>"
-
-# push
 git push origin <main-branch>
 ```
 
-CWD stays at `<main-repo>` throughout.
+Mark `E` as `succeeded` only after `git push` exits `0`.
 
-When entry `E` fails:
+On failure, mark `E` as `failed`, report the remedy, and ask `[continue / abort]`:
 
-- Merge conflict:
-  > "Merging `<E.branch>` into `<main-branch>` hit a conflict. Resolve the conflict in `<main-repo>`, finish the merge by hand, then push and remove the worktree where applicable."
-- Push rejected (not a fast-forward):
-  > "The push after merging `<E.branch>` was rejected. Run `git reset --hard HEAD~1` in `<main-repo>` to undo the merge, then pull, merge again, and push."
+- Merge conflict → *"Resolve the conflict in `<main-repo>`, finish the merge manually, then push and remove the worktree if applicable."*
+- Push rejected → *"Run `git reset --hard HEAD~1` in `<main-repo>` to undo the merge, then pull, merge again, and push."*
 
-In both cases mark `E` as `failed` and ask:
+`abort` stops all remaining entries; `continue` moves to the next.
 
-> "Continue with the remaining branches, or abort everything left? [continue / abort]"
+### Step 6 — Remove succeeded worktrees in one pass
 
-- `abort` → stop; process none of the remaining entries.
-- `continue` → mark `E` as `failed` and move on to the next one.
-
-Record the result of each one: `succeeded` or `failed`.
-
-**Step 6 — cleanup in one pass (worktree entries only)**
-
-Once all merges are done, confirm CWD is still `<main-repo>`:
-
-```bash
-pwd   # must equal <main-repo>
-```
-
-Only for the entries in `<succeeded-list>` where `E.type == worktree`:
+Verify `pwd` equals `<main-repo>`. For each entry in `<succeeded-list>` where `E.type == worktree`:
 
 ```bash
 git worktree remove <E.path>
 ```
 
-Run these in order. If one removal fails (the path no longer exists, say), record the error and move on to the next.
+If a removal fails, record the error and continue to the next. Skip `type: branch` and failed entries.
 
-`type: branch` entries have no worktree path — this step skips them entirely. The worktree of a failed entry is never removed.
+### Step 7 — Offer local branch deletion
 
-**Step 7 — offer the local branch deletion option**
-
-For every entry in `<succeeded-list>`, present the branch list together:
-
-> "The successful entries are cleaned up. Delete the local feature branches below? Enter the indexes, `all`, or `none`:"
->
-> ```text
-> [1]  feat/user-auth  (was worktree)
-> [2]  feat/dashboard  (was branch)
-> ```
-
-Once each one is confirmed, run:
+List all `succeeded` entries together and ask which indexes (`all`, comma-separated indexes, or `none`) to delete:
 
 ```bash
 git branch -d <E.branch>
 ```
 
-Use `-d` only — never `-D`. If `-d` fails, report the error and stop deleting that branch.
+If `-d` fails, report the error and stop deleting that branch.
 
-**Step 8 — summary report**
+For `patch-equivalent` entries (whose SHA is not a direct ancestor of `<main-branch>`), do **not** run `-D` automatically: first verify exact tree equivalence (`git diff --stat <branch> <matching-main-ancestor>` = 0 lines), present the proof, and only delete if the user explicitly confirms.
+
+### Step 8 — Summary report
 
 ```text
 integrate-branches summary
 ──────────────────────────────────────────────────────────────────────────
-Type      Branch            Merge          Push   Cleanup  Branch-Del
-worktree  feat/user-auth    ✓              ✓      ✓        deleted
-worktree  feat/api-v2       ✗(conflict)    —      —        —
-branch    feat/dashboard    ✓              ✓      —        deleted
+Type      Branch            Merge                Push   Cleanup  Branch-Del
+worktree  feat/user-auth    ✓                    ✓      ✓        deleted
+branch    feat/dashboard    ✓(already merged)    —      —        deleted
+branch    fix/old-rewrite   —(patch-equivalent)  —      —        kept
+worktree  feat/api-v2       ✗(conflict)          —      —        —
 ──────────────────────────────────────────────────────────────────────────
 Main repo: /repos/myapp · Main branch: main · Remote: origin
 ```
 
-Status codes: `✓` succeeded · `✗(reason)` failed · `skipped(dirty)` pre-flight failed · `—` not applicable
-
-The `Cleanup` column of a `type: branch` entry is always `—` (there is no worktree to remove).
-
----
-
-## Input & Output
-
-### Input Requirements
-
-| Input | Required | Note |
-| --- | --- | --- |
-| Main repo + main branch context | Yes | CWD must be the main repository root, and the current branch must equal the main branch |
-| Active candidates | Yes | At least one linked worktree or local branch exists, other than main |
-| Branch selection | User input | `all`, or comma-separated indexes from the presented list |
-| Clean working tree | Per worktree entry | A dirty worktree is reported up front and skipped; branch-only entries always pass pre-flight |
-| Main branch name | Auto / ask | Detected from the remote; the user is asked when it cannot be determined |
-| Network access | Yes | pull and push to `origin` need the network |
-
-### Output Contract
-
-| Element | Note |
-| --- | --- |
-| Merge commits | Each successful branch produces one `--no-ff` merge commit on `<main-branch>` |
-| Remote push | One push per successful branch, updating `origin/<main-branch>` |
-| Worktree removal | Every successful `type: worktree` entry is removed from `git worktree list` |
-| Branch deletion | Optional, run after user confirmation; `git branch -d` only |
-| Batch summary report | A per-branch table: type / branch / merge / push / cleanup / branch-deletion status |
-
----
-
-## Restrictions
-
-### Hard Boundaries
-
-- **Never force-push** (`--force`, `--force-with-lease`) to any branch
-- **Never remove a worktree after its merge or push failed**
-- **Never stash automatically** — uncommitted changes are reported up front and that worktree is skipped
-- **Never use `git branch -D`** — `-d` only (the safe delete)
-- **Never start a merge before pre-flight has finished for every selected entry**
-- **Never continue from inside a linked worktree, or on a non-main branch of the main repository** — stop and give the matching prompt
-
-### Skill Boundaries
-
-- **Single-worktree delivery**: use `deliver-feature` from inside the worktree
-- **Commit pending changes**: use `commit-work` inside each worktree first
-- **rebase / squash**: use `git rebase` directly, before invoking this skill
-- **Create a PR**: use the platform's own PR tooling; this skill merges straight into main
-- **Code review**: use `review-diff` before committing; this skill does no code review
-
----
-
-## Anti-Patterns
-
-### Invocation Context
-
-✅ Run from the main repository root, on the main branch
-❌ Do not run from inside a linked worktree — that is `deliver-feature`'s job; once the worktree is deleted the CWD goes stale and every command after it fails
-
-### Pre-Flight Order
-
-✅ Run the dirty check across every selected worktree entry before any merge starts
-❌ Do not check an entry only just before its own merge — a dirty worktree then surfaces after some merges are already committed
-
-### Merge Method
-
-✅ `git merge --no-ff` keeps the branch history
-❌ Do not use `git merge --squash` or a fast-forward — the history is lost
-
-### Push Safety
-
-✅ Standard `git push origin <main-branch>`
-❌ Never use `--force` or `--force-with-lease` on main
-
-### Cleanup Order
-
-✅ Remove a worktree only after both the merge and the push succeeded
-❌ Do not remove between the merge and the push — if the push fails the branch becomes unreachable
-
-### Branch Deletion
-
-✅ `git branch -d` (safe), with user confirmation
-❌ Never use `git branch -D` (force) — it can delete unmerged commits
+Status codes: `✓` succeeded · `✗(reason)` failed · `skipped(dirty)` pre-flight failed · `—` not applicable (`Cleanup` is always `—` for `type: branch`).
 
 ---
 
 ## Examples
 
-Consult [worked examples](references/examples.md) for mixed worktrees, dirty trees, or wrong invocation context.
-
----
-
-## AI Refactor Instruction
-
-If this skill behaves wrongly:
-
-1. **It carried on in the wrong context**: go back to step 1 and add the git-dir vs git-common-dir comparison and the branch-equality check
-2. **Pre-flight was skipped or deferred**: go back to step 4 and make sure pre-flight completes for every selected entry before any merge
-3. **A failed worktree was deleted**: stop; only `type: worktree` entries in `<succeeded-list>` may be removed
-4. **worktree remove ran on a branch-only entry**: a branch-only entry has no worktree path — step 6 skips it entirely
-5. **A force-push was attempted**: replace it with a standard push; if that fails, stop and report
-6. **pull was skipped before a merge**: rerun from the pull step
-7. **A worktree branch showed up twice**: the deduplication in step 3 must exclude branches already in the worktree list from the `git branch` output
+Consult [worked examples](references/examples.md) for mixed worktrees, dirty trees, and wrong invocation context.
 
 ---
 
 ## Self-Check
 
-- [ ] **Invocation context verified**: `git rev-parse --git-dir` equals `git rev-parse --git-common-dir`, and the current branch equals `<main-branch>`
-- [ ] **Main branch confirmed**: auto-detected or explicitly given by the user, never assumed
-- [ ] **Both sources scanned**: `git worktree list --porcelain` and `git branch` are both parsed, and the non-main entries are presented
-- [ ] **Deduplication done**: a branch held in a worktree does not show up again in the branch list
-- [ ] **User selection recorded**: `all` or the index subset was captured before any pre-flight
-- [ ] **Pre-flight for every worktree entry finished before any merge**: `git -C <path> status --porcelain` ran for each selected worktree entry
-- [ ] **Branch-only entries skipped the dirty check**: they have no working tree to check
-- [ ] **Dirty worktrees reported together**: every dirty entry was listed before the continue/halt prompt
-- [ ] **pull ran before every merge**: `git pull origin <main-branch>` ran immediately before each `git merge --no-ff`
-- [ ] **Merged with --no-ff**: `git merge --no-ff` confirmed, with no fast-forward and no squash
-- [ ] **`succeeded` marked only after the push succeeded**: an entry joins `<succeeded-list>` only after `git push` returns 0
-- [ ] **Cleanup in one pass touched only successful worktree entries**: `git worktree remove` was never called on a failed, skipped, or `type: branch` entry
-- [ ] **CWD confirmed before cleanup**: `pwd` equals `<main-repo>` before any `git worktree remove`
-- [ ] **Branch deletion used `-d`**: no `-D` flag in any branch-deletion command; the user confirmed each branch
-- [ ] **Summary report emitted**: the status code of every branch is filled in correctly
-- [ ] **No force-push used**: `--force` and `--force-with-lease` show up in no command
+- [ ] **Context and cleanliness verified**: `git-dir == git-common-dir`, `HEAD == <main-branch>`, and `<main-repo>` working tree is clean before any merge.
+- [ ] **Main branch confirmed**: auto-detected from remote or supplied by the user.
+- [ ] **Triage completed**: worktrees and branches deduplicated; `merged` and `patch-equivalent` (count-only `git cherry` first) separated from `unmerged` before Step 5.
+- [ ] **Pre-flight finished before merge**: every selected worktree checked and all dirty entries reported together before `[continue / halt]`.
+- [ ] **Sequential `--no-ff` flow**: `pull` → `merge --no-ff` → `push` ran only for `unmerged` entries; `succeeded` set only after push returned `0`; no force-push used.
+- [ ] **Cleanup scoped**: `pwd == <main-repo>`; `git worktree remove` touched only `succeeded` `type: worktree` entries.
+- [ ] **Safe deletion**: user confirmed each branch; `-d` used for merged branches; any `-D` required prior tree-equivalence proof and explicit user confirmation.
+- [ ] **Summary emitted**: every candidate's merge, push, cleanup, and branch-deletion status reported.

@@ -1,13 +1,13 @@
 {
-  "maintainer": "Repository maintainer confirming in task 01a181c7-9cfa-7263-bbc8-2852ce982adc",
-  "confirmed_at": "2026-10-28",
+  "maintainer": "Repository maintainer confirming in conversation 459d8922-14a4-43a8-97ff-18d1e7a8e595",
+  "confirmed_at": "2026-12-25",
   "action": "confirmed",
   "classification": "native",
-  "rationale": "The maintainer confirmed that this Skill was built in this repository without external creative reference; tool/API/command-use lookup alone is excluded.",
+  "rationale": "The maintainer confirmed that integrate-branches v2.2.0 changes remain native to this repository without external creative reference.",
   "evidence": [
     {
       "path": "experiments/skill-provenance/confirmations/integrate-branches.json"
     }
   ],
-  "subject_digest": "fd2ff681e620165fbce62fe783cba43b5a4dd8a22ae58c89b0fb8112a16ed467"
+  "subject_digest": "7f4d7ef450e7459be2fc857d4ca21ed7732825e8e8e23510e4dd6cd18139be0b"
 }

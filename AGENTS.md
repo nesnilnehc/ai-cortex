@@ -33,7 +33,7 @@ Inside this repository, an agent `MUST`:
 
 1. **Enumerate when asked about capabilities.** When the user asks what skills or protocols exist, read `skills/INDEX.md` and `protocols/INDEX.md` and list names with purposes. Do not answer with a URL alone.
 2. **Match and use assets.** Match assets to the task semantically and inject them. Do not ignore an applicable asset.
-3. **Self-check before delivering.** If a skill or protocol declares a Self-Check, it must pass before you report completion.
+3. **Self-check before delivering.** If a skill or protocol declares a Self-Check, it must pass before you report completion. Before pushing changes directly to `main`, run the matching blocking checks from [.github/workflows/lint.yml](.github/workflows/lint.yml).
 
 ### External resources and links
 
