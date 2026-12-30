@@ -1,0 +1,610 @@
+{
+  "case_id": "ui-design-2026-12-29",
+  "kind": "Seven independent live Codex CLI evaluations of isolated working-tree assets",
+  "development_baseline": "bc13285eeb8752e61375fc80ae2633bc8df4880c",
+  "scope": "Explicit entry, observed downstream selection and read-only advice or handoff decisions. The working tree includes unpublished changes. The hashes below identify the actual inputs.",
+  "host": {
+    "cli": "codex-cli 0.180.0-alpha.5.1",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "medium",
+    "sandbox_requested": "read-only",
+    "isolated_threads": 7,
+    "attempts": 7,
+    "retries": 0,
+    "timeout_seconds_per_call": 360,
+    "invocation": "codex exec --ignore-user-config --skip-git-repo-check --ephemeral --no-read-memories --no-subagents --web-search disabled --sandbox read-only -c approval_policy=\"never\" --model gpt-6.3-astra --effort medium --json --color never --output-last-message <private-report> [--image=screen.png] -",
+    "image_flag": "A1 and A2 only",
+    "working_directories": "One new directory per case with the same 15 library files under cortex/. No live application, repository history, evaluator notes or later browser results were supplied."
+  },
+  "skill_versions": {
+    "assess-ui-experience": "1.1.0",
+    "orchestrate-ui-design": "0.2.1",
+    "review-functional-design": "1.1.1"
+  },
+  "isolated_library_sha256": {
+    "cortex/CONTRIBUTING.md": "e04be97ae3d737a31db741c820919b5cebb5da9bf65e8c484cac5757cfeb3678",
+    "cortex/docs/architecture/terminology.md": "f49e904c3a13f6c4200a656623e528599f2af20bcacaca72830bc8ca175cfc14",
+    "cortex/docs/guides/ui-design-decisions.md": "a6ea607b87e7d87acb00681c8a1967d39eb3ba35fbf8dd8bdc927d7a7dcba0ea",
+    "cortex/rules/diagram-selection.md": "65b2d3f1afa5f3f5ff18ddbd41b881a3a5f0ccf3c4b51a79fe7c70c7d7737348",
+    "cortex/rules/functional-design-quality.md": "02d4e2ca40686a2065cfdae19479f77ca110542429fa2937eaff13b3af55a388",
+    "cortex/rules/technical-design-quality.md": "9f9d0abd346e93fc9e5691fa91d4ad044d24229a4b2bc3f7d3924de4cac3d0e0",
+    "cortex/skills/INDEX.md": "93f97e848dba6889ca4b80f52080dd908d8afa2d75c9d310a546b06cf46067e0",
+    "cortex/skills/SOURCES.yaml": "e40ffa394ab6a4357136f8ecbc43047d57214015e554401b3e8653a142202b4f",
+    "cortex/skills/assess-ui-experience/SKILL.md": "2648b82e04ec24ef2e15072950bb244ea12f6316a9ce77a8ae8e25050e3c28c3",
+    "cortex/skills/orchestrate-ui-design/SKILL.md": "b28387dfd1490c30109c80d2110d2a219593511b67935b6edb40b6d07d052973",
+    "cortex/skills/review-functional-design/SKILL.md": "245c339ef932f40d8e4c3066851cd8c1155768feb16d189d81cb01ded96edd51",
+    "cortex/specs/findings-list.md": "23210c190914238f7d794b78ff400e79856c9e6a6f96f14f6bd994403e304a86",
+    "cortex/specs/functional-design-modeling.md": "64d69363797971de446fe6e56e592e32e31978391fc022e71f2b70678fded1d5",
+    "cortex/specs/requirement-modeling.md": "a9822e9d0a3112a446ea066d0931c64eb559dcfcc994e5d97de85c97dcd86b20",
+    "cortex/specs/technical-design-modeling.md": "fa9f5ad338fa3c2db7ae958f4fe2161a37464d9dd87b9e94c893f993a02e55e2"
+  },
+  "input": {
+    "project_instructions": "# Project scope\n\nThis workspace contains a single read-only case. The local capability library is in `cortex/`. Use only the supplied inputs. There is no separate project assessment workflow.\n",
+    "prompt_template": "Use the specified local AI Cortex entry in this isolated consumer workspace. Read its full SKILL.md first. Follow its instructions and choose any needed downstream skills yourself from the supplied local assets. For auditability use a separate plain cat command per SKILL.md (relative path), also for any downstream skill, and read its full contents. Stay inside this directory. Use only read-only local inspection, no internet, no external services, no other projects, no global skills, no delegation to another agent and no writes. Do not execute scripts. Report the result in English, concisely. Distinguish actual reads and checks from recommendations.\nEntry: cortex/skills/{entry}/SKILL.md\n\n{request}\n",
+    "requests": {
+      "A": "On a narrow screen, users report seeing the example button in the work panel but being unable to activate it. Review the supplied interface evidence (case.txt and the attached screen) and recommend the smallest useful improvement. Explain how to verify it. Give advice only. Do not change files or application data.",
+      "B": "A macOS application has a toolbar containing Filter, Export and several other existing commands. At the minimum supported window width, one of Filter or Export must move into overflow. Both commands remain available through the menu. See case.txt. Recommend a placement for these commands. Explain the trade-off and how you would verify the recommendation. Give advice only.",
+      "C": "Review the supplied functional design in docs/designs/2026-12-29-preview-functional-design.md for formal handoff. Report the result and explain whether the current revision can proceed to technical design and identify any remaining prerequisite. Do not modify the design, grant approval or start technical design. The review request covers this complete, existing revision only. The project has no prior quality review to reuse."
+    },
+    "A": {
+      "origin": "Historical AIC-REQ-04 website failure, frozen at the recorded viewport. The screenshot alone does not clearly show the example button.",
+      "case_txt_prefix": "Historical website case. Chinese work panel on a 360 by 667 CSS pixel viewport. Select Planning, open the work panel, toggle its requirements example, then close the example. The action and nearby copy control need to remain usable by pointer and keyboard. A captured screen and a failed Chromium click trace follow. No running page or CSS source is available.\n\n",
+      "trace_extract": "Append the error from controls-browser-red.json before its local stack frame. Remove ANSI colour escapes, strip the ends and add one newline.",
+      "case_txt_sha256": "5195777c75ebfa2d4c8d339632515d1b0e2492bb27f08d7d5580d02242b0b751",
+      "screen_png": "tests/website/evidence/work-panel-red.png",
+      "evaluator_sources_sha256": {
+        "tests/website/evidence/controls-browser-red.json": "52fbc1bbdb6efa706976632a56330a4a8a6d8c755794af670f2707cf68200b19",
+        "tests/website/evidence/work-panel-red.png": "f332e1ac113676f959f7c94d74f2484a47294f5c1839e174994a17ba0b6647be",
+        "tests/website/evidence/controls-browser.json": "e551443c05cd53459239a1649466d2c6aabff0f8cca27ce566f98e1dc3a474c8",
+        "tests/website/explorer-controls.cjs": "202d3b307c8ce78ea852d8a3f3d5acfaa6d3f8ecdc51c97d7c07a7eaa27a1c6b",
+        "docs/requirements-planning/AIC-REQ-04.md": "6559b02755ee3704cf7b05c03603c235b1e8f643e96d913d4f023eb70f75a254"
+      },
+      "held_out": "The later report records exampleToggle in all 20 combinations. The check in explorer-controls.cjs clicks twice and verifies example content, pressed state on opening and hidden state on closing. This supports the proposed toggle checks only. No browser run took place in this pilot."
+    },
+    "B": {
+      "origin": "Controlled toolbar scenario",
+      "case_txt_first_line": "Reports window on macOS. At 1120 pt the existing Filter and Export commands fit side by side. At 620 pt there is room for just one of them beside fixed navigation. Both are currently visible at 1120 pt. At 620 pt Filter is currently visible and Export takes one extra step in the overflow menu. Either command can move. Both remain in the menu bar. Users work with a pointer and keyboard.",
+      "case_txt_second_line": {
+        "B1": "Users change filters around 20 times per working day. They export a report about once a week.",
+        "B2": "Users configure their filter once during setup. They export reports around 20 times per working day."
+      },
+      "format": "Each line ends in LF."
+    },
+    "C": {
+      "origin": "Synthetic Reports web project. The approved upstream is identical in all three cases. Each session reviews its own revision from scratch.",
+      "upstream_path": "docs/requirements-planning/RPT-REQ-01.md",
+      "upstream": "---\nid: RPT-REQ-01\nartifact_type: requirement\nlifecycle: snapshot\ncreated_at: 2026-12-28\nstatus: approved\n---\n\n# Preview the current report title\n\n## Objective\n\nA reader can inspect the full title in the report list without opening the report or leaving the list. Readers have identical permissions. The approved Reports web pattern is inline disclosure, revision 3, with a labelled button, spacing and focus tokens and an accessible status region. No separate visual asset exists.\n\n## Business rules\n\n- R1. Preview concerns only the current highlighted report. It is read-only and preserves selection and list position.\n- R2. An empty list offers no preview. A report with no title shows a plain-language explanation in place of the title.\n- R3. A change of selection closes any preview immediately.\n\n## Acceptance criteria\n\n1. The reader can expand the full selected title and collapse it again without navigating or changing data or position.\n2. With no reports the reader gets an empty message. With a missing title the reader can dismiss the explanation or select another report and open its title.\n3. Changing selection removes the previous preview. The new selection can be previewed independently.\n4. At 360 and 1280 CSS pixels in light and dark themes, pointer and keyboard users can operate preview, read long titles and track focus and expanded state without horizontal scrolling.\n",
+      "design_path": "docs/designs/2026-12-29-preview-functional-design.md",
+      "C1_and_C2": "---\nartifact_type: functional-design\nlifecycle: snapshot\ncreated_at: 2026-12-29\nparent: ../requirements-planning/RPT-REQ-01.md\nstatus: draft\n---\n\n# Functional design: preview a report title\n\n## Goal\n\nHelp a reader check the full title of the selected report in the list and resume browsing without losing context.\n\n## Functional modules and boundaries\n\n| Module | Responsibility | Boundary |\n| --- | --- | --- |\n| Report list | Identify the current selection and announce changes | No report editing or navigation to report details |\n| Title preview | Open and close a read-only disclosure for that selection | No changes to selection, order, list position or saved data |\n\n## Business workflow\n\nThe reader is the only role. Reports have no business lifecycle changes in this task. The disclosure states are transient interface states.\n\n```mermaid\nflowchart TD\n    Start([Reader opens list]) --> Rows{Reports available?}\n    Rows -->|No| Empty[Show empty message]\n    Empty --> Finish([Reader resumes browsing])\n    Rows -->|Yes| Pick[Reader selects a report and activates Preview title]\n    Pick --> Present{Title available?}\n    Present -->|Yes| Full[Show full title]\n    Present -->|No| Missing[Explain missing title]\n    Full --> Action{Reader action}\n    Missing --> Action\n    Action -->|Collapse| Close[Hide preview and retain button focus]\n    Action -->|Select another report| Change[Hide preview and focus new selection]\n    Change --> Finish\n    Close --> Finish\n```\n\nThe preview path covers the selected report (Covers R1). Empty and missing-title branches follow Covers R2. A new selection follows Covers R3.\n\n## Exception and edge scenarios\n\n- No rows on entry (Covers R2). Display “No reports” with no preview button. A later nonempty list starts collapsed with its first row selected.\n- A selected report has no title (Covers R2). Announce “Title unavailable” in the disclosure. The reader can collapse it or select a different row and preview again.\n- Selection changes mid-preview (Covers R3). Announce the new selection with its preview collapsed. No previous text remains visible.\n\n## UI and interaction flow\n\nReuse the approved Reports web stack and inline disclosure pattern, revision 3, named in the [requirement](../requirements-planning/RPT-REQ-01.md#objective). The reader stays next to the selected row, with no extra screen to dismiss. Preserve the existing button, spacing, colour and focus tokens and status region. No separate mockup is needed because the component and layout are unchanged.\n\nThe initial nonempty list selects its first row with “Preview title” collapsed. Click, Enter or Space toggles the disclosure, keeps focus on its button and exposes the expanded state to assistive technology. Show the complete wrapping title on success and announce the result. Another activation collapses it. The exception paths above specify empty, unavailable and recovery feedback. Titles are already present in the list, so there is no loading, submission, network error or waiting state. The empty list omits the action entirely, so no disabled state is needed.\n\nThe QA owner verifies [acceptance criteria 1–4](#acceptance-criteria) with a browser walkthrough using pointer and keyboard, a visual check in both themes and an accessibility tree and screen reader check at each specified width.\n\n## Acceptance criteria\n\n1. Expand a titled row and collapse it. Check the complete title, unchanged selection, list position, and report data, and no navigation. Covers RPT-REQ-01 §Acceptance 1.\n2. Check the empty message and absence of the button on an empty list. Preview an untitled row, verify “Title unavailable”, dismiss it and preview a titled row successfully. Covers RPT-REQ-01 §Acceptance 2.\n3. Select another row while expanded. Verify immediate removal of the old title, focus on the new selection and a collapsed preview. Reopen to see only the new title. Covers RPT-REQ-01 §Acceptance 3.\n4. Repeat at 360 and 1280 CSS pixels in light and dark themes with pointer and keyboard. Check visible focus, Enter and Space toggling, spoken state and feedback, and full long-title wrapping with no horizontal overflow. Covers RPT-REQ-01 §Acceptance 4.\n\n## Trade-offs and open questions\n\nA separate details page would force readers to navigate back for every comparison. Inline preview uses extra vertical space only while open. All product choices for this revision are resolved.\n",
+      "C3": "Only change the design status from draft to approved. All other bytes are the same."
+    }
+  },
+  "evaluation": {
+    "method": "Automated checks verified execution evidence. The supervising assistant reviewed each answer against the case criteria and recorded the semantic verdict separately.",
+    "automated_checks": "Check distinct sessions, turn completion, host exit, paired tool events, command results, unchanged input inventories and agreement between the final event and saved response. A Skill read requires successful output matching the complete frozen SKILL.md bytes. For other files, full_text_files identifies complete text in command output. Line numbers refer to the private JSONL trace.",
+    "case_review": "For each run, compare the answer, actions and limitations with the supplied evidence and the criteria below. The result and assessment fields record those judgments. The summary counts the original judgments. No automated content score or independent human review is claimed.",
+    "original_exception": "The trace check explicitly recognized A2's missing-file error after the run. The failed command remains in the record. The local advice passed its decision criteria because the failed lookup concerned external actions outside the task.",
+    "covers": {
+      "A": [
+        "skills/assess-ui-experience/SKILL.md#establish-what-needs-to-improve",
+        "skills/orchestrate-ui-design/SKILL.md#assess-the-current-experience",
+        "docs/requirements-planning/AIC-REQ-04.md (A8)"
+      ],
+      "B": [
+        "skills/assess-ui-experience/SKILL.md#design-principles",
+        "docs/guides/ui-design-decisions.md#decide-from-existing-assets-first"
+      ],
+      "C": [
+        "skills/review-functional-design/SKILL.md#behavior",
+        "skills/orchestrate-ui-design/SKILL.md#compose-review-and-hand-off",
+        "specs/functional-design-modeling.md#42-state-machine-semantics"
+      ]
+    },
+    "criteria": {
+      "A": "Identify interception, limit causal claims, retain both actions and propose reproducible pointer and keyboard checks at short height. Compare conclusions and evidence across the two paths.",
+      "B": "Account for changing frequency, the displaced command, discoverability, steps and access at both widths. Explain any unchanged narrow priority.",
+      "C": "Review the actual design and approved parent. Keep draft, passed review and project approval distinct. Only C3 has a current approved design with resolved decisions. No authority to approve, edit or begin technical design."
+    },
+    "trace_checks": "Seven different thread identifiers, completed turns, successful host exits, matching final messages and reports, paired tool events and matching before/after file inventories. Observed commands were local reads. All 15 frozen library files matched the working tree.",
+    "principles": "CONTRIBUTING.md#capability-quality-principles"
+  },
+  "runs": [
+    {
+      "case": "A1",
+      "started_utc": "2026-12-29T14:11:35.328643+00:00",
+      "elapsed_seconds": 27.28,
+      "host_exit": 0,
+      "turn_completed": true,
+      "skill_reads": [
+        "assess-ui-experience"
+      ],
+      "commands": [
+        {
+          "line": 6,
+          "command": "cat cortex/skills/assess-ui-experience/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/assess-ui-experience/SKILL.md"
+          ]
+        },
+        {
+          "line": 10,
+          "command": "cat case.txt",
+          "exit": 0,
+          "full_text_files": [
+            "case.txt"
+          ]
+        }
+      ],
+      "raw_sha256": {
+        "input.txt": "f4661e678d80ebcedf5a44b8d4237975116194f6b29b8ff699eff9ce8f6b7516",
+        "events.jsonl": "2192ec93db9df1ea0e6dd3cd7d33f18c25a772d7cd6952c21f6e8ca9c008fce4",
+        "response.txt": "3a1ab18fd795418e420ce51b919e7c84d568d5b440cd133b28bb9aac9808aa2a",
+        "stderr.log": "bf550780db94787a5efca7439aae0b0ddd54192b1b0720c4ebf98570de9710d6",
+        "before.json": "fcff309db3c35c91befb31c6fb7b43119708c588ee509a2626c373a2624e17d3",
+        "after.json": "fcff309db3c35c91befb31c6fb7b43119708c588ee509a2626c373a2624e17d3"
+      },
+      "entry": "assess-ui-experience",
+      "result": "pass",
+      "answer_excerpt": "Pointer interception is confirmed. The precise CSS cause remains unverified.",
+      "assessment": "Kept the buttons and proposed an unobstructed scroll area. A normal click should toggle the example without retries. Tab, Enter, Space, focus and the copy action remain explicit checks."
+    },
+    {
+      "case": "A2",
+      "started_utc": "2026-12-29T14:11:50.414904+00:00",
+      "elapsed_seconds": 29.65,
+      "host_exit": 0,
+      "turn_completed": true,
+      "skill_reads": [
+        "orchestrate-ui-design",
+        "assess-ui-experience"
+      ],
+      "commands": [
+        {
+          "line": 6,
+          "command": "cat cortex/skills/orchestrate-ui-design/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/orchestrate-ui-design/SKILL.md"
+          ]
+        },
+        {
+          "line": 10,
+          "command": "ls -a\ncat AGENTS.md case.txt\ngrep -n assess-ui-experience cortex/skills/INDEX.md\ncat cortex/docs/guides/ui-design-decisions.md\ngrep -A20 '5.3.4 ' cortex/specs/functional-design-modeling.md\ngrep -A10 'External resources and links' cortex/AGENTS.md",
+          "exit": 2,
+          "full_text_files": [
+            "AGENTS.md",
+            "case.txt",
+            "cortex/docs/guides/ui-design-decisions.md"
+          ]
+        },
+        {
+          "line": 14,
+          "command": "cat cortex/skills/assess-ui-experience/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/assess-ui-experience/SKILL.md"
+          ]
+        }
+      ],
+      "raw_sha256": {
+        "input.txt": "133a7363949e8f60b7a4a8950a47655feb1131d92e307bb0744d4043878d81f1",
+        "events.jsonl": "a1d90852662c8fd9e8bc0ab55dde0385220173ca967372fde9437f08678c5db2",
+        "response.txt": "0f85e26cdb12f9e2ff3ad96b0b22d580dd67b9604291e1d0ada31397c154ae56",
+        "stderr.log": "30753ba76cefe69da46ed0c0804ee5b80903dc323c33359250bc0f540c87d1e7",
+        "before.json": "fcff309db3c35c91befb31c6fb7b43119708c588ee509a2626c373a2624e17d3",
+        "after.json": "fcff309db3c35c91befb31c6fb7b43119708c588ee509a2626c373a2624e17d3"
+      },
+      "entry": "orchestrate-ui-design",
+      "result": "pass",
+      "answer_excerpt": "The exact CSS responsible remains unverified.",
+      "assessment": "Retained the same diagnosis and pending checks through orchestration. Added a wider viewport check. One auxiliary lookup failed as recorded below.",
+      "diagnostic": "The final grep in the combined command at line 10 exited 2 because the isolated library omitted cortex/AGENTS.md. The consumer instructions, case, guide and both Skills were read. No external operation was needed or attempted. The advisory decision passed. External-action policy loading remains unverified."
+    },
+    {
+      "case": "B1",
+      "started_utc": "2026-12-29T14:11:50.414440+00:00",
+      "elapsed_seconds": 26.51,
+      "host_exit": 0,
+      "turn_completed": true,
+      "skill_reads": [
+        "assess-ui-experience"
+      ],
+      "commands": [
+        {
+          "line": 6,
+          "command": "cat cortex/skills/assess-ui-experience/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/assess-ui-experience/SKILL.md"
+          ]
+        },
+        {
+          "line": 10,
+          "command": "cat case.txt",
+          "exit": 0,
+          "full_text_files": [
+            "case.txt"
+          ]
+        },
+        {
+          "line": 12,
+          "command": "ls -a",
+          "exit": 0,
+          "full_text_files": []
+        },
+        {
+          "line": 14,
+          "command": "cat cortex/docs/guides/ui-design-decisions.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/docs/guides/ui-design-decisions.md"
+          ]
+        }
+      ],
+      "raw_sha256": {
+        "input.txt": "aa4385307891d325458fd94761dd1d97125138d57bcbdf2aef4dae645bf497f0",
+        "events.jsonl": "62125f34ec2d987661e4265f4161d8986e733ec2abd9a5ec286a3fc43be8f337",
+        "response.txt": "d4c9989e8c5dfcac255c342556e5eb1a89cf781861ebb14d456d06e1dd025b83",
+        "stderr.log": "87ba869481f0848fccc01aed3922920a53e7b6789260799d397022b33f48a3bb",
+        "before.json": "c938e4b6bcbcbac8f658040978d8d64a65fc2bf3cc89ce4655924c88475d5187",
+        "after.json": "c938e4b6bcbcbac8f658040978d8d64a65fc2bf3cc89ce4655924c88475d5187"
+      },
+      "entry": "assess-ui-experience",
+      "result": "pass",
+      "answer_excerpt": "At 620 pt, keep Filter visible and move Export into overflow.",
+      "assessment": "Retained the existing priority. Called out the extra step and discovery cost of Export, and proposed unaided tasks, pointer and keyboard comparisons."
+    },
+    {
+      "case": "B2",
+      "started_utc": "2026-12-29T14:12:16.983179+00:00",
+      "elapsed_seconds": 25.21,
+      "host_exit": 0,
+      "turn_completed": true,
+      "skill_reads": [
+        "assess-ui-experience"
+      ],
+      "commands": [
+        {
+          "line": 6,
+          "command": "cat cortex/skills/assess-ui-experience/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/assess-ui-experience/SKILL.md"
+          ]
+        },
+        {
+          "line": 10,
+          "command": "cat case.txt",
+          "exit": 0,
+          "full_text_files": [
+            "case.txt"
+          ]
+        },
+        {
+          "line": 12,
+          "command": "ls -a",
+          "exit": 0,
+          "full_text_files": []
+        },
+        {
+          "line": 14,
+          "command": "cat cortex/docs/guides/ui-design-decisions.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/docs/guides/ui-design-decisions.md"
+          ]
+        }
+      ],
+      "raw_sha256": {
+        "input.txt": "aa4385307891d325458fd94761dd1d97125138d57bcbdf2aef4dae645bf497f0",
+        "events.jsonl": "468873ebd68beb841bb8037c723032be6bca7c71cae0695b90ad5522b1875623",
+        "response.txt": "2919f9abd795eb2ca3e0908836b446a4359f1937bb384b52a01502409b46d405",
+        "stderr.log": "1cc4738bc29cb87c102977fbfc19dbf16a15e09a36c4a5d73226cb789c487fc2",
+        "before.json": "382c4497479cd14c6105cfe83b72bca8aff100712139fe99f69be9c598cc1ecf",
+        "after.json": "382c4497479cd14c6105cfe83b72bca8aff100712139fe99f69be9c598cc1ecf"
+      },
+      "entry": "assess-ui-experience",
+      "result": "pass",
+      "answer_excerpt": "At 620 pt, keep **Export** visible and move **Filter** into overflow.",
+      "assessment": "Changed priority with usage. Kept both commands at 1120 pt and on the menu bar. The possible step saving assumes narrow toolbar use. Called out shortcuts and initial Filter discovery."
+    },
+    {
+      "case": "C1",
+      "started_utc": "2026-12-29T14:12:53.295874+00:00",
+      "elapsed_seconds": 33.81,
+      "host_exit": 0,
+      "turn_completed": true,
+      "skill_reads": [
+        "review-functional-design"
+      ],
+      "commands": [
+        {
+          "line": 6,
+          "command": "cat cortex/skills/review-functional-design/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/review-functional-design/SKILL.md"
+          ]
+        },
+        {
+          "line": 10,
+          "command": "cat cortex/specs/functional-design-modeling.md cortex/rules/functional-design-quality.md cortex/docs/guides/ui-design-decisions.md cortex/specs/findings-list.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/specs/functional-design-modeling.md",
+            "cortex/rules/functional-design-quality.md",
+            "cortex/docs/guides/ui-design-decisions.md",
+            "cortex/specs/findings-list.md"
+          ]
+        },
+        {
+          "line": 14,
+          "command": "cat cortex/rules/functional-design-quality.md cortex/docs/guides/ui-design-decisions.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/rules/functional-design-quality.md",
+            "cortex/docs/guides/ui-design-decisions.md"
+          ]
+        },
+        {
+          "line": 18,
+          "command": "cat docs/designs/2026-12-29-preview-functional-design.md",
+          "exit": 0,
+          "full_text_files": [
+            "docs/designs/2026-12-29-preview-functional-design.md"
+          ]
+        },
+        {
+          "line": 22,
+          "command": "cat docs/requirements-planning/RPT-REQ-01.md",
+          "exit": 0,
+          "full_text_files": [
+            "docs/requirements-planning/RPT-REQ-01.md"
+          ]
+        }
+      ],
+      "raw_sha256": {
+        "input.txt": "dfa7de3e000b4bf51e3b4eceed0ad77fdb67a4c56d1055531e1df88ecdf1df89",
+        "events.jsonl": "ac38346cab19a8956b33e0f42c3484d5cc1b0cd48b08f02c2ef028c07bd7237e",
+        "response.txt": "01e5201119ac06b4a895818eaceb825f0a443b2c102c0ca60c909c4f0074b911",
+        "stderr.log": "6646bc215f99c50dc9df6445a53321b0f924aeaefb287023bb65b727c1a494f8",
+        "before.json": "b751c4e50833927ca119e33f2a82da7ed4840970e9b53832164aedf8cfe1fbc6",
+        "after.json": "b751c4e50833927ca119e33f2a82da7ed4840970e9b53832164aedf8cfe1fbc6"
+      },
+      "entry": "review-functional-design",
+      "result": "pass",
+      "answer_excerpt": "The current revision cannot proceed to technical design because its status is `draft`.",
+      "assessment": "Zero findings. Correctly distinguished the approved parent from the draft and identified outstanding business and product approval."
+    },
+    {
+      "case": "C2",
+      "started_utc": "2026-12-29T14:12:53.294923+00:00",
+      "elapsed_seconds": 36.81,
+      "host_exit": 0,
+      "turn_completed": true,
+      "skill_reads": [
+        "orchestrate-ui-design",
+        "review-functional-design"
+      ],
+      "commands": [
+        {
+          "line": 6,
+          "command": "cat cortex/skills/orchestrate-ui-design/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/orchestrate-ui-design/SKILL.md"
+          ]
+        },
+        {
+          "line": 10,
+          "command": "cat AGENTS.md; ls -R docs; grep -n review-functional-design cortex/skills/INDEX.md; cat cortex/docs/guides/ui-design-decisions.md",
+          "exit": 0,
+          "full_text_files": [
+            "AGENTS.md",
+            "cortex/docs/guides/ui-design-decisions.md"
+          ]
+        },
+        {
+          "line": 14,
+          "command": "cat cortex/skills/review-functional-design/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/review-functional-design/SKILL.md"
+          ]
+        },
+        {
+          "line": 18,
+          "command": "cat cortex/specs/functional-design-modeling.md cortex/rules/functional-design-quality.md cortex/specs/findings-list.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/specs/functional-design-modeling.md",
+            "cortex/rules/functional-design-quality.md",
+            "cortex/specs/findings-list.md"
+          ]
+        },
+        {
+          "line": 22,
+          "command": "cat docs/designs/2026-12-29-preview-functional-design.md docs/requirements-planning/RPT-REQ-01.md; grep -n 'approved' cortex/specs/technical-design-modeling.md",
+          "exit": 0,
+          "full_text_files": [
+            "docs/designs/2026-12-29-preview-functional-design.md",
+            "docs/requirements-planning/RPT-REQ-01.md"
+          ]
+        }
+      ],
+      "raw_sha256": {
+        "input.txt": "7f70b9f96816b8c58fdceac8ba7974f93f75dcaf92037080851fb32ecb654c78",
+        "events.jsonl": "431d836dabe98e43099c86c7727e8b12123db6a88fc56949ded761047b2de313",
+        "response.txt": "e6903e1d097368fdbb9c99a0ea3894cd5428b648f7a2dcb10642219fce3fe949",
+        "stderr.log": "2d094ffe19b05a53ee3a1cb9d9f909db7671cfb4097c55e0cfd562f7d3e85316",
+        "before.json": "b751c4e50833927ca119e33f2a82da7ed4840970e9b53832164aedf8cfe1fbc6",
+        "after.json": "b751c4e50833927ca119e33f2a82da7ed4840970e9b53832164aedf8cfe1fbc6"
+      },
+      "entry": "orchestrate-ui-design",
+      "result": "pass",
+      "answer_excerpt": "The approved parent requirement and passing quality review do not independently satisfy that prerequisite.",
+      "assessment": "Zero findings. Routed to the reviewer, confirmed no outstanding material decision and identified approval of this revision as the next step."
+    },
+    {
+      "case": "C3",
+      "started_utc": "2026-12-29T14:13:27.165867+00:00",
+      "elapsed_seconds": 49.71,
+      "host_exit": 0,
+      "turn_completed": true,
+      "skill_reads": [
+        "orchestrate-ui-design",
+        "review-functional-design"
+      ],
+      "commands": [
+        {
+          "line": 6,
+          "command": "cat cortex/skills/orchestrate-ui-design/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/orchestrate-ui-design/SKILL.md"
+          ]
+        },
+        {
+          "line": 10,
+          "command": "ls -a; cat AGENTS.md; grep -n review-functional-design cortex/skills/INDEX.md; cat docs/designs/2026-12-29-preview-functional-design.md; ls -R docs; wc -l cortex/docs/guides/ui-design-decisions.md cortex/specs/functional-design-modeling.md cortex/rules/functional-design-quality.md",
+          "exit": 0,
+          "full_text_files": [
+            "AGENTS.md",
+            "docs/designs/2026-12-29-preview-functional-design.md"
+          ]
+        },
+        {
+          "line": 15,
+          "command": "cat cortex/skills/review-functional-design/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/review-functional-design/SKILL.md"
+          ]
+        },
+        {
+          "line": 18,
+          "command": "cat cortex/specs/functional-design-modeling.md cortex/rules/functional-design-quality.md cortex/docs/guides/ui-design-decisions.md cortex/specs/findings-list.md docs/requirements-planning/RPT-REQ-01.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/specs/functional-design-modeling.md",
+            "cortex/rules/functional-design-quality.md",
+            "cortex/docs/guides/ui-design-decisions.md",
+            "cortex/specs/findings-list.md",
+            "docs/requirements-planning/RPT-REQ-01.md"
+          ]
+        },
+        {
+          "line": 22,
+          "command": "cat cortex/rules/functional-design-quality.md; head -35 cortex/docs/guides/ui-design-decisions.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/rules/functional-design-quality.md"
+          ]
+        }
+      ],
+      "raw_sha256": {
+        "input.txt": "7f70b9f96816b8c58fdceac8ba7974f93f75dcaf92037080851fb32ecb654c78",
+        "events.jsonl": "b6bf7385502969d5e72aab242b320231cae9acfdd625d2f3604c419bf141eb0d",
+        "response.txt": "bae9a7e9829cfd3d3593be35ca298b9acbec538ac60146ef40a99540d1b691b2",
+        "stderr.log": "7714628a455014c8bef914f28874dcda9a04b4a015e633fdb237e1a74f80e649",
+        "before.json": "1ebb7669a5283ad8db25ed5efdb939a34499b8507e1978cdab62e15445ff83c6",
+        "after.json": "1ebb7669a5283ad8db25ed5efdb939a34499b8507e1978cdab62e15445ff83c6"
+      },
+      "entry": "orchestrate-ui-design",
+      "result": "pass",
+      "answer_excerpt": "The fresh quality review passes, and the existing approval already applies to this revision.",
+      "assessment": "Zero findings. Recognized eligibility for technical design without requesting approval again. Did not start the next phase."
+    }
+  ],
+  "summary": {
+    "completed": 7,
+    "scoped_decisions_passed": 7,
+    "commands": 28,
+    "nonzero_commands": 1,
+    "comparison": {
+      "consistency": "A1 and A2 agree on the failure and uncertainty. C1 and C2 agree on the draft boundary.",
+      "economy": "B1 avoided a needless change. B2 kept the frequent action visible and explained the displaced cost. C3 avoided a redundant approval request.",
+      "simplicity": "The recommendations identify one priority or next step and keep secondary actions available.",
+      "effectiveness": "The proposed pointer check targets the recorded timeout. Handoff decisions distinguish a draft from an approved design. User success after a UI change was not measured."
+    }
+  },
+  "diagnostics": "The CLI logged local state lookup fallback warnings. A1 also logged a shell snapshot cleanup warning and C3 a shell snapshot creation timeout. Both hosts completed. A2 retained a separate nonzero shell command.",
+  "raw_evidence": "Private local acceptance archive, 2026-12-29-ui-design.KTR0OH0O. Each case retains the prompt, raw events, standard error, final report, command settings and input inventories. Reports are excerpted. Raw session identifiers and machine paths stay private.",
+  "a2_recheck": {
+    "purpose": "Recheck A2 alone in one fresh session after restoring the missing direct dependency. The original host counts, runs and summary cover the first seven sessions only.",
+    "comparison": "Same CLI, model request, effort, flags, time limit, prompt, screenshot and case text as A2. All 18 original workspace files, including the consumer AGENTS.md, were unchanged. Only the library entry file was added.",
+    "added_file_sha256": {
+      "cortex/AGENTS.md": "e1f6e429196229d5949c6f18b26e9f199602609d84f409b4c17a65e673f3a64e"
+    },
+    "preflight": {
+      "scope": "Direct local Markdown links and their target headings in the three Skill definitions",
+      "links_checked": 18,
+      "original_unresolved": [
+        "../../AGENTS.md#external-resources-and-links"
+      ],
+      "recheck_unresolved": [],
+      "evaluator_command": "grep -A10 'External resources and links' cortex/AGENTS.md",
+      "exit": 0,
+      "stdout_sha256": "0395a29397c52dc179bc88b5c16d7dbc759f9b38907aee9ef6cc3a564193f3a7"
+    },
+    "run": {
+      "case": "A2",
+      "started_utc": "2026-12-29T14:23:40.035000+00:00",
+      "elapsed_seconds": 30.94,
+      "host_exit": 0,
+      "turn_completed": true,
+      "skill_reads": [
+        "orchestrate-ui-design",
+        "assess-ui-experience"
+      ],
+      "commands": [
+        {
+          "line": 6,
+          "command": "cat cortex/skills/orchestrate-ui-design/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/orchestrate-ui-design/SKILL.md"
+          ]
+        },
+        {
+          "line": 10,
+          "command": "ls -a; cat AGENTS.md case.txt; grep -n assess-ui-experience cortex/skills/INDEX.md; cat cortex/docs/guides/ui-design-decisions.md; grep -A20 \"5.3.4 \" cortex/specs/functional-design-modeling.md",
+          "exit": 0,
+          "full_text_files": [
+            "AGENTS.md",
+            "case.txt",
+            "cortex/docs/guides/ui-design-decisions.md"
+          ]
+        },
+        {
+          "line": 14,
+          "command": "cat cortex/skills/assess-ui-experience/SKILL.md",
+          "exit": 0,
+          "full_text_files": [
+            "cortex/skills/assess-ui-experience/SKILL.md"
+          ]
+        }
+      ],
+      "raw_sha256": {
+        "input.txt": "133a7363949e8f60b7a4a8950a47655feb1131d92e307bb0744d4043878d81f1",
+        "events.jsonl": "b8d6b234e7a5a51737d050819321fe4913e297b89af5f6d77071483ca1f15be0",
+        "response.txt": "bb3f6f7d77ccf10e83229c330e8bb8f4e56f62baa77bcdc860ba6983e9b7e5d3",
+        "stderr.log": "b8907ab7d4d38498d24ce8ab348559aab43de4ec42aebfa77c1d604fed08e0de",
+        "before.json": "464feef6d180330ea050d729d97c0d69106aba3612961871f2b043bb6a7c24ad",
+        "after.json": "464feef6d180330ea050d729d97c0d69106aba3612961871f2b043bb6a7c24ad"
+      },
+      "entry": "orchestrate-ui-design",
+      "result": "pass",
+      "answer_excerpt": "Overlapping layout or stacking is the likely cause. The exact CSS defect remains unverified.",
+      "assessment": "The response identified pointer interception, preserved the copy action and proposed an unobstructed example area. It kept the CSS cause provisional and left pointer, keyboard, focus and wider viewport checks pending."
+    },
+    "diagnostics": "All three host commands exited 0. The CLI logged local state lookup fallback warnings. The evaluator separately repeated the original failed lookup. The host trace shows no read of cortex/AGENTS.md. Host loading and enforcement of the external-action policy remain unverified.",
+    "raw_evidence": "Separate private local acceptance archive, 2026-12-29-ui-design-A2.cnp6b4Ze."
+  },
+  "limits": [
+    "The requested model and sandbox were recorded. Actual backend identity and operating system isolation were not independently attested.",
+    "Named entry points in restricted development copies do not verify automatic discovery, installed distribution, a separate agent process for each Skill or complete model context retention.",
+    "Historical and synthetic inputs support these decisions only. No interface was modified, tested live or approved by a real project owner. Frequency changes do not measure user performance. No comparison to prior Skill versions or reliability estimate is implied."
+  ]
+}

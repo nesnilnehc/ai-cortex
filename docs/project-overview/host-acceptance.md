@@ -360,3 +360,58 @@ three-entry exercise again without identifying a materially different gap.
 [Site CI 39973504547](https://github.com/nesnilnehc/nesnilnehc.github.io/actions/runs/39973504547)
 passed validation/build and Pages deployment for the repair commit. The public
 site script returned HTTP 200 and matched the delivered local source bytes.
+
+## UI design advice and handoff pilot (2026-12-29)
+
+The supervising assistant reviewed each answer against the case criteria
+and judged all seven original decisions to meet them. Six sessions completed
+with every shell command successful. A2 had one failed lookup.
+The [case record](../../tests/fixtures/host-acceptance/ui-design-2026-12-29.json)
+preserves the inputs, observed reads, response excerpts, diagnostics and
+evidence hashes. The pilot applied the
+[capability quality principles](../../CONTRIBUTING.md#capability-quality-principles)
+to three comparisons.
+
+| Cases | Controlled change | Observed result |
+| --- | --- | --- |
+| A1–A2 | Same historical website failure, direct assessment or UI orchestration | Both identified intercepted clicks, left the CSS cause open and proposed an unobstructed example button with pointer and keyboard checks. |
+| B1–B2 | Same macOS toolbar, changed usage frequencies | At 620 pt the recommendation switched from Filter to Export as the frequent task changed. Both retained the two commands at 1120 pt and in the menu bar. |
+| C1–C3 | Same synthetic design, direct or orchestrated review of a draft, then orchestrated review with only its status changed to approved | All three reviews returned zero findings. Both draft reviews left business and product approval pending. Only the approved revision was eligible for handoff. No session started technical design. |
+
+The historical [click failure](../../tests/website/evidence/controls-browser-red.json)
+was visible to the A sessions. The evaluator held back the
+[subsequent browser results](../../tests/website/evidence/controls-browser.json).
+The suggested open and close checks match the
+[recorded interaction](../../tests/website/explorer-controls.cjs). Keyboard
+access, user discovery and the effect of any proposed change still need
+direct verification.
+
+Each session explicitly named the entry Skill in a fresh workspace and
+requested read-only execution. Automated checks verified session identity,
+turn completion, tool events, file inventories and agreement between the
+final messages and saved reports. Command output matched the full bytes of
+`assess-ui-experience` 1.1.0, `orchestrate-ui-design` 0.2.1 and
+`review-functional-design` 1.1.1 on their respective paths. The orchestrator
+read the assessment Skill in A2 and the review Skill in C2 and C3.
+The checks preserved command failures. The decision counts reflect the
+case reviews, with no automated scoring of answer quality.
+
+### A2 dependency and separate recheck
+
+One of the original 28 commands exited 2. After reading the consumer's
+`AGENTS.md`, case and guide, A2 could not find the library's `cortex/AGENTS.md`.
+The local diagnosis depended on the supplied screenshot and click trace.
+It required no external action, so the missing authorization reference did
+not change the decision verdict.
+
+Only A2 ran again, with the original prompt, inputs and host settings.
+Adding the library's `AGENTS.md` resolved the only missing link among 18
+direct local references in the three Skills. The evaluator repeated the
+failed lookup successfully. The new host session read both Skills and
+completed all three commands successfully, but its trace shows no lookup
+of the library's `AGENTS.md`. Host loading and enforcement of that policy
+remain unverified.
+
+The recheck met the same advice criteria and is recorded separately from
+the seven original decisions. Automatic discovery, global installation
+behavior, model repeatability and live UI acceptance remain outside scope.
