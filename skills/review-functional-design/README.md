@@ -20,7 +20,10 @@ Evaluates an existing functional design against [functional-design-modeling](../
 ## Outputs
 
 - Findings list: location (a section heading or a workflow step), category=`functional-design-quality`, severity, title, description, optional suggestion.
-- Zero findings → confirmation that technical design can be derived without a clarifying question.
+- Zero findings from a completed review mean the reviewed revision
+  passed the quality review.
+  [Business and product approval](../../specs/functional-design-modeling.md#42-state-machine-semantics)
+  remains a separate project decision.
 
 ## Ecosystem
 

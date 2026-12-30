@@ -48,7 +48,7 @@
           "path": "experiments/skill-provenance/evidence/assess-ui-experience-0-1-0.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-1-20261208.json"
+          "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-1-0-20261229.json"
         }
       ],
       "sources": [
@@ -63,22 +63,22 @@
           "adaptation": "Contrast the current and proposed experience with the same task and relevant context. Use a practical verification step suited to the available evidence without requiring a formal research study."
         }
       ],
-      "version": "1.0.1",
+      "version": "1.1.0",
       "reviewed_files": {
-        "SKILL.md": "5a2e8b8a25e2ecc9ee66cd385c288dc4ba1c6dc26883ac36948b166164c634a7"
+        "SKILL.md": "2648b82e04ec24ef2e15072950bb244ea12f6316a9ce77a8ae8e25050e3c28c3"
       },
       "decision": {
         "maintainer": "AI Cortex repository maintainer",
-        "confirmed_at": "2026-12-08",
+        "confirmed_at": "2026-12-29",
         "action": "confirmed",
         "classification": "third_party_adapted",
-        "rationale": "Clarifies the existing read-only scope, stop point before a possible write, and source fallback when a reliable recommendation cannot be made. Creative method sources are unchanged.",
+        "rationale": "The assessment draws on the Design Council Double Diamond and GOV.UK task observation guidance. Version 1.1.0 adds a conditional link to the local UI design guide. Apple guidance illustrates a platform choice in that guide. The Skill draws on the same two methods and adds no tool documentation sources.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-0-1-20261208.json"
+            "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-1-0-20261229.json"
           }
         ],
-        "subject_digest": "06684ade3cc6761b598e7031c1c1895d1a4d87873072852eaaa8fc54ca4f4699"
+        "subject_digest": "503654a07fb876e183662f33cfe264a846e6716fca160005ec739658600e631b"
       }
     },
     "automate-tests": {
@@ -2408,10 +2408,10 @@
     },
     "review-functional-design": {
       "classification": "native",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "reviewed_files": {
-        "README.md": "00d06a8a4af4bc7bdec8ca4f4b2cd2e4c61755ec7a7033f119e624a707f2fcc5",
-        "SKILL.md": "ab359ce0b85f4454f1ad6551e41a4994882f6064296041989e0a66154d93cd85"
+        "README.md": "a244c764528f96f58230b94b39afc0e3a1e10496c0f2270667fe5793fa15b194",
+        "SKILL.md": "245c339ef932f40d8e4c3066851cd8c1155768feb16d189d81cb01ded96edd51"
       },
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/review-functional-design.json": "54b2578c248fbd2c314613fd75596279f81e953be76a6264378253fbb07c1194"
@@ -2422,7 +2422,7 @@
           "path": "experiments/skill-provenance/evidence/review-functional-design.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/review-functional-design.json"
+          "path": "experiments/skill-provenance/confirmations/review-functional-design-1-1-1-20261229.json"
         }
       ],
       "creation": {
@@ -2430,17 +2430,17 @@
         "revision": "dad612d0f3232646267f037de03a6017e4f1e9ce"
       },
       "decision": {
-        "maintainer": "Repository maintainer confirming in task 01a181c7-9cfa-7263-bbc8-2852ce982adc",
-        "confirmed_at": "2026-10-28",
+        "maintainer": "AI Cortex repository maintainer",
+        "confirmed_at": "2026-12-29",
         "action": "confirmed",
         "classification": "native",
-        "rationale": "The maintainer confirmed that this Skill was built in this repository without external creative reference; tool/API/command-use lookup alone is excluded.",
+        "rationale": "The maintainer confirmed that this Skill originated in AI Cortex without third-party creative input. Version 1.1.1 clarifies that a completed quality review with zero findings does not establish project approval or readiness for technical design. The changes draw only on existing project guidance.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/review-functional-design.json"
+            "path": "experiments/skill-provenance/confirmations/review-functional-design-1-1-1-20261229.json"
           }
         ],
-        "subject_digest": "9e3ed142efe2bd5515e0b42e6bf9a412042a0f16b63938e9e033f275f4ddb5cc"
+        "subject_digest": "b463ad48890e1263ae0eb05898e14bedffa879045d80dfbd014e1f8677aaf9e8"
       }
     },
     "review-go": {

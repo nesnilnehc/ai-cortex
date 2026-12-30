@@ -1,7 +1,7 @@
 ---
 name: review-functional-design
 description: "Review an existing functional design against its modeling Spec and canonical quality Rule before technical design begins. Evaluative atomic skill; outputs findings without rewriting."
-version: 1.1.0
+version: 1.1.1
 license: MIT
 output_schema:
   type: findings-list
@@ -33,7 +33,10 @@ This Skill reviews one functional-design artifact and its requirement references
 2. Verify artifact identity, approved parent, required sections and all conditional sections, including UI and interaction flow, against the loaded Spec and Rule. A sufficient existing design needs no external reference. Use the [UI design decisions guide](../../docs/guides/ui-design-decisions.md) for reference evidence and handoff context.
 3. Check workflow closure, exception behavior, business boundaries and acceptance traceability without introducing technical implementation detail.
 4. Emit one finding per violation with category `functional-design-quality` and a precise section or flow/state location.
-5. Report zero findings as ready for technical design, without invoking it.
+5. When a completed review yields zero findings, report that the
+   reviewed revision passed the quality review. Do not infer
+   business or product approval or readiness for technical design
+   from this result alone. Do not invoke technical design.
 
 ## Input and output
 
