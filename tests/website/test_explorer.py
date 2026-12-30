@@ -54,6 +54,8 @@ class ExplorerContracts(unittest.TestCase):
                 refs = [a.get('src', a.get('href', '')) for tag, a in Links(source).tags if tag in ('script', 'img') or tag == 'link' and a.get('rel') in ('stylesheet', 'icon', 'preload')]
             elif file.suffix == '.mjs':
                 refs = re.findall(r"(?:from|import)\s*['\"]([^'\"]+)['\"]", source)
+                # The catalogue fetches its provenance data relative to the module URL.
+                refs += re.findall(r"""new URL\(\s*['"]([^'"]+)['"]\s*,\s*import\.meta\.url\s*\)""", source)
             else:
                 refs = re.findall(r"url\(['\"]?([^)'\"]+)", source)
             for ref in refs:
@@ -77,13 +79,16 @@ class ExplorerContracts(unittest.TestCase):
                 if key not in dynamic:
                     self.assertIn(value.strip(), html, f'Static copy drift: {locale}/{key}')
 
-    def test_canonical_sources_and_registry_match_the_verified_local_definitions(self):
-        """Covers: AIC-REQ-04#A11; source/usage checks also cover A3/A5/A7/A10."""
+    def test_static_source_links_use_the_manifest_asset_revision(self):
+        """Covers: AIC-REQ-04#A11."""
         revision = json.loads((EXPLORER / 'source-manifest.json').read_text())['assetsRevision']
         for page in (SITE / 'index.html', SITE / 'zh.html', EXPLORER / 'index.html', EXPLORER / 'zh.html'):
             references = re.findall(r'https://github\.com/nesnilnehc/ai-cortex/(?:blob|tree)/([a-f0-9]{40})/', page.read_text())
             self.assertTrue(references, page)
             self.assertEqual(set(references), {revision}, f'Stale source revision: {page}')
+
+    def test_canonical_sources_and_registry_match_the_verified_local_definitions(self):
+        """Covers: AIC-REQ-04#A11; source/usage checks also cover A3/A5/A7/A10."""
         skills = json.loads((EXPLORER / 'skill-metadata.json').read_text())['skills']
         canonical = set(re.findall(r'\]\(\./([^/]+)/SKILL.md\)', (ROOT / 'skills/INDEX.md').read_text()))
         self.assertEqual(set(skills), canonical)
