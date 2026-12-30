@@ -2,15 +2,28 @@
 
 ## Current publication
 
-Sites version 50 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
-The deployment uses GitHub commit `548ff3d`. Selecting a topic title in
+Sites version 51 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment uses GitHub commit `14e1893` and links to reviewed Skill sources
+at `910cfbe`. Both language editions list 80 Skills, including
+`assess-ui-experience` 1.1.0 and `review-functional-design` 1.1.1.
+
+HTTPS checks verified all 49 runtime files and four pinned GitHub files.
+The four HTML pages matched after removing the Cloudflare security script.
+Chrome checks covered search, Skill details, source links, classification
+and legacy redirects on an English desktop and an emulated Chinese phone.
+See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20261230-ui-design.json).
+
+## Prior publication of relationship discovery
+
+Sites version 50 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment used GitHub commit `548ff3d`. Selecting a topic title in
 Relationships expands its skill list. On the Chinese production page,
 selecting the design topic showed both `orchestrate-ui-design` and
 `assess-ui-experience` in one action at 1280 × 720 and 390 × 844, with no
 scrolling inside the list. The mobile check used Chromium touch emulation.
 HTTPS checks verified all 31 changed runtime files.
-See the [deployment receipt](.openai/deployment.json) and
-[publication checks](.openai/publication-20261208-relationship-discovery.json).
+See the [publication checks](.openai/publication-20261208-relationship-discovery.json).
 
 ## Prior publication of the UI experience skills
 

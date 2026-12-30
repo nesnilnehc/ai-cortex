@@ -1,9 +1,9 @@
 {
   "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
-  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_673e1715a7d8819194fe8cf1dc1fd6bf",
-  "version_number": 50,
-  "deployment_id": "appgdep_6b17dfaa4c9c8191bc03c7446ad519a1",
-  "source_commit": "6a533f2ffaed814aa43032e58990375512aad41c",
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_9a9ec7e1fe888191908527a38a624071",
+  "version_number": 51,
+  "deployment_id": "appgdep_6b34b16eead48191b48813a7e7b5ce28",
+  "source_commit": "1bddcd76965d25f5a8b49ae7227e2ecedf8c73fa",
   "deployment_status": "succeeded",
   "access_mode": "public",
   "origin_url": "https://ai-cortex.nesnilnehc.chatgpt.site",
@@ -42,37 +42,37 @@
     "personal site project entry"
   ],
   "known_good_version": {
-    "version_number": 49,
-    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_7d8b121b481c8191ae762c1e743c203f",
-    "deployment_id": "appgdep_6b17d77f7704819181d89e71c547aea0",
-    "source_commit": "b7ac90a2b8902a60c1110b0c0294c518fa69f2bd"
+    "version_number": 50,
+    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_673e1715a7d8819194fe8cf1dc1fd6bf",
+    "deployment_id": "appgdep_6b17dfaa4c9c8191bc03c7446ad519a1",
+    "source_commit": "6a533f2ffaed814aa43032e58990375512aad41c"
   },
   "public_verification": {
     "status": "verified",
-    "checked_files": 31,
-    "byte_identical_files": 27,
+    "checked_files": 49,
+    "byte_identical_files": 45,
     "html_provider_insertions": 4,
-    "pinned_skills_and_evidence_files": 2,
+    "pinned_skills_and_evidence_files": 4,
     "catalogue_skill_count_per_language": 80,
     "skills": [
       {
         "id": "assess-ui-experience",
-        "version": "1.0.1",
+        "version": "1.1.0",
         "classification": "third_party_adapted"
       },
       {
-        "id": "orchestrate-ui-design",
-        "version": "0.2.1",
+        "id": "review-functional-design",
+        "version": "1.1.1",
         "classification": "native"
       }
     ],
     "browser_acceptance": "passed",
-    "report": "publication-20261208-relationship-discovery.json"
+    "report": "publication-20261230-ui-design.json"
   },
-  "repository_source_revision": "548ff3d1dd3f5e7acbae8ff8d890a4552ef2c493",
-  "assets_revision": "19cf68256fbf765c2e100b8e5404ae3f43197b66",
-  "cache_key": "skill-catalog-20261208-19cf682-relations",
+  "repository_source_revision": "14e1893dbd1961e6545ebfa3495531a93cb30b2e",
+  "assets_revision": "910cfbe91999f95b1903a605bd27ff07e58ec132",
+  "cache_key": "skill-catalog-20261230-910cfbe-ui-design",
   "deployment_method": "sites_native",
-  "verified_at": "2026-12-08T18:48:42+08:00",
-  "provenance_revision": "19cf68256fbf765c2e100b8e5404ae3f43197b66"
+  "verified_at": "2026-12-30T15:24:36.506047+08:00",
+  "provenance_revision": "910cfbe91999f95b1903a605bd27ff07e58ec132"
 }
