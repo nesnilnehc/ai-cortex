@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-29",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "The assessment draws on the Design Council Double Diamond and GOV.UK task observation guidance. Version 1.1.0 adds a conditional link to the local UI design guide. Apple guidance illustrates a platform choice in that guide. The Skill draws on the same two methods and adds no tool documentation sources.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/assess-ui-experience-1-1-0-20261229.json"
+    }
+  ],
+  "subject_digest": "503654a07fb876e183662f33cfe264a846e6716fca160005ec739658600e631b"
+}

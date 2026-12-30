@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2026-12-29",
+  "action": "confirmed",
+  "classification": "native",
+  "rationale": "The maintainer confirmed that this Skill originated in AI Cortex without third-party creative input. Version 1.1.1 clarifies that a completed quality review with zero findings does not establish project approval or readiness for technical design. The changes draw only on existing project guidance.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/review-functional-design-1-1-1-20261229.json"
+    }
+  ],
+  "subject_digest": "b463ad48890e1263ae0eb05898e14bedffa879045d80dfbd014e1f8677aaf9e8"
+}

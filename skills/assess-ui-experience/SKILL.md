@@ -3,7 +3,7 @@ name: assess-ui-experience
 description: Assess an existing interface when a user is unhappy with how a feature, screen, or product looks or works and wants advice on what to change and why. Return a read-only recommendation grounded in the tasks and evidence in scope.
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Assess UI Experience
@@ -46,6 +46,9 @@ adding work to the main task.
    principles and shared components for context. Name what each source
    establishes. A screenshot shows visible content and hierarchy. Behavior
    inferred from it and explanations of feedback remain hypotheses until checked.
+   When platform behavior or the fit of an external example could change the
+   recommendation, see [Decide from existing assets first](../../docs/guides/ui-design-decisions.md#decide-from-existing-assets-first)
+   for guidance on comparing options for the same task.
 3. Tie each material issue to the task or visual goal it affects. Apply the
    three principles to the observed design decision. If you propose an additional
    product principle, label it as a proposal. Show how the decision is expressed
