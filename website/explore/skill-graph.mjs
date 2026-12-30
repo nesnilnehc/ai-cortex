@@ -1,9 +1,9 @@
-import {getCallHierarchy} from './relationship-model.mjs?v=skill-catalog-20261225-2ab4b19-integrate-branches';
-import {catalog} from './workflow.mjs?v=skill-catalog-20261225-2ab4b19-integrate-branches';
-import {getNodeDetails,getNodeSkillSelection} from './panel-model.mjs?v=skill-catalog-20261225-2ab4b19-integrate-branches';
-import rawEdges from './skill-edges.json?v=skill-catalog-20261225-2ab4b19-integrate-branches' with {type:'json'};
-import metadata from './skill-metadata.json?v=skill-catalog-20261225-2ab4b19-integrate-branches' with {type:'json'};
-import {dictionary} from './locale.mjs?v=skill-catalog-20261225-2ab4b19-integrate-branches';
+import {getCallHierarchy} from './relationship-model.mjs?v=skill-catalog-20261230-910cfbe-ui-design';
+import {catalog} from './workflow.mjs?v=skill-catalog-20261230-910cfbe-ui-design';
+import {getNodeDetails,getNodeSkillSelection} from './panel-model.mjs?v=skill-catalog-20261230-910cfbe-ui-design';
+import rawEdges from './skill-edges.json?v=skill-catalog-20261230-910cfbe-ui-design' with {type:'json'};
+import metadata from './skill-metadata.json?v=skill-catalog-20261230-910cfbe-ui-design' with {type:'json'};
+import {dictionary} from './locale.mjs?v=skill-catalog-20261230-910cfbe-ui-design';
 const sourceEdges=rawEdges.map(edge=>({...edge,...dictionary.skillEdges[edge.id]}));
 const order=['direction','planning','research','design','quality','build','commit','foundation','collaboration'];
 const ids=new Set(catalog.map(skill=>skill.id));

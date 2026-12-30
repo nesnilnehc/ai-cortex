@@ -1,7 +1,7 @@
-import sourceEdges from './topic-edges.json?v=skill-catalog-20261225-2ab4b19-integrate-branches' with {type:'json'};
-import {dictionary} from './locale.mjs?v=skill-catalog-20261225-2ab4b19-integrate-branches';
+import sourceEdges from './topic-edges.json?v=skill-catalog-20261230-910cfbe-ui-design' with {type:'json'};
+import {dictionary} from './locale.mjs?v=skill-catalog-20261230-910cfbe-ui-design';
 const edges=sourceEdges.map(edge=>({...edge,...dictionary.topicEdges[edge.id]}));
-import {getTopicMap} from './topic-map.mjs?v=skill-catalog-20261225-2ab4b19-integrate-branches';
+import {getTopicMap} from './topic-map.mjs?v=skill-catalog-20261230-910cfbe-ui-design';
 const nodes=[
  {id:'direction',row:1,column:1,hint:''},
  {id:'planning',row:1,column:2,hint:''},
