@@ -15,13 +15,39 @@ Write in English. The only exceptions are immutable records — existing ADRs, r
 
 If you are converting existing Chinese content, read §6 of that document first. **Machine translation is not accepted.** Read the paragraph, understand what it asserts, then write that assertion in English.
 
+## Capability quality principles
+
+A good capability helps users accomplish their intended task
+through sound judgment grounded in the project's goals,
+constraints and evidence.
+
+Apply three principles when designing or reviewing capabilities.
+
+- **Consistency.** Give shared concepts a clear owner and
+  preserve their meaning across entry points. Apply the same
+  decision criteria to equivalent situations.
+- **Economy.** Reuse existing capabilities and knowledge.
+  Minimize unnecessary steps, dependencies, duplication and
+  maintenance without weakening safeguards.
+- **Simplicity.** Make the purpose, essential inputs, key
+  decisions and next action easy to understand. Reveal
+  supporting detail when needed.
+
+Adapt recommendations to the project. When principles compete,
+prioritize the user's intended outcome and applicable
+constraints. Explain material trade-offs and uncertainties.
+
+Judge effectiveness by observable outcomes and available
+evidence. These principles guide judgment without introducing
+a score or an additional acceptance gate.
+
 ## Adding a skill
 
 Skills follow the [agentskills.io](https://agentskills.io) standard format. Draft new skills against this section and the existing directory layout; do not install an external skill generator as part of the contribution flow.
 
 1. **Draft**: write `skills/<skill-name>/SKILL.md`. Agent Skills requires `name` and `description` in YAML frontmatter. Record the Skill version as a string in the `metadata.version` field and declare its `license`. The repository also reads existing top-level `version` declarations.
-2. **Optional**: add a `README.md` as a quick reference.
-3. **Register**: document verified provenance in `skills/PROVENANCE.json` under the [source contract](specs/skill-source-modeling.md#54-provenance-presentation), then run `python3 scripts/sync-skills-index.py`. The generated `skills/INDEX.md` uses Skill frontmatter and provenance records; do not edit the index by hand. Unresolved provenance blocks registration; it never defaults to original or becomes a fourth public category. Confirmed originals omit the display badge.
+2. **Optional**: use `README.md` for usage and Skill-specific details. Link to the owning Specs and Rules for shared contracts and to `SKILL.md` for the current version. Avoid copying field lists or version numbers.
+3. **Register**: follow [Skill provenance and index generation](#skill-provenance-and-index-generation). Unresolved provenance blocks registration.
 4. **Open a PR.**
 
 `description` must be English and make the skill's purpose and usage clear. It is the discovery field used by Agent Skills and this repository.
@@ -61,6 +87,9 @@ An orchestrator owns the decisions needed to complete its workflow, such as
 selecting checks, prioritizing repairs or deciding when to stop. It delegates
 independently useful tasks to the Skills that own them. Shared structural
 contracts and checkable criteria stay with their owning Specs and Rules.
+
+Apply the [capability quality principles](#capability-quality-principles)
+when assessing a capability's scope and workflow.
 
 Use these examples when reviewing the boundary.
 
@@ -137,7 +166,16 @@ implemented as prose. When you modify a skill:
 - **MINOR** (1.0.0 → 1.1.0): backward-compatible optional steps, improved examples without changed obligations, compatible interaction additions
 - **MAJOR** (1.0.0 → 2.0.0): breaking structural changes, including making a previously optional output format mandatory
 
-After bumping the Skill version in the SKILL.md frontmatter, run `python3 scripts/sync-skills-index.py` so any description change reaches `skills/INDEX.md`.
+### Skill provenance and index generation
+
+Choose the version by the effect of the change. Review provenance whenever the
+[reviewed subject](specs/skill-source-modeling.md#54-reviewed-provenance-presentation-schema-2)
+changes, even for a README-only edit. Changing only the export revision needs
+no new confirmation.
+
+1. Run `python3 scripts/skill-provenance.py --review <skill>` to inspect the current files, recorded sources and candidate digest without writing. Resolve missing facts and obtain explicit maintainer confirmation for each changed subject. Record the decision in `skills/PROVENANCE.json` and link its matching public confirmation file.
+2. For confirmed changes awaiting a source commit or pin, run `python3 scripts/sync-skills-index.py --preview-dir <new-directory-outside-repo>`. This isolated preview leaves the official index and website unchanged.
+3. Once the asset and provenance revisions in [the source manifest](website/explore/source-manifest.json) match the committed inputs, run `python3 scripts/sync-skills-index.py`, then repeat with `--check`. The generator updates `skills/INDEX.md` and the website together. Never edit the generated index by hand.
 
 ## Checks
 
@@ -152,7 +190,7 @@ CI runs these on every pull request and they all block a merge, so run the ones 
 | `python3 scripts/check-stable-governance-consumers.py`, `python3 scripts/test-stable-governance-consumers.py` | Project configuration, Rule parameter/provenance/waiver contracts or deprecation policy evidence changed — historical/current reference cases; requires full Git history |
 | `python3 scripts/check-cortex-docs.py` | `bin/cortex` gained or lost a subcommand or flag, or a document changed how it tells someone to invoke it |
 | `python3 scripts/check-asset-counts.py` | A skill, rule, spec or protocol was added or removed — the README states the counts in a sentence and again in the capability table |
-| `python3 scripts/sync-skills-index.py --check` | A skill's frontmatter changed; regenerate with the same script without `--check` |
+| `python3 scripts/sync-skills-index.py --check` | Verify the [formal generated outputs](#skill-provenance-and-index-generation) once the source revisions match |
 | `python3 scripts/check-asset-versions.py` | A skill, rule, spec or protocol changed — an edited asset must move its `version`, and the check compares the range since the last product tag |
 | `python3 scripts/validate-rules.py` | A modeled Rule document changed |
 | `python3 scripts/check-findings-contract.py` | A review Skill's prose changed — a Skill that emits findings must cite `specs/findings-list.md` for what a finding carries, not restate the list |
