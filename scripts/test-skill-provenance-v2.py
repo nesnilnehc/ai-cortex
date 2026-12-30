@@ -4,7 +4,9 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -347,6 +349,242 @@ class ProvenanceV2Tests(unittest.TestCase):
         self.assertNotIn('automatically confirmed', packet)
         self.assertEqual(before, sorted(str(p) for p in self.root.rglob('*')))
 
+    def test_review_cli_prepares_current_subject_without_writing_when_version_changes(self):
+        # Covers: AIC-REQ-08#AC4. The manifest still describes the last approved release.
+        scripts = self.root / 'scripts'
+        scripts.mkdir()
+        for filename in ('skill-provenance.py', 'skill_provenance_v2.py', 'asset_frontmatter.py'):
+            shutil.copyfile(Path(__file__).with_name(filename), scripts / filename)
+        (self.skills / 'SOURCES.yaml').write_text('skills: {}\nreferences: {}\n')
+        (self.skills / 'PROVENANCE.json').write_text(json.dumps({'schema_version': 2, 'skills': {'alpha': self.record}}))
+        path = self.skill / 'SKILL.md'
+        path.write_text(path.read_text().replace('version: 1.0.0', 'metadata:\n  version: "1.1.0"'))
+        expected = dict(self.record, version='1.1.0', reviewed_files={'SKILL.md': sha(path.read_bytes())})
+        digest = provenance.subject_digest('alpha', expected, self.registry)
+
+        def snapshot():
+            return {p.relative_to(self.root): (p.stat().st_mtime_ns, p.read_bytes())
+                    for p in self.root.rglob('*') if p.is_file()}
+
+        before = snapshot()
+        result = subprocess.run([sys.executable, str(scripts / 'skill-provenance.py'), '--review', 'alpha'],
+                                capture_output=True, text=True)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('## Subject digest\n' + digest, result.stdout)
+        self.assertNotIn(self.record['decision']['subject_digest'], result.stdout)
+        self.assertIn('Version: 1.1.0 (recorded: 1.0.0)', result.stdout)
+        self.assertIn('Modified file: SKILL.md', result.stdout)
+        self.assertIn('Pending maintainer confirmation', result.stdout)
+        self.assertEqual(snapshot(), before)
+        with self.assertRaisesRegex(provenance.ProvenanceError, 'inventory'):
+            self.validate()
+
+    def test_review_packet_tracks_readme_only_change_without_mutating_record(self):
+        # Covers: AIC-REQ-08#AC5.
+        path = self.skill / 'README.md'
+        path.write_text('Original')
+        self.record['reviewed_files']['README.md'] = sha(path.read_bytes())
+        self.confirm()
+        before = copy.deepcopy(self.record)
+        path.write_text('Revised')
+        expected = copy.deepcopy(self.record)
+        expected['reviewed_files']['README.md'] = sha(path.read_bytes())
+
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+
+        self.assertIn('## Subject digest\n' + provenance.subject_digest('alpha', expected, self.registry), packet)
+        self.assertIn('Modified file: README.md', packet)
+        self.assertIn('Pending maintainer confirmation', packet)
+        self.assertEqual(self.record, before)
+
+    def test_review_packet_binds_current_evidence_when_only_evidence_changes(self):
+        # Covers: AIC-REQ-08#AC4.
+        evidence = self.root / 'creation.md'
+        evidence.write_text('Revised requirement')
+        expected = dict(self.record, reviewed_evidence={'creation.md': sha(evidence.read_bytes())})
+
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+
+        self.assertIn('## Subject digest\n' + provenance.subject_digest('alpha', expected, self.registry), packet)
+        self.assertIn('Modified evidence: creation.md', packet)
+        self.assertIn('Pending maintainer confirmation', packet)
+        with self.assertRaisesRegex(provenance.ProvenanceError, 'evidence bytes'):
+            self.validate()
+
+    def test_review_explains_current_sources_when_only_the_registry_changes(self):
+        # Covers: AIC-REQ-08#AC4. Fixed digests from the schema-2 subject, independent of the review code.
+        self.article()
+        self.record['classification'] = 'third_party_adapted'
+        self.record.pop('creation')
+        self.record['reviewed_evidence'].pop('creation.md')
+        self.record['evidence'] = [{'path': 'article.md'}, {'path': 'confirmation.json'}]
+        self.record['sources'][0]['adaptation'] = 'Rewrote the workflow from the article.'
+        self.confirm()
+        before = copy.deepcopy(self.record)
+        for field, value, digest in [
+            ('title', 'Updated article', '074ae2f722a2f23652c2dc96c4caa9498a6302373ce94ec95cc4affcbf5b3241'),
+            ('url', 'https://example.org/changed', '922ece8a376373cfdf547e676b6db7aacc411b6a65ba17c35ac38dba5b6b67ec'),
+        ]:
+            with self.subTest(field=field):
+                registry = copy.deepcopy(self.registry)
+                entry = registry['references']['article-a']
+                entry[field] = value
+
+                packet = provenance.review_packet(self.root, 'alpha', self.record, registry)
+
+                self.assertIn('Pending maintainer confirmation', packet)
+                self.assertIn('## Subject digest\n' + digest, packet)
+                self.assertIn('No historical source snapshot', packet)
+                details = packet.split('## Sources and their role')[1].split('##')[0]
+                for fact in (entry['title'], entry['url'], 'reference:article-a', 'creative_reference',
+                             'Rewrote the workflow from the article.', 'article.md'):
+                    self.assertIn(fact, details)
+                self.assertNotIn(self.registry['references']['article-a'][field], details)
+                self.assertEqual(self.record, before)
+
+    def test_review_packet_binds_current_links_and_removals(self):
+        # Covers: AIC-REQ-08#AC5.
+        (self.skill / 'old.md').write_text('Old')
+        self.record['reviewed_files']['old.md'] = sha(b'Old')
+        self.confirm()
+        (self.skill / 'old.md').unlink()
+        (self.skill / 'alias.md').symlink_to('SKILL.md')
+        expected = dict(self.record, reviewed_links={'alias.md': 'SKILL.md'},
+                        reviewed_files={'SKILL.md': self.record['reviewed_files']['SKILL.md'],
+                                        'alias.md': sha(b'SKILL.md')})
+
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+
+        self.assertIn('## Subject digest\n' + provenance.subject_digest('alpha', expected, self.registry), packet)
+        self.assertIn('Removed file: old.md', packet)
+        self.assertIn('Added file: alias.md', packet)
+
+    def test_review_packet_withholds_digest_when_evidence_is_missing(self):
+        # Covers: AIC-REQ-08#AC4.
+        (self.root / 'creation.md').unlink()
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+        self.assertIn('missing evidence file', packet)
+        self.assertIn('## Subject digest\nUnavailable', packet)
+        self.assertNotIn(self.record['decision']['subject_digest'], packet)
+
+    def test_review_blocks_unaccounted_evidence_in_a_draft(self):
+        # Covers: AIC-REQ-08#AC4.
+        self.record.pop('decision')
+        (self.root / 'notes.json').write_text('{}')
+        for path, problem in [('article.md', 'reviewed_evidence'), ('missing.md', 'missing evidence file'),
+                              ('notes.json', 'reviewed_evidence'), ('unknown.json', 'missing evidence file'),
+                              ('experiments/skill-provenance/confirmations/alpha-extra.json', 'missing evidence file')]:
+            with self.subTest(path=path):
+                draft = copy.deepcopy(self.record)
+                draft['evidence'].append({'path': path})
+                before = copy.deepcopy(draft)
+
+                packet = provenance.review_packet(self.root, 'alpha', draft, self.registry)
+
+                self.assertIn('Resolve missing facts', packet)
+                self.assertIn(path, packet.split('## Missing facts')[1])
+                self.assertIn(problem, packet)
+                self.assertIn('## Subject digest\nUnavailable', packet)
+                self.assertNotIn('Pending maintainer confirmation', packet)
+                self.assertNotIn('Confirm or correct', packet)
+                self.assertNotIn('No differences identified', packet)
+                self.assertEqual(draft, before)
+
+    def test_review_blocks_missing_or_invalid_recorded_evidence_hash(self):
+        # Covers: AIC-REQ-08#AC4.
+        self.record.pop('decision')
+        for invalid in ('', None, 'unverified'):
+            with self.subTest(value=invalid):
+                self.record['reviewed_evidence']['creation.md'] = invalid
+
+                packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+
+                self.assertIn('## Subject digest\nUnavailable', packet)
+                self.assertIn('creation.md', packet.split('## Missing facts')[1])
+                self.assertIn('reviewed_evidence', packet)
+                self.assertNotIn('Confirm or correct', packet)
+
+    def test_review_packet_withholds_digest_when_versions_conflict(self):
+        # Covers: AIC-REQ-08#AC4.
+        path = self.skill / 'SKILL.md'
+        path.write_text(path.read_text().replace('version: 1.0.0', 'version: 1.0.0\nmetadata:\n  version: "1.1.0"'))
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+        self.assertIn('## Subject digest\nUnavailable', packet)
+        self.assertIn('missing or conflicting', packet)
+
+    def test_review_packet_recognizes_current_confirmation_when_unchanged(self):
+        # Covers: AIC-REQ-08#AC4.
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+        self.assertIn('## Subject digest\n' + self.record['decision']['subject_digest'], packet)
+        self.assertIn('Existing confirmation matches', packet)
+        self.assertNotIn('Pending maintainer confirmation', packet)
+        self.assertNotIn('Maintainer decision requested', packet)
+
+    def test_review_packet_reports_invalid_proof_even_if_the_digest_matches(self):
+        # Covers: AIC-REQ-08#AC4.
+        (self.root / 'confirmation.json').write_text('{}')
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+        self.assertIn('confirmation evidence differs', packet)
+        self.assertNotIn('Existing confirmation matches', packet)
+        self.assertIn('Resolve missing facts', packet)
+
+    def test_review_blocks_unverifiable_proof_even_when_the_subject_changes(self):
+        # Covers: AIC-REQ-08#AC4.
+        (self.root / 'confirmation.json').write_text('{}')
+        (self.skill / 'README.md').write_text('New content')
+        for has_decision in (True, False):
+            with self.subTest(has_decision=has_decision):
+                record = copy.deepcopy(self.record)
+                if not has_decision:
+                    record.pop('decision')
+
+                packet = provenance.review_packet(self.root, 'alpha', record, self.registry)
+
+                self.assertIn('Resolve missing facts', packet)
+                self.assertIn('confirmation.json', packet.split('## Missing facts')[1])
+                self.assertIn('## Subject digest\nUnavailable', packet)
+                self.assertNotIn('Maintainer decision requested', packet)
+
+    def test_review_packet_excludes_future_confirmation_when_no_decision_exists(self):
+        # Covers: AIC-REQ-08#AC4.
+        previous = self.record.pop('decision')
+        (self.root / 'confirmation.json').unlink()
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+        self.assertIn('## Subject digest\n' + previous['subject_digest'], packet)
+        self.assertIn('Pending maintainer confirmation', packet)
+        self.assertIn('Reserved for confirmation: confirmation.json', packet)
+        self.assertFalse((self.root / 'confirmation.json').exists())
+        with self.assertRaises(provenance.ProvenanceError):
+            self.validate()
+
+    def test_review_does_not_hide_an_anchored_reference_to_a_reserved_path(self):
+        # Covers: AIC-REQ-08#AC4.
+        self.record.pop('decision')
+        self.record['evidence'].append({'path': 'confirmation.json', 'anchor': 'unverified'})
+
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+
+        self.assertIn('confirmation.json#unverified', packet)
+        self.assertIn('## Subject digest\nUnavailable', packet)
+
+    def test_review_recognizes_a_self_identifying_legacy_proof_without_granting_approval(self):
+        # Covers: AIC-REQ-08#AC4.
+        legacy = 'experiments/skill-provenance/confirmations/alpha-boundaries.json'
+        proof = self.root / legacy
+        proof.parent.mkdir(parents=True)
+        decision = self.record.pop('decision')
+        self.record['evidence'][-1] = {'path': legacy}
+        decision['evidence'] = [{'path': legacy}]
+        proof.write_text(json.dumps(decision))
+
+        packet = provenance.review_packet(self.root, 'alpha', self.record, self.registry)
+
+        self.assertIn('Pending maintainer confirmation', packet)
+        self.assertIn('## Subject digest\n' + decision['subject_digest'], packet)
+        self.assertNotIn('Existing confirmation matches', packet)
+        self.assertNotIn('decision', self.record)
+
     def test_malformed_nested_values_are_actionable_errors(self):
         # Covers: AIC-REQ-08#AC1.
         mutations = [
@@ -604,7 +842,9 @@ class ProvenanceV2Tests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('third_party_adapted', result.stdout)
         self.assertIn('Missing facts', result.stdout)
-        self.assertIn('Maintainer decision requested', result.stdout)
+        self.assertIn('Existing confirmation matches', result.stdout)
+        self.assertIn('No new decision is needed', result.stdout)
+        self.assertNotIn('Maintainer decision requested', result.stdout)
         self.assertIn('upstream', result.stdout)
         bad = subprocess.run(['python3', str(script), '--review', '../outside'], capture_output=True, text=True)
         self.assertEqual(bad.returncode, 1)

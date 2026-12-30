@@ -7,6 +7,11 @@ import hashlib
 import json
 import pathlib
 import re
+import sys
+
+if __name__ == '__main__':
+    # A review must leave even a fresh checkout untouched.
+    sys.dont_write_bytecode = True
 
 from asset_frontmatter import declared_version
 
@@ -117,8 +122,6 @@ def load(root: pathlib.Path, skills_dir: pathlib.Path) -> dict[str, dict]:
 
 def main(argv):
     """Read-only maintenance entry; schema-1 records are candidates, not decisions."""
-    import sys
-    import subprocess
     import skill_provenance_v2 as reviewed
 
     if len(argv) != 2 or argv[0] != '--review':
@@ -129,7 +132,6 @@ def main(argv):
     try:
         reviewed.require(bool(re.fullmatch(r'[a-z0-9][a-z0-9-]*', name)), 'invalid Skill name')
         folder = root / 'skills' / name
-        files = reviewed.inventory(folder)
         registry = reviewed.parse_registry((root / 'skills/SOURCES.yaml').read_text(encoding='utf-8'))
         document = reviewed.read_json(root / 'skills/PROVENANCE.json')
         reviewed.require(isinstance(document, dict), 'provenance manifest must be an object')
@@ -139,6 +141,7 @@ def main(argv):
         else:
             # Migration candidates deliberately have no decision or invented
             # identity. A source registry proves derivation, not confirmation.
+            files = reviewed.inventory(folder)
             content = (folder / 'SKILL.md').read_text(encoding='utf-8')
             candidate = {'version': declared_version(content, is_skill=True) or '', 'reviewed_files': files,
                          'reviewed_evidence': {}, 'evidence': [], 'sources': []}
@@ -162,5 +165,4 @@ def main(argv):
 
 
 if __name__ == '__main__':
-    import sys
     raise SystemExit(main(sys.argv[1:]))

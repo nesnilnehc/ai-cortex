@@ -150,7 +150,7 @@ def parse_registry(source):
     return result
 
 
-def evidence_path(root, reference):
+def evidence_path(root, reference, *, allow_missing=False):
     shape(reference, {'path'}, {'anchor'}, field='evidence')
     path = reference['path']
     require(text(path) and not any(c in path for c in '\\%?#\x00\n\r')
@@ -160,8 +160,11 @@ def evidence_path(root, reference):
     candidate = base
     for part in PurePosixPath(path).parts:
         candidate /= part
-        require(not candidate.is_symlink(), 'symlink evidence is not accepted')
-    require(candidate.resolve().is_relative_to(base) and candidate.is_file(), 'missing evidence file')
+        require(not candidate.is_symlink(), 'symlink evidence is not accepted', field=path)
+    if allow_missing and not candidate.exists():
+        return None
+    require(candidate.resolve().is_relative_to(base) and candidate.is_file(), 'missing evidence file', field=path,
+            next_action='Restore the evidence file or correct its reference.')
     if 'anchor' in reference:
         anchor = reference['anchor']
         require(text(anchor), 'invalid evidence anchor')
@@ -174,7 +177,7 @@ def evidence_path(root, reference):
         anchors.update(re.findall(r'\bid=["\']([^"\']+)["\']', content))
         # Registry mappings are rendered as source, not HTML anchors. Only actual
         # Markdown headings/explicit IDs are evidence anchors in schema 2.
-        require(anchor in anchors, 'missing evidence anchor')
+        require(anchor in anchors, 'missing evidence anchor', field=f'{path}#{anchor}')
     return candidate
 
 
@@ -294,36 +297,66 @@ def validate_copy_source(root, name, version, entry):
     evidence_path(root, {'path': entry['notice']})
 
 
-def _validate_record(root, name, record, registry):
-    root = root.resolve()
-    shape(record, {'classification', 'version', 'reviewed_files', 'reviewed_evidence', 'sources', 'evidence', 'decision'},
-          {'creation', 'upstream_ref', 'upstream_files', 'reviewed_links'})
+def _check_subject_fields(name, record):
+    shape(record, {'classification', 'version', 'reviewed_files', 'reviewed_evidence', 'sources', 'evidence'},
+          {'creation', 'upstream_ref', 'upstream_files', 'reviewed_links', 'decision'})
     kind = record['classification']
     require(isinstance(kind, str) and kind in CATEGORIES, 'unknown classification', skill=name)
     require(text(record['version']), 'missing version', skill=name)
+    require(isinstance(record['evidence'], list), 'invalid public evidence')
+    require(isinstance(record['reviewed_evidence'], dict), 'invalid reviewed evidence map')
+    for path, digest in record['reviewed_evidence'].items():
+        require(isinstance(digest, str) and DIGEST.fullmatch(digest), 'invalid reviewed_evidence hash', field=path,
+                next_action='Verify the evidence and record its SHA-256 before requesting confirmation.')
+    require(kind != 'third_party_original' or not record.get('reviewed_links'), 'unchanged classification does not accept symlink distributions')
+
+
+def _validate_record(root, name, record, registry):
+    root = root.resolve()
+    _check_subject_fields(name, record)
+    kind = record['classification']
     actual = inventory(root / 'skills' / name)
     links = link_inventory(root / 'skills' / name)
     require(record.get('reviewed_links', {}) == links, 'reviewed link inventory does not match', skill=name)
-    require(kind != 'third_party_original' or not links, 'unchanged classification does not accept symlink distributions')
     require(record['reviewed_files'] == actual, 'reviewed file inventory does not match', skill=name)
     skill_text = (root / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8')
     require(declared_version(skill_text, is_skill=True) == record['version'], 'Skill version does not match')
-    decision = record['decision']
+    decision = record.get('decision')
+    confirmation_paths = _confirmation_paths(root, record, decision)
+    require(decision['classification'] == kind, 'inconsistent confirmation decision')
+    current = _evidence_hashes(root, name, record, registry, confirmation_paths)
+    for path, digest in record['reviewed_evidence'].items():
+        require(digest == current[path], 'reviewed evidence bytes changed', field=path)
+    require(decision['subject_digest'] == subject_digest(name, record, registry), 'confirmation subject digest changed', skill=name,
+            next_action='Prepare a fresh packet and obtain explicit maintainer confirmation.')
+    return dict(record)
+
+
+def _confirmation_paths(root, record, decision):
+    """Check a decision and its public proof independently of the current Skill bytes."""
     shape(decision, {'maintainer', 'confirmed_at', 'action', 'classification', 'rationale', 'evidence', 'subject_digest'}, field='decision')
     require(text(decision['maintainer']) and text(decision['rationale']), 'incomplete maintainer confirmation')
     date(decision['confirmed_at'])
-    require(isinstance(decision['action'], str) and decision['action'] in {'confirmed', 'corrected'} and decision['classification'] == kind, 'inconsistent confirmation decision')
+    require(isinstance(decision['action'], str) and decision['action'] in {'confirmed', 'corrected'}
+            and text(decision['classification']) and decision['classification'] in CATEGORIES, 'inconsistent confirmation decision')
     require(isinstance(decision['subject_digest'], str) and DIGEST.fullmatch(decision['subject_digest']), 'invalid confirmation digest')
-    require(isinstance(record['evidence'], list) and bool(record['evidence']), 'missing public evidence')
+    require(bool(record['evidence']), 'missing public evidence')
     require(isinstance(decision['evidence'], list) and bool(decision['evidence']), 'missing confirmation evidence')
-    confirmation_paths = set()
+    paths = set()
     for reference in decision['evidence']:
         path = evidence_path(root, reference)
-        confirmation_paths.add(reference['path'])
-        require(reference in record['evidence'], 'confirmation evidence not publicly reachable')
-        require(read_json(path) == decision, 'confirmation evidence differs from decision')
+        require(reference in record['evidence'], 'confirmation evidence not publicly reachable', field=reference['path'])
+        require(read_json(path) == decision, 'confirmation evidence differs from decision', field=reference['path'],
+                next_action='Check the recorded decision against its public confirmation file.')
+        paths.add(reference['path'])
+    return paths
+
+
+def _evidence_hashes(root, name, record, registry, confirmation_paths):
+    """Resolve the same source and evidence requirements for review and validation."""
+    kind = record['classification']
+    actual = record['reviewed_files']
     hashes = record['reviewed_evidence']
-    require(isinstance(hashes, dict), 'invalid reviewed evidence map')
     require(not confirmation_paths.intersection(hashes), 'confirmation cannot hash itself')
     expected = set()
     for reference in record['evidence']:
@@ -395,13 +428,11 @@ def _validate_record(root, name, record, registry):
             require(text(source.get('adaptation')), 'missing copied adaptation description')
     else:
         require('upstream_ref' not in record and 'upstream_files' not in record, 'native has upstream fields')
-    require(set(hashes) == expected, 'reviewed evidence coverage differs from references')
-    for path, digest in hashes.items():
-        actual_path = evidence_path(root, {'path': path})
-        require(isinstance(digest, str) and DIGEST.fullmatch(digest) and hashlib.sha256(actual_path.read_bytes()).hexdigest() == digest, 'reviewed evidence bytes changed', field=path)
-    require(decision['subject_digest'] == subject_digest(name, record, registry), 'confirmation subject digest changed', skill=name,
-            next_action='Prepare a fresh packet and obtain explicit maintainer confirmation.')
-    return dict(record)
+    require(set(hashes) == expected, 'reviewed evidence coverage differs from references',
+            field=', '.join(sorted(expected.symmetric_difference(hashes))),
+            next_action='Check the references and record each non-confirmation file hash in reviewed_evidence.')
+    return {path: hashlib.sha256(evidence_path(root, {'path': path}).read_bytes()).hexdigest()
+            for path in hashes}
 
 
 def validate_record(root, name, record, registry):
@@ -431,39 +462,159 @@ def load(root, skills_dir):
     return {name: validate_record(root, name, rec, registry) for name, rec in sorted(doc['skills'].items())}
 
 
+def _draft_confirmations(root, name, record):
+    """Reserve only dedicated proof names. A file that already exists must identify itself."""
+    base = f'experiments/skill-provenance/confirmations/{name}'
+    version = record['version'].replace('.', '-')
+    reserved = []
+    for reference in record['evidence']:
+        shape(reference, {'path'}, {'anchor'}, field='evidence')
+        path = reference['path']
+        require(text(path), 'invalid evidence path')
+        if 'anchor' in reference or path in record['reviewed_evidence'] or not path.endswith('.json'):
+            continue
+        # Older proofs use descriptive filenames. Only a missing file needs a reserved name.
+        placeholder = path in ('confirmation.json', base + '.json') or bool(
+            re.fullmatch(re.escape(f'{base}-{version}-') + r'[0-9]{8}\.json', path))
+        proof = evidence_path(root, reference, allow_missing=placeholder)
+        if proof is not None:
+            try:
+                paths = _confirmation_paths(root, record, read_json(proof))
+                require(path in paths, 'confirmation does not identify itself')
+            except ProvenanceError as exc:
+                raise ProvenanceError('cannot verify draft confirmation', field=path,
+                                      next_action='Check its decision or include ordinary evidence in reviewed_evidence.') from exc
+        reserved.append(reference)
+    return reserved
+
+
+def _review_subject(root, name, record, registry, version, files, links):
+    """Build a pending subject from current bytes without carrying over approval."""
+    require(text(version), 'Skill version is missing or conflicting', skill=name)
+    candidate = dict(record, version=version, reviewed_files=files)
+    decision = candidate.pop('decision', None)
+    if links:
+        candidate['reviewed_links'] = links
+    elif record.get('reviewed_links', {}) != {}:
+        candidate.pop('reviewed_links')
+    _check_subject_fields(name, candidate)
+    reserved = []
+    if decision is not None:
+        confirmation_paths = _confirmation_paths(root, record, decision)
+    else:
+        confirmation_paths = set()
+        reserved = _draft_confirmations(root, name, candidate)
+        candidate['evidence'] = [ref for ref in record['evidence'] if ref not in reserved]
+    candidate['reviewed_evidence'] = _evidence_hashes(root, name, candidate, registry, confirmation_paths)
+    return candidate, [ref['path'] for ref in reserved]
+
+
+def _changes(label, before, after):
+    for path in sorted(before.keys() | after.keys()):
+        if path not in before:
+            yield f'- Added {label}: {path}'
+        elif path not in after:
+            yield f'- Removed {label}: {path}'
+        elif before[path] != after[path]:
+            yield f'- Modified {label}: {path}'
+
+
+def _source_summary(record, registry):
+    """Describe only the current, validated registry entries bound by the digest."""
+    entries = resolved_sources(record, registry)
+    roles = {'creative_reference': 'Informed the design', 'tool_lookup': 'Tool documentation only',
+             'copied_upstream': 'Copied upstream files'}
+    lines = []
+    for source in record['sources']:
+        identifier, role = source['id'], source['role']
+        entry = entries[identifier]
+        lines.append(f'- {identifier} — {roles[role]} ({role})')
+        if role == 'copied_upstream':
+            upstream = entry['upstream']
+            lines.append(f"  {upstream['repository']} at {upstream['ref']} ({upstream['path']})")
+        else:
+            evidence = entry['evidence']
+            anchor = '#' + evidence['anchor'] if 'anchor' in evidence else ''
+            lines.append(f"  {entry['title']} ({entry['kind']}, accessed {entry['accessed_at']})")
+            lines.append(f"  {entry['url']}")
+            lines.append(f"  Evidence: {evidence['path']}{anchor}")
+        if source.get('adaptation'):
+            lines.append(f"  {source['adaptation']}")
+    return '\n'.join(lines) or 'No external sources recorded.'
+
+
 def review_packet(root, name, record, registry):
     """Prepare a recommendation and exact gaps; this function never records approval."""
     require(isinstance(record, dict), 'review candidate must be an object', skill=name)
-    files = inventory(root / 'skills' / name)
+    folder = root / 'skills' / name
+    files = inventory(folder)
+    links = link_inventory(folder)
+    version = declared_version((folder / 'SKILL.md').read_text(encoding='utf-8'), is_skill=True)
+    version_line = f'Version: {version or "unavailable"}'
+    if record.get('version') and record['version'] != version:
+        version_line += f' (recorded: {record["version"]})'
     kind = record.get('classification')
-    missing = []
+    changes = []
+    reserved_paths = []
+    confirmed = False
+    missing = None
+    sources = 'Source details could not be verified. See the missing facts below.'
     try:
-        validate_record(root, name, record, registry)
+        candidate, reserved_paths = _review_subject(root, name, record, registry, version, files, links)
+        sources = _source_summary(candidate, registry)
+        previous = record.get('reviewed_files', {})
+        require(isinstance(previous, dict), 'invalid reviewed file inventory')
+        changes.extend(_changes('file', previous, files))
+        changes.extend(_changes('evidence', record['reviewed_evidence'], candidate['reviewed_evidence']))
+        digest = subject_digest(name, candidate, registry)
+        decision = record.get('decision')
+        if decision and decision.get('subject_digest') == digest:
+            validate_record(root, name, record, registry)
+            confirmed = True
+        elif decision and decision.get('subject_digest') != subject_digest(name, record, registry):
+            changes.append('- Recorded inputs or resolved sources differ from the last decision.')
+            changes.append('- No historical source snapshot is available for a field-by-field comparison. Review the current sources below.')
+        elif not decision and candidate['sources']:
+            changes.append('- No historical source snapshot is available. Only current sources are shown.')
     except ProvenanceError as exc:
-        missing.append(str(exc))
+        missing = str(exc)
+        digest = 'Unavailable until the candidate subject is complete.'
+    if missing:
+        status = 'Resolve missing facts before requesting confirmation.'
+    elif confirmed:
+        status = 'Existing confirmation matches the current subject.'
+    else:
+        status = 'Pending maintainer confirmation.'
+    if not changes:
+        changes.append('Comparison incomplete.' if missing else 'No differences identified.')
     recommendation = kind if isinstance(kind, str) and kind in CATEGORIES else 'Needs source investigation before recommending a category'
     rationale = 'Candidate classification must be checked against actual sources and distributed files.'
-    if name in registry.get('skills', {}):
-        recommendation = 'third_party_adapted' if registry['skills'][name].get('modifications') else 'Check pinned upstream file identity for third_party_original'
+    upstream = registry.get('skills', {}).get(name)
+    if missing:
+        recommendation = 'Needs source investigation before recommending a category'
+        rationale = 'Resolve the evidence gaps below and run the review again.'
+    elif isinstance(upstream, dict):
+        recommendation = 'third_party_adapted' if upstream.get('modifications') else 'Check pinned upstream file identity for third_party_original'
         rationale = 'Recorded upstream source and local modifications determine copied-source classification.'
     elif kind == 'native':
         rationale = 'Creation evidence supports local construction; only the maintainer can confirm absence of creative external reference.'
-    digest = 'Unavailable until the candidate subject is complete.'
-    if {'classification', 'version', 'reviewed_files', 'reviewed_evidence', 'evidence', 'sources'} <= set(record) and isinstance(kind, str) and kind in CATEGORIES:
-        digest = subject_digest(name, record, registry)
     return '\n'.join([
-        f'# Provenance review: {name}', f'\nVersion: {record.get("version", "not recorded")}',
+        f'# Provenance review: {name}', '\n' + version_line, status,
+        *(f'Reserved for confirmation: {path} (excluded from the digest).' for path in reserved_paths),
+        '\n## Changes from the recorded inputs', *changes,
         '\n## Recommendation', recommendation, rationale,
         '\n## Creation records', json.dumps(record.get('creation'), ensure_ascii=False),
-        '\n## Sources and their role', json.dumps(record.get('sources', []), ensure_ascii=False, indent=2),
+        '\n## Sources and their role', sources,
         '\n## Comparison and local modifications', json.dumps(registry.get('skills', {}).get(name, {}), ensure_ascii=False, indent=2),
         '\n## Current distributed files', json.dumps(files, sort_keys=True, indent=2),
-        '\n## Contained link targets', json.dumps(link_inventory(root / 'skills' / name), sort_keys=True, indent=2),
+        '\n## Contained link targets', json.dumps(links, sort_keys=True, indent=2),
         '\n## Subject digest', digest,
-        '\n## Missing facts', *(missing or ['None found by structural validation; inspect the evidence itself.']),
-        '\n## Maintainer decision requested',
-        'Confirm or correct the recommendation for this content. State whether external material informed method, workflow or expression; identify tool-documentation-only lookup separately.',
-        'Record maintainer identity, date, category, rationale, public evidence and the reviewed subject digest. An unanswered packet is not a confirmation.',
+        '\n## Missing facts', missing or 'None found by structural validation. Inspect the evidence itself.',
+        '\n## Next step' if missing or confirmed else '\n## Maintainer decision requested',
+        'Review the missing facts above and rerun this read-only check.' if missing else
+        'No new decision is needed for unchanged content.' if confirmed else
+        'Confirm or correct the recommendation once the subject is complete. State whether external material informed the method, workflow or expression. Identify tool-documentation-only use separately.\n'
+        'Record the maintainer identity, date, category, rationale, public evidence and reviewed digest. An unanswered packet is not a confirmation.',
     ]) + '\n'
 
 
