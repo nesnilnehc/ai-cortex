@@ -1,7 +1,7 @@
 ---
 artifact_type: rule
 name: performance-quality
-version: 1.3.0
+version: 1.3.1
 model: RULE_MODEL_V1
 rule_prefix: PERF
 scope: code paths whose work, latency, throughput, memory, storage or downstream load can grow with input or concurrency
@@ -122,6 +122,11 @@ Provenance follows [rule-modeling](../specs/rule-modeling.md) §5.4: a project w
 | Worked pass | The catalogue cache declares: key `sku` scoped by tenant, owned by the catalogue team, 60s TTL with explicit invalidation on price write, 10,000-entry bound, and on cache failure it reads through to the store. |
 | Worked failure | A module-level dictionary keyed by SKU alone. It has no owner, no bound, no invalidation, and one tenant's price can be served to another. |
 
+**Example: a shared dependency index**
+
+- **Pass.** The data layer caches one index per open workspace, keyed by tenant, workspace and data revision. It drops the index on close and caps the cache at 32 MiB. It advances the revision on edits to records or links, even when the record count stays the same. The index expires when the next link becomes active or inactive. If the cache fails or the index exceeds the cap, the reader builds it from the current data and clock without caching it. A test edits a link in place, advances a controlled clock across an expiry and compares each result with a fresh build. A trace counts both builds and records inspected during reuse checks.
+- **Failure.** The cache uses the record count as its only freshness check. Changing a link's destination or crossing its expiry leaves the count unchanged. The list still shows the old link when a fresh build would omit it.
+
 ### PERF-007 — Performance-sensitive changes carry representative evidence
 
 | Field | Value |
@@ -136,6 +141,16 @@ Provenance follows [rule-modeling](../specs/rule-modeling.md) §5.4: a project w
 | Not applicable when | No declared budget or affected performance-sensitive path exists. |
 | Remediation | Optimize or revise the design; change a budget only through the owning requirement or decision. |
 | Verification | `adopter`. This repository has no benchmark suite and no declared performance budget, so it cannot host the population this item governs. An adopting project returns the three shapes as fixtures in the format `scripts/test-rule-scenarios.py` reads, under `tests/fixtures/`, through the pull-request process in `CONTRIBUTING.md`. |
+
+**Example: timing a staged interaction**
+
+An application sets budgets for two medians across runs: the longest main-thread stall per run and the time from opening a panel to the first successful edit. The benchmark repeats the same action before and after the change under the declared load. Each run starts at the opening click. In a fixed observation window it records the longest stall and the sum of stalls longer than the project's 100 ms reporting threshold. It also times the first input that changes each required field. The report compares the median of each measure across runs.
+
+- **Pass.** The reproducible results meet both budgets. In one pair of runs, a single 300 ms stall before the change becomes two 160 ms stalls after it. The peak falls to 160 ms while the cumulative time rises from 300 ms to 320 ms. The project accepts that trade-off and the measurements show no unacceptable cost elsewhere.
+- **Failure.** The median peak falls, but the median time to the first successful edit exceeds its budget.
+- **Insufficient evidence.** A lower peak and a screenshot of the panel leave the time to a successful edit unknown.
+
+**Contrast: a full rebuild.** A user requests a fresh index after replacing the dataset. Every link can change. The trace shows one build over the full dataset and the benchmark meets the applicable budgets under the declared load. The full scan is justified by the requested operation.
 
 ### PERF-008 — Resource ownership prevents accumulation
 

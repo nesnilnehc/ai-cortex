@@ -1,7 +1,7 @@
 ---
 artifact_type: rule
 name: technical-design-quality
-version: 2.5.0
+version: 2.5.1
 model: RULE_MODEL_V1
 rule_prefix: TDES
 scope: technical design documents conforming to specs/technical-design-modeling.md
@@ -154,6 +154,13 @@ Provenance follows [rule-modeling](../specs/rule-modeling.md) §5.4: a project w
 | Remediation | Replace the generic answer with the tactic this system adopts, its cost and the check that decides it. |
 | Worked pass | "Concern: p99 catalogue read under 200ms, from REQ-04 §QA-2. Tactic: read-through cache on the SKU lookup, 60s TTL. Trade-off: prices may be up to 60s stale. Verification: load test at 3x peak asserting p99. Owner: catalogue team." |
 | Worked failure | "Performance: follow caching best practice and monitor latency." It names no tactic this system will run, no cost it accepts, and nothing anyone can check. |
+
+**Example: expanding one row in a list**
+
+QAS-02 sets a response time target for editing an expanded row under a representative load. The design cites `PERF-006` and `PERF-007`.
+
+- **Pass.** The data layer maintains one dependency index per workspace for the list and its summary. With a current index, expanding a row reads its immediate links without rebuilding the index. After a record edit, link edit or link expiry, the next read rebuilds the index once. The trade-off is retaining the index in memory and scanning all records and links on a rebuild. The list team counts builds and records visited per action, checks the displayed links after an edit and at expiry, and compares the time from the opening click to the first successful edit against the target in QAS-02.
+- **Failure.** The list team proposes to "cache the graph and check that expansion is fast." The list builds the index directly and the summary builds it again from the same inputs. The design gives no reason for the duplicate work, no update condition and no check against the response time target.
 
 ### TDES-009 — Every cited engineering Rule reference resolves
 
