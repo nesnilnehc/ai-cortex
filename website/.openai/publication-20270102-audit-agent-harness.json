@@ -1,0 +1,674 @@
+{
+  "date": "2027-01-02",
+  "public_url": "https://ai-cortex.nesnilnehc.top/",
+  "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
+  "site_version": 52,
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_29845db57cd88191acc9ed37348261fb",
+  "deployment_id": "appgdep_6b39084b8fe08191807e5652ec0665a8",
+  "deployment_method": "sites_native",
+  "deployment_status": "succeeded",
+  "access_mode": "public",
+  "custom_domain_id": "appgdom_6adad17692148191acdece762d855fe7",
+  "custom_domain_status": "active",
+  "site_source_commit": "9308fa10168733c9ea5ff0c9bae0443bb7b38737",
+  "archive_sha256": "d27faab30536b2315bac951be327967a8efc24261fe40cfec6ea76445983e5de",
+  "deployed_at": "2027-01-02T14:23:20.578287+00:00",
+  "repository_source_revision": "f5d1a419c038496a7b78ba4e9618fc42a811e766",
+  "assets_revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54",
+  "provenance_revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54",
+  "cache_key": "skill-catalog-20270102-b92f5cd-agent-harness",
+  "verified_at": "2027-01-02T22:25:15.346748+08:00",
+  "status": "verified",
+  "runtime_files": [
+    {
+      "path": "copy.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/copy.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "98066e27493b23ca013c617303fb09cf44f6a1f6c056e5fa043cf6969ff54b4d",
+      "passed": true
+    },
+    {
+      "path": "explore/assets/work-stories.png",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/assets/work-stories.png?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "1d155d745670022aee28542d2f638620a29a9b3c5398237f71f065848dc090f6",
+      "passed": true
+    },
+    {
+      "path": "explore/classification-view.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/classification-view.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "3fcd19098886c15b2748e593192c4d3ce57e3c5d70967d95e005bc06eac1c159",
+      "passed": true
+    },
+    {
+      "path": "explore/classification.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/classification.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "7fd13ee83b60cb89e84aa669d3f0163e35b6bf010936ad87049e0ad5423ca1d2",
+      "passed": true
+    },
+    {
+      "path": "explore/dual.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/dual.css?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "17d16353dabaf2f1e8670d816583982e118d8659408b54b354b83777f4eb1f86",
+      "passed": true
+    },
+    {
+      "path": "explore/explorer-host.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/explorer-host.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "973f88710062685447dbd9896583a928b5ba75444d367bcdd188683102ac5b2a",
+      "passed": true
+    },
+    {
+      "path": "explore/explorer-state.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/explorer-state.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "b41a8b0fdfd752eded14515fe14333531d768c0574bf02e3364665c57f367678",
+      "passed": true
+    },
+    {
+      "path": "explore/global-topic-graph.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/global-topic-graph.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "4e82bcd805e9d91578e2f486103846ee3a5a53d6ddd7ca9d489d4a3c3709c80e",
+      "passed": true
+    },
+    {
+      "path": "explore/index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/index.html",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": false,
+      "sha256": "b7ed554b8096b7d496b5a2c9011ca5b2853f943135aae5edcce3ad0b57622e7b",
+      "passed": true,
+      "pinned_links": 81
+    },
+    {
+      "path": "explore/legacy.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/legacy.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "75911c2f37e6eceaa41fc6f5252e6cdad51fd50def5ce7db4a5d228ddc9ab7c5",
+      "passed": true
+    },
+    {
+      "path": "explore/locale.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locale.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "d19999461053ca35990a2f803a787b3bc4e348307e26d8902d6daa6ecfd32e96",
+      "passed": true
+    },
+    {
+      "path": "explore/locales/en.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locales/en.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "ef5ebe862e5a7aeb1bcbde548a7c26a82803a44e8d20b07be6f4a0a6ef9876be",
+      "passed": true
+    },
+    {
+      "path": "explore/locales/zh.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/locales/zh.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "f339a443cc3e8064eae89c7a8551804a4db1a58524ae31e90d31fc96ce0d8ed5",
+      "passed": true
+    },
+    {
+      "path": "explore/panel-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/panel-model.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "9dac6a7049925d38c690fa82526c3bee8bb64aff91b1462726a03296a2f0700b",
+      "passed": true
+    },
+    {
+      "path": "explore/provenance.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/provenance.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "2ec092ce84d5c3faac87683d45b5631ad43709f5d7c1089db45b3962911e99d1",
+      "passed": true
+    },
+    {
+      "path": "explore/relations.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relations.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "8a7833b13efc78cd0f8bf59339d0b9482503d33ed72068be80f2f0861c80a817",
+      "passed": true
+    },
+    {
+      "path": "explore/relationship-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relationship-model.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "d40fb2be628db56971e72723c22ea32459f8485be007430e9807849b20a8849a",
+      "passed": true
+    },
+    {
+      "path": "explore/relationship-view.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/relationship-view.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "daa41ee14d855938d6da12e423d2d9f94ce93fc2efe4b59897202b36d266210e",
+      "passed": true
+    },
+    {
+      "path": "explore/request-state.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/request-state.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "23f3c205ce4d62c482eb22a10780eae879ea50666f3d97aff2c4be7fe4f2e177",
+      "passed": true
+    },
+    {
+      "path": "explore/site-contract.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/site-contract.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "fcab5199108f7004edef9472da5a2574714ceb1b9228b40fe8d30522ae3bbbc0",
+      "passed": true
+    },
+    {
+      "path": "explore/skill-edges.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-edges.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "2c95bf8b78f26ecb028a136d26703ec3dba024388b99336c1ddbc5e6598acded",
+      "passed": true
+    },
+    {
+      "path": "explore/skill-graph.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-graph.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "47c1c1df96e37a964c96db75645d33adeff2172253c7199e3ff7d418e064dbef",
+      "passed": true
+    },
+    {
+      "path": "explore/skill-guidance.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-guidance.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "e126a108460ce91bc3b78f0727cc8bd0a8398b58dfca824034d20d0cd48b78f2",
+      "passed": true
+    },
+    {
+      "path": "explore/skill-metadata.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-metadata.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "70ad5c3aef38afa3e2a441749e5ca351c5d81ef39947c883d777ed937c24d573",
+      "passed": true
+    },
+    {
+      "path": "explore/skill-provenance.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/skill-provenance.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "c1839e0a8dba69822f2eabd905bec89d2961fb0429829ec464401616a58ef404",
+      "passed": true
+    },
+    {
+      "path": "explore/source-links.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/source-links.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "8383de2cb2c39b6f8e90b07962f6c3f99c44f54997c61889099dee2fd15327bb",
+      "passed": true
+    },
+    {
+      "path": "explore/source-manifest.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/source-manifest.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "854fc60a9cc20df702e32fb380949b848612671f4eabb515ca76a9b05f3667d1",
+      "passed": true
+    },
+    {
+      "path": "explore/story-model.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/story-model.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "c5215e35933dbb8165f390afcdb946448078b273332109ef6b9ce98c25ae2c4f",
+      "passed": true
+    },
+    {
+      "path": "explore/story.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/story.css?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "df7022ab057de3ca286899504d959a8fb17042fd2cc8e611f834695167abc34b",
+      "passed": true
+    },
+    {
+      "path": "explore/support-scopes.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/support-scopes.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "bf72b80e5b02e4de210337850e34668cc4db18cd984fcc77b96d3336226bbcda",
+      "passed": true
+    },
+    {
+      "path": "explore/support-scopes.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/support-scopes.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "f436d68b63b51972ace65e33d9a9e1987c7e16dfe7ce9feafa9f764f2009e8b3",
+      "passed": true
+    },
+    {
+      "path": "explore/topic-edges.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-edges.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "ce65290f1a2d16e06c7964b22ced548331a37eb6320fdc46c1f61f86877ccd9f",
+      "passed": true
+    },
+    {
+      "path": "explore/topic-map.json",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-map.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "a32337621921f6ce507cca308ce8a7ce305e9627ac79c8c4f7bc780c3f273301",
+      "passed": true
+    },
+    {
+      "path": "explore/topic-map.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/topic-map.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "ba0713fea1baea08f7563d023600a32dd717f8952c3e39614543bff52ccbe6cf",
+      "passed": true
+    },
+    {
+      "path": "explore/work-map.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/work-map.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "1efbbf6b04efa49d9bccbe45b8ec9bfd576b358a87b336e90becca2bcaf3a16d",
+      "passed": true
+    },
+    {
+      "path": "explore/workflow.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/workflow.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "aceb18d4f27bd03ccfd3fdfdf8039d572136475d701f82f69b57a0ee7fbacec4",
+      "passed": true
+    },
+    {
+      "path": "explore/workspace.css",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/workspace.css?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "8a4976bebfee025bb1ae8cc98d4a3e046b763b2c9ca6af236dc94213ea20e8a7",
+      "passed": true
+    },
+    {
+      "path": "explore/zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/explore/zh.html",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": false,
+      "sha256": "47bfd146e343e5d60506ac9025413113c24703ebc74c9ca16c0cfdcf547f3135",
+      "passed": true,
+      "pinned_links": 81
+    },
+    {
+      "path": "favicon.svg",
+      "url": "https://ai-cortex.nesnilnehc.top/favicon.svg?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "e3f057d1c807354a40e1c98fd390638666a8a244e4b8e81562e348efa147c02f",
+      "passed": true
+    },
+    {
+      "path": "index.html",
+      "url": "https://ai-cortex.nesnilnehc.top/index.html",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": false,
+      "sha256": "ad6713d6fcc8acb1a08866fa7417006bb465cb85c60069a87412b28239019cd6",
+      "passed": true,
+      "pinned_links": 162,
+      "catalogue_skill_count": 81
+    },
+    {
+      "path": "language.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/language.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "f7bb46226f1703e103d45cc90c5c5a8c7565a359a38c4563a6fb13d0907c5102",
+      "passed": true
+    },
+    {
+      "path": "main.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/main.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "334bfe0c989d8780f566bcd88e62babab789db7c3dfbd58d53049d4986ab7db8",
+      "passed": true
+    },
+    {
+      "path": "robots.txt",
+      "url": "https://ai-cortex.nesnilnehc.top/robots.txt?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "2c3f391f9674a75b97ddc2e2142e18fd9d17d2755c9dfa261884aea06b995cc9",
+      "passed": true
+    },
+    {
+      "path": "site-navigation.json",
+      "url": "https://ai-cortex.nesnilnehc.top/site-navigation.json?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "684d0c2e2dc44e4c47d070e27d60eeba9916e731e7ad7b1a4c1c963279e842a6",
+      "passed": true
+    },
+    {
+      "path": "site-navigation.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/site-navigation.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "b2bc4c33b4713d4be0f36cb24712acb284edd50f68d0732c9dceb6626fa3fffa",
+      "passed": true
+    },
+    {
+      "path": "sitemap.xml",
+      "url": "https://ai-cortex.nesnilnehc.top/sitemap.xml?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "1f0245151e10eaca6d2e888a8fdc61a150b76346b8d958e74cf01a2ca8b93038",
+      "passed": true
+    },
+    {
+      "path": "styles.css",
+      "url": "https://ai-cortex.nesnilnehc.top/styles.css?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "78dc21fe4b5f649aacb99c812b3e2dee0a7617f9e11d8e8016d715dc447d90f3",
+      "passed": true
+    },
+    {
+      "path": "theme.mjs",
+      "url": "https://ai-cortex.nesnilnehc.top/theme.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "df9b28f7c343ff4ea9f7ec83446b62692e0bd6ba47157fa78af5a7ca478f653f",
+      "passed": true
+    },
+    {
+      "path": "zh.html",
+      "url": "https://ai-cortex.nesnilnehc.top/zh.html",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "mimePassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": false,
+      "sha256": "ebe649922caa23c7f4faf850dd40877faec9b34264d8ab3887958270986067c3",
+      "passed": true,
+      "pinned_links": 162,
+      "catalogue_skill_count": 81
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "skills/audit-agent-harness/SKILL.md",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/b92f5cdb0b977dfa477f12874eb4428c6162cc54/skills/audit-agent-harness/SKILL.md",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "2ab5d812c646cc6c5c3ade6029c0112680e9dac8560fff5ec384e08c373378c5",
+      "passed": true,
+      "revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54"
+    },
+    {
+      "path": "skills/audit-agent-harness/scripts/audit.py",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/b92f5cdb0b977dfa477f12874eb4428c6162cc54/skills/audit-agent-harness/scripts/audit.py",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "ce6d18d7294da50edaf76daad3022c2da4495a323132265848af8523ac3e134f",
+      "passed": true,
+      "revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54"
+    },
+    {
+      "path": "skills/audit-agent-harness/references/replay.md",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/b92f5cdb0b977dfa477f12874eb4428c6162cc54/skills/audit-agent-harness/references/replay.md",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "c688fa258d1bd291420b3a6a6b95d6e413b7797a411ce4ecfbe237c49b8adf6e",
+      "passed": true,
+      "revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54"
+    },
+    {
+      "path": "experiments/skill-provenance/evidence/audit-agent-harness.json",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/b92f5cdb0b977dfa477f12874eb4428c6162cc54/experiments/skill-provenance/evidence/audit-agent-harness.json",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "31b35e7cf845c8ea2147743fd92aba4549bfbccaa052d5ea8f00e5a10883215b",
+      "passed": true,
+      "revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54"
+    },
+    {
+      "path": "experiments/skill-provenance/confirmations/audit-agent-harness-1-0-0-20270102.json",
+      "url": "https://raw.githubusercontent.com/nesnilnehc/ai-cortex/b92f5cdb0b977dfa477f12874eb4428c6162cc54/experiments/skill-provenance/confirmations/audit-agent-harness-1-0-0-20270102.json",
+      "httpPassed": true,
+      "tlsPassed": true,
+      "sourcePreserved": true,
+      "byteIdentical": true,
+      "sha256": "5eb66d7ccbca5498a5d7cbfee2a48e6252e9c81945ea36652145767233ab0b4f",
+      "passed": true,
+      "revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54"
+    }
+  ],
+  "catalogue_skill_count_per_language": 81,
+  "checked_files": 49,
+  "byte_identical_files": 45,
+  "html_provider_insertions": 4,
+  "pinned_github_files": 5,
+  "verification_scope": "HTTPS checks covered all 49 runtime files, 486 pinned catalogue links and 177 evidence references. Both language editions matched the 81 registered Skill IDs. Five pinned files matched GitHub. Four HTML pages matched after accounting for one Cloudflare security script each.",
+  "browser_acceptance": {
+    "status": "passed",
+    "chromium_version": "159.0.8154.113",
+    "cases": [
+      {
+        "language": "en",
+        "viewport": {
+          "width": 1280,
+          "height": 850
+        },
+        "touch_emulation": false,
+        "skills": [
+          "audit-agent-harness"
+        ],
+        "checks": [
+          "search and detail",
+          "classification",
+          "source link",
+          "page width",
+          "no page errors"
+        ]
+      },
+      {
+        "language": "zh",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "touch_emulation": true,
+        "skills": [
+          "audit-agent-harness"
+        ],
+        "checks": [
+          "search and detail",
+          "classification",
+          "source link",
+          "page width",
+          "no page errors"
+        ]
+      }
+    ]
+  }
+}

@@ -2,7 +2,21 @@
 
 ## Current publication
 
-Sites version 51 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+Sites version 52 is live at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
+The deployment uses GitHub commit `f5d1a41` and links to reviewed Skill sources
+at `b92f5cd`. Both language editions list 81 Skills, including
+`audit-agent-harness` 1.0.0 (third-party adapted).
+
+HTTPS checks verified all 49 runtime files and five pinned GitHub files.
+The four HTML pages matched after removing the Cloudflare security script.
+Chrome checks covered search, Skill details, source links and classification
+on an English desktop and an emulated Chinese phone.
+See the [deployment receipt](.openai/deployment.json) and
+[publication checks](.openai/publication-20270102-audit-agent-harness.json).
+
+## Prior publication of the UI design skills
+
+Sites version 51 was published at [AI Cortex](https://ai-cortex.nesnilnehc.top/).
 The deployment uses GitHub commit `14e1893` and links to reviewed Skill sources
 at `910cfbe`. Both language editions list 80 Skills, including
 `assess-ui-experience` 1.1.0 and `review-functional-design` 1.1.1.
@@ -11,8 +25,7 @@ HTTPS checks verified all 49 runtime files and four pinned GitHub files.
 The four HTML pages matched after removing the Cloudflare security script.
 Chrome checks covered search, Skill details, source links, classification
 and legacy redirects on an English desktop and an emulated Chinese phone.
-See the [deployment receipt](.openai/deployment.json) and
-[publication checks](.openai/publication-20261230-ui-design.json).
+See the [publication checks](.openai/publication-20261230-ui-design.json).
 
 ## Prior publication of relationship discovery
 

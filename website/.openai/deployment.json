@@ -1,9 +1,9 @@
 {
   "project_id": "appgprj_6adad0ee0f4881918acd4d3754f500af",
-  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_9a9ec7e1fe888191908527a38a624071",
-  "version_number": 51,
-  "deployment_id": "appgdep_6b34b16eead48191b48813a7e7b5ce28",
-  "source_commit": "1bddcd76965d25f5a8b49ae7227e2ecedf8c73fa",
+  "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_29845db57cd88191acc9ed37348261fb",
+  "version_number": 52,
+  "deployment_id": "appgdep_6b39084b8fe08191807e5652ec0665a8",
+  "source_commit": "9308fa10168733c9ea5ff0c9bae0443bb7b38737",
   "deployment_status": "succeeded",
   "access_mode": "public",
   "origin_url": "https://ai-cortex.nesnilnehc.chatgpt.site",
@@ -42,37 +42,32 @@
     "personal site project entry"
   ],
   "known_good_version": {
-    "version_number": 50,
-    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_673e1715a7d8819194fe8cf1dc1fd6bf",
-    "deployment_id": "appgdep_6b17dfaa4c9c8191bc03c7446ad519a1",
-    "source_commit": "6a533f2ffaed814aa43032e58990375512aad41c"
+    "version_number": 51,
+    "version_id": "appgprj_6adad0ee0f4881918acd4d3754f500af~appgver_9a9ec7e1fe888191908527a38a624071",
+    "deployment_id": "appgdep_6b34b16eead48191b48813a7e7b5ce28",
+    "source_commit": "1bddcd76965d25f5a8b49ae7227e2ecedf8c73fa"
   },
   "public_verification": {
     "status": "verified",
     "checked_files": 49,
     "byte_identical_files": 45,
     "html_provider_insertions": 4,
-    "pinned_skills_and_evidence_files": 4,
-    "catalogue_skill_count_per_language": 80,
+    "pinned_skills_and_evidence_files": 5,
+    "catalogue_skill_count_per_language": 81,
     "skills": [
       {
-        "id": "assess-ui-experience",
-        "version": "1.1.0",
+        "id": "audit-agent-harness",
+        "version": "1.0.0",
         "classification": "third_party_adapted"
-      },
-      {
-        "id": "review-functional-design",
-        "version": "1.1.1",
-        "classification": "native"
       }
     ],
     "browser_acceptance": "passed",
-    "report": "publication-20261230-ui-design.json"
+    "report": "publication-20270102-audit-agent-harness.json"
   },
-  "repository_source_revision": "14e1893dbd1961e6545ebfa3495531a93cb30b2e",
-  "assets_revision": "910cfbe91999f95b1903a605bd27ff07e58ec132",
-  "cache_key": "skill-catalog-20261230-910cfbe-ui-design",
+  "repository_source_revision": "f5d1a419c038496a7b78ba4e9618fc42a811e766",
+  "assets_revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54",
+  "cache_key": "skill-catalog-20270102-b92f5cd-agent-harness",
   "deployment_method": "sites_native",
-  "verified_at": "2026-12-30T15:24:36.506047+08:00",
-  "provenance_revision": "910cfbe91999f95b1903a605bd27ff07e58ec132"
+  "verified_at": "2027-01-02T22:25:15.346748+08:00",
+  "provenance_revision": "b92f5cdb0b977dfa477f12874eb4428c6162cc54"
 }
