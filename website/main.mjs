@@ -1,7 +1,7 @@
-import {initializeNavigation} from './site-navigation.mjs?v=skill-catalog-20270102-db9df78-agent-harness';
-import { initializeTheme } from './theme.mjs?v=skill-catalog-20270102-db9df78-agent-harness';
-import { initializeLanguage } from './language.mjs?v=skill-catalog-20270102-db9df78-agent-harness';
-import { bindCopyButton } from './copy.mjs?v=skill-catalog-20270102-db9df78-agent-harness';
+import {initializeNavigation} from './site-navigation.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness';
+import { initializeTheme } from './theme.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness';
+import { initializeLanguage } from './language.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness';
+import { bindCopyButton } from './copy.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness';
 
 initializeLanguage(window, document.documentElement.lang === 'zh-CN' ? 'zh' : 'en');
 
@@ -17,4 +17,4 @@ bindCopyButton(
 
 initializeNavigation(window,document);
 
-import './explore/explorer-host.mjs?v=skill-catalog-20270102-db9df78-agent-harness';
+import './explore/explorer-host.mjs?v=skill-catalog-20270102-b92f5cd-agent-harness';
