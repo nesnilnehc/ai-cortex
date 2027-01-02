@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2027-01-02",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "The maintainer confirmed the third-party adaptation for version 1.0.0. Patrick C. Toulme’s prompt informed the single-removal workflow. The local repairs validate plans and MCP configurations, limit replay size, preserve adjacent TOML comments and publish patches only after verification.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/audit-agent-harness-1-0-0-20270102.json"
+    }
+  ],
+  "subject_digest": "e7ac35e60f7b96c5be5b556c45ae2cb4753b798750d2242aabcde632ea617c59"
+}

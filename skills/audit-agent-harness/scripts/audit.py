@@ -14,6 +14,11 @@ import tomllib
 CODEX = "codex"
 AGY = "antigravity"
 BOTH = frozenset({CODEX, AGY})
+MAX_SESSIONS = 512
+MAX_FIXTURE_ENTRIES = 4096
+MAX_FIXTURE_BYTES = 64 * 1024 * 1024
+EXCLUDED_NAMES = {".git", ".env", "auth.json", "oauth_creds.json", "skills.json",
+                  "plugins", "hooks", "hooks.json", "sessions", "conversations"}
 SKILLS = {
     "workspace/.agents/skills": BOTH,
     "home/.agents/skills": BOTH,
@@ -64,14 +69,19 @@ def validate_tree(root):
     require((root / "workspace").is_dir() and (root / "home").is_dir(),
             "fixture requires workspace/ and home/")
     require({p.name for p in root.iterdir()} == {"workspace", "home"}, "unexpected fixture root entry")
+    entries = total_bytes = 0
     for directory, folders, files in os.walk(root, onerror=raise_error):
+        entries += len(folders) + len(files)
+        require(entries <= MAX_FIXTURE_ENTRIES, "fixture entry limit exceeded")
         for name in folders + files:
             path = Path(directory) / name
             require(not path.is_symlink() and (path.is_dir() or path.is_file()),
                     f"materialize regular files only: {path.relative_to(root)}")
-            require(name not in {".git", ".env", "auth.json", "oauth_creds.json", "skills.json",
-                                 "plugins", "hooks", "hooks.json", "sessions", "conversations"},
+            require(not name.startswith(".env.") and name not in EXCLUDED_NAMES,
                     f"unsupported fixture entry: {path.relative_to(root)}")
+            if path.is_file():
+                total_bytes += path.stat().st_size
+                require(total_bytes <= MAX_FIXTURE_BYTES, "fixture size exceeds 64 MiB")
     for path in ("home/.codex", "workspace"):
         require(not all((root / path / name).exists() for name in ("AGENTS.md", "AGENTS.override.md")),
                 "resolve AGENTS.override.md precedence first")
@@ -79,8 +89,17 @@ def validate_tree(root):
 
 def read_servers(path):
     if path.suffix == ".toml":
-        return tomllib.loads(path.read_text()).get("mcp_servers", {})
-    return parse_json(path.read_text())["mcpServers"]
+        servers = tomllib.loads(path.read_text()).get("mcp_servers", {})
+    else:
+        config = parse_json(path.read_text())
+        require(isinstance(config, dict), "invalid MCP configuration")
+        servers = config.get("mcpServers")
+    require(isinstance(servers, dict), "invalid MCP server map")
+    for name, settings in servers.items():
+        require(name.strip() and isinstance(settings, dict), "invalid MCP server entry")
+        require(all(isinstance(settings.get(flag, False), bool) for flag in ("enabled", "disabled")),
+                "invalid MCP server status")
+    return servers
 
 
 def inventory(root):
@@ -126,7 +145,10 @@ def remove_server(path, name):
         key = header[1].strip()
         if key == f"mcp_servers.{name}" or key.startswith(f"mcp_servers.{name}."):
             end = headers[index + 1].start() if index + 1 < len(headers) else len(original)
-            sections.append((header.start(), end))
+            # A comment above the next table may describe that table. Keep it in place.
+            section = original[header.start():end]
+            trailing = re.search(r"(?:^[ \t]*(?:#[^\n]*)?\r?\n)+\Z", section, re.M)
+            sections.append((header.start(), end - (len(trailing[0]) if trailing else 0)))
     updated = original
     for start, end in reversed(sections):
         updated = updated[:start] + updated[end:]
@@ -157,20 +179,13 @@ def ablate(root, target):
         path.unlink()
 
 
-def validate_plan(root, plan):
+def validate_targets(root, targets, models):
     items = inventory(root)
-    require(plan.keys() <= {"models", "targets", "cases", "repetitions"}, "unknown plan field")
-    models, targets, cases = (plan[key] for key in ("models", "targets", "cases"))
-    require(models and models.keys() <= BOTH and all(isinstance(m, str) and m.strip()
-                                                    for m in models.values()), "invalid models")
-    require(isinstance(targets, dict) and isinstance(cases, list) and targets and cases,
-            "supply targets and cases")
-    require(type(plan.get("repetitions", 2)) is int and 2 <= plan.get("repetitions", 2) <= 10,
-            "repetitions must be between 2 and 10")
     consumers = {}
     for name, target in targets.items():
         require(name != "baseline" and re.fullmatch(r"[a-z0-9][a-z0-9-]*", name), "invalid target id")
-        require(target.keys() <= {"path", "server", "lines"}, "unknown target field")
+        require(isinstance(target, dict) and target.keys() <= {"path", "server", "lines"},
+                f"invalid target: {name}")
         item = next((entry for entry in items if entry["path"] == target["path"]
                      and entry.get("server") == target.get("server")), None)
         require(item and ("server" in target) == ("server" in item), f"unknown target: {name}")
@@ -180,15 +195,38 @@ def validate_plan(root, plan):
             replacement(root / target["path"], target)
         consumers[name] = set(item["agents"])
         require(consumers[name] & models.keys(), f"no model for {name}")
+    return consumers
+
+
+def session_count(plan, consumers):
+    conditions = sum(1 + sum(agent in group for group in consumers.values()) for agent in plan["models"])
+    return conditions * len(plan["cases"]) * plan.get("repetitions", 2)
+
+
+def validate_plan(root, plan):
+    require(isinstance(plan, dict) and plan.keys() <= {"models", "targets", "cases", "repetitions"},
+            "expected a plan object with models, targets and cases")
+    models, targets, cases = (plan[key] for key in ("models", "targets", "cases"))
+    require(isinstance(models, dict) and models and models.keys() <= BOTH and
+            all(isinstance(m, str) and m.strip() for m in models.values()), "invalid models")
+    require(isinstance(targets, dict) and isinstance(cases, list) and targets and cases,
+            "supply targets and cases")
+    repetitions = plan.get("repetitions", 2)
+    require(type(repetitions) is int and 2 <= repetitions <= 10, "repetitions must be between 2 and 10")
+    consumers = validate_targets(root, targets, models)
+    require(session_count(plan, consumers) <= MAX_SESSIONS,
+            f"session limit of {MAX_SESSIONS} exceeded. Split the plan into smaller runs")
     case_ids = set()
     for case in cases:
-        require(case.keys() == {"id", "prompt", "expected", "covers"}, "invalid case fields")
+        require(isinstance(case, dict) and case.keys() == {"id", "prompt", "expected", "covers"},
+                "invalid case fields")
         require(isinstance(case["id"], str) and case["id"] and case["id"] not in case_ids,
                 "missing or duplicate case id")
         case_ids.add(case["id"])
         require(isinstance(case["prompt"], str) and case["prompt"].strip(), "missing prompt")
         require(isinstance(case["expected"], dict) and case["expected"], "expected a nonempty JSON object")
-        require(isinstance(case["covers"], list) and set(case["covers"]) <= targets.keys(),
+        require(isinstance(case["covers"], list) and all(isinstance(key, str) and key in targets
+                                                        for key in case["covers"]),
                 "unknown coverage target")
     return consumers
 
@@ -218,8 +256,10 @@ def enabled_servers(agent, root):
 def check_runtime(snapshot, plan):
     """Check CLI versions and effective server sets without asking a model."""
     versions = {}
+    baseline_servers = {}
     with tempfile.TemporaryDirectory() as directory:
         baseline = shutil.copytree(snapshot, Path(directory) / "baseline")
+        client_info(["git", "--version"], baseline)
         for agent in plan["models"]:
             binary = "codex" if agent == CODEX else "agy"
             versions[agent] = client_info([binary, "--version"], baseline)
@@ -227,7 +267,9 @@ def check_runtime(snapshot, plan):
             if "server" not in target:
                 continue
             agent = MCP[target["path"]]
-            before = enabled_servers(agent, baseline)
+            if agent not in baseline_servers:
+                baseline_servers[agent] = enabled_servers(agent, baseline)
+            before = baseline_servers[agent]
             trial = shutil.copytree(snapshot, Path(directory) / name)
             ablate(trial, target)
             after = enabled_servers(agent, trial)
@@ -321,9 +363,25 @@ def compare(snapshot, agent, plan, consumers, replay):
     return results
 
 
+def publish_report(snapshot, report, consumers, output):
+    # Publish the directory only after all patches pass git apply --check.
+    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+        staging = Path(directory) / "report"
+        staging.mkdir(mode=0o700)
+        for name, clients in consumers.items():
+            if all(report["results"].get(agent, {}).get(name, {}).get("decision") == "candidate"
+                   for agent in clients):
+                make_patch(snapshot, report["targets"][name], staging / f"{name}.patch")
+                report["patches"][name] = f"{name}.patch"
+        (staging / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+        require(not output.exists(), "choose a new report directory")
+        staging.rename(output)
+
+
 def run(fixture, plan, output, replay=invoke):
     fixture, output = fixture.resolve(), output.resolve()
     require(not output.is_relative_to(fixture), "output must be outside the fixture")
+    require(output.parent.is_dir() and not output.exists(), "choose a new report directory")
     consumers = validate_plan(fixture, plan)
     report = {"models": plan["models"], "targets": plan["targets"], "results": {},
               "plan_sha256": hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest(),
@@ -333,15 +391,9 @@ def run(fixture, plan, output, replay=invoke):
         snapshot = shutil.copytree(fixture, Path(directory) / "snapshot")
         if replay is invoke:
             report["cli_versions"] = check_runtime(snapshot, plan)
-        output.mkdir(mode=0o700)
         for agent in plan["models"]:
             report["results"][agent] = compare(snapshot, agent, plan, consumers, replay)
-        for name, clients in consumers.items():
-            if all(report["results"].get(agent, {}).get(name, {}).get("decision") == "candidate"
-                   for agent in clients):
-                make_patch(snapshot, plan["targets"][name], output / f"{name}.patch")
-                report["patches"][name] = f"{name}.patch"
-    (output / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+        publish_report(snapshot, report, consumers, output)
     return report
 
 
@@ -361,8 +413,7 @@ def main():
             plan = parse_json(args.plan.read_text())
             clients = validate_plan(args.fixture, plan)
             print(json.dumps(check_runtime(args.fixture, plan)))
-            count = sum(1 + sum(agent in group for group in clients.values()) for agent in plan["models"])
-            print(f"Planned sessions: {count * len(plan['cases']) * plan.get('repetitions', 2)}")
+            print(f"Planned sessions: {session_count(plan, clients)}")
         else:
             print(json.dumps(inventory(args.fixture), indent=2))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:

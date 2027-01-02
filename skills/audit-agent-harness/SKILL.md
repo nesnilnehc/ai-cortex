@@ -3,7 +3,7 @@ name: audit-agent-harness
 description: Test whether Codex and Antigravity still need individual skills, MCP servers or instructions. Replay representative tasks with one change at a time, identify regressions and produce local patches for review. Use when pruning an agent setup or reassessing past configuration changes after a model upgrade.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Audit Agent Harness

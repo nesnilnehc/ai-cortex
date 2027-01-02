@@ -9,7 +9,8 @@ paths. Set `skill` to the directory containing this skill's `SKILL.md`.
 ## Fixture
 
 Create two sibling directories, `workspace/` and `home/`, under a new private
-fixture root. Use a minimal, sanitized copy of a project and the configuration
+fixture root. Keep the fixture within 4,096 entries and 64 MiB of file content.
+Use a minimal, sanitized copy of a project and the configuration
 needed for its tasks. Keep the plan and output outside the fixture.
 
 | Candidate | Supported path relative to fixture |
@@ -37,7 +38,8 @@ session logs or production MCP credentials. A temporary directory separates
 files but is not an operating-system security boundary. Inspect all commands,
 imports, paths and service endpoints. Use only approved, read-only task
 inputs and trusted local services. Do not let a service write outside the
-trial or share mutable state across runs.
+trial or share mutable state across runs. The runner rejects `.env` and
+`.env.*` files. Inspect other files for secrets before copying them.
 
 ## Inventory and plan
 
@@ -116,6 +118,8 @@ The maximum session count is the number of cases times repetitions times
 the sum, across clients, of one baseline plus each applicable target.
 The example has 28 sessions. Repetitions default to two and may be set
 from two to ten. A failed baseline stops that client's removal trials.
+The runner rejects plans above 512 sessions before replay. Split larger
+audits into smaller plans, preserving coverage and a fresh baseline in each.
 
 For an authorized live run, supply the selected client's supported API
 credential through the environment. The runner forwards only
@@ -136,6 +140,8 @@ turn a failure into a pass.
 
 ## Review
 
+The runner publishes the report directory only after every proposed patch
+passes `git apply --check`. Use a new directory under an existing parent.
 Read `report.json` for client versions, models, plan digest, coverage,
 individual case results, decisions and patch paths. Keep the plan private
 for reproducibility. Compare the local source with the audited copy before

@@ -83,7 +83,7 @@
     },
     "audit-agent-harness": {
       "classification": "third_party_adapted",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "sources": [
         {
           "id": "reference:harness-ablation-prompt",
@@ -96,29 +96,29 @@
           "path": "experiments/skill-provenance/evidence/audit-agent-harness.json"
         },
         {
-          "path": "experiments/skill-provenance/confirmations/audit-agent-harness-0-1-0-20270102.json"
+          "path": "experiments/skill-provenance/confirmations/audit-agent-harness-1-0-0-20270102.json"
         }
       ],
       "reviewed_evidence": {
         "experiments/skill-provenance/evidence/audit-agent-harness.json": "31b35e7cf845c8ea2147743fd92aba4549bfbccaa052d5ea8f00e5a10883215b"
       },
       "reviewed_files": {
-        "SKILL.md": "e7b6c50268c574f7e2e3d4612ee0058839005a1ab929ec376a35bbd1ed5189e2",
-        "references/replay.md": "41e14d221104f56bd4dd11dac4ddf4608c85380b8cfdfa0c0d2aa9c908e6899f",
-        "scripts/audit.py": "b7a1179985b631a88d04b17278b748968f60e42f99da79c288311286cc0e0810"
+        "SKILL.md": "2ab5d812c646cc6c5c3ade6029c0112680e9dac8560fff5ec384e08c373378c5",
+        "references/replay.md": "c688fa258d1bd291420b3a6a6b95d6e413b7797a411ce4ecfbe237c49b8adf6e",
+        "scripts/audit.py": "ce6d18d7294da50edaf76daad3022c2da4495a323132265848af8523ac3e134f"
       },
       "decision": {
         "maintainer": "AI Cortex repository maintainer",
         "confirmed_at": "2027-01-02",
         "action": "confirmed",
         "classification": "third_party_adapted",
-        "rationale": "The maintainer confirmed the adapted classification for version 0.1.0. The idea of testing earlier customizations by removing them individually comes from Patrick C. Toulme’s prompt. AI Cortex authored the instructions, replay guide and runner for Codex and Antigravity, with local patches and per-client evidence.",
+        "rationale": "The maintainer confirmed the third-party adaptation for version 1.0.0. Patrick C. Toulme’s prompt informed the single-removal workflow. The local repairs validate plans and MCP configurations, limit replay size, preserve adjacent TOML comments and publish patches only after verification.",
         "evidence": [
           {
-            "path": "experiments/skill-provenance/confirmations/audit-agent-harness-0-1-0-20270102.json"
+            "path": "experiments/skill-provenance/confirmations/audit-agent-harness-1-0-0-20270102.json"
           }
         ],
-        "subject_digest": "62d268adeca747bc6c6f5a03a55731af94dd28867dfb8ec39249f0497e9a3d5f"
+        "subject_digest": "e7ac35e60f7b96c5be5b556c45ae2cb4753b798750d2242aabcde632ea617c59"
       }
     },
     "automate-tests": {

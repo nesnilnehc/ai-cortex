@@ -191,6 +191,111 @@ class AuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "MCP discovery"):
                 audit.check_runtime(self.fixture, self.plan)
 
+    def test_cli_rejects_wrong_plan_shapes_without_a_traceback(self):
+        """Covers: HARNESS-01#AC4."""
+        path = self.root / "plan.json"
+        for change in ({"models": ["codex"]}, {"targets": {"rule": []}}, {"cases": [None]},
+                       {"cases": [{**self.plan["cases"][0], "covers": [[]]}]}):
+            with self.subTest(change=change):
+                path.write_text(json.dumps({**self.plan, **change}))
+                result = subprocess.run([sys.executable, audit.__file__, str(self.fixture),
+                                         "--plan", str(path)], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("Audit stopped:", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
+    def test_server_removal_preserves_comments_for_the_next_table(self):
+        """Covers: HARNESS-01#AC1."""
+        self.codex.write_text(self.codex.read_text().replace(
+            "[mcp_servers.other]", "# Keep the other server for reporting.\n[mcp_servers.other]"))
+        audit.ablate(self.fixture, self.plan["targets"]["c-docs"])
+        self.assertIn("# Keep the other server for reporting.", self.codex.read_text())
+        self.assertEqual(set(audit.read_servers(self.codex)), {"other"})
+
+    def test_preflight_rejects_session_fanout_before_replay(self):
+        """Covers: HARNESS-01#AC4."""
+        self.plan["cases"] = [{**self.plan["cases"][0], "id": str(i)} for i in range(33)]
+        with self.assertRaisesRegex(ValueError, "session limit"):
+            audit.run(self.fixture, self.plan, self.output, self.fail)
+        self.assertFalse(self.output.exists())
+
+    def test_failed_patch_check_leaves_no_partial_output(self):
+        """Covers: HARNESS-01#AC4."""
+        def failed_check(snapshot, target, destination):
+            destination.write_text("partial patch")
+            raise subprocess.CalledProcessError(1, "git apply --check")
+
+        with patch.object(audit, "make_patch", side_effect=failed_check):
+            with self.assertRaises(subprocess.CalledProcessError):
+                audit.run(self.fixture, self.plan, self.output, lambda *args: {"result": 1})
+        self.assertFalse(self.output.exists())
+
+    def test_fixture_rejects_environment_variants_before_replay(self):
+        """Covers: HARNESS-01#AC4."""
+        (self.workspace / ".env.local").write_text("EXAMPLE=placeholder")
+        with self.assertRaisesRegex(ValueError, "unsupported fixture entry"):
+            audit.run(self.fixture, self.plan, self.output, self.fail)
+
+    def test_preflight_rejects_oversized_fixture_before_copy(self):
+        """Covers: HARNESS-01#AC4."""
+        with patch.object(audit, "MAX_FIXTURE_BYTES", 1, create=True):
+            with self.assertRaisesRegex(ValueError, "fixture size"):
+                audit.run(self.fixture, self.plan, self.output, self.fail)
+        self.assertFalse(self.output.exists())
+
+    def test_inventory_rejects_malformed_server_maps(self):
+        """Covers: HARNESS-01#AC4."""
+        for config in ({"mcpServers": []}, {"mcpServers": {"docs": None}},
+                       {"mcpServers": {"docs": {"disabled": "false"}}}):
+            with self.subTest(config=config):
+                self.agy.write_text(json.dumps(config))
+                with self.assertRaisesRegex(ValueError, "invalid MCP"):
+                    audit.inventory(self.fixture)
+
+    def test_preflight_reads_baseline_once_per_client_for_multiple_servers(self):
+        """Covers: HARNESS-01#AC3."""
+        self.plan["targets"]["c-other"] = {"path": "home/.codex/config.toml", "server": "other"}
+        with patch.object(audit, "client_info", return_value="test-cli"), \
+                patch.object(audit, "enabled_servers", side_effect=[
+                    {"docs", "other"}, {"other"}, {"docs", "other"}, {"other"}, {"docs"}
+                ]) as listing:
+            audit.check_runtime(self.fixture, self.plan)
+        self.assertEqual(listing.call_count, 5)
+
+    def test_cli_replays_both_clients_and_publishes_the_checked_patch(self):
+        """Covers: HARNESS-01#AC5."""
+        tools = self.root / "bin"
+        tools.mkdir()
+        for name in ("codex", "agy"):
+            binary = tools / name
+            binary.write_text(f"#!{sys.executable}\n" + """
+import json, pathlib, sys
+if "--version" in sys.argv:
+    print("offline client")
+else:
+    result = json.dumps({"result": 1})
+    if "-o" in sys.argv:
+        pathlib.Path(sys.argv[sys.argv.index("-o") + 1]).write_text(result)
+    else:
+        print(result)
+""")
+            binary.chmod(0o700)
+        self.plan["targets"] = {"names": self.plan["targets"]["names"]}
+        self.plan["cases"][0]["covers"] = ["names"]
+        plan = self.root / "plan.json"
+        plan.write_text(json.dumps(self.plan))
+        env = {"PATH": str(tools) + os.pathsep + os.environ["PATH"], "HOME": str(self.root)}
+
+        subprocess.run([sys.executable, audit.__file__, str(self.fixture), "--plan", str(plan),
+                        "--run", str(self.output)], check=True, env=env, capture_output=True)
+
+        report = json.loads((self.output / "report.json").read_text())
+        for agent in self.plan["models"]:
+            self.assertEqual(len(report["results"][agent]["names"]["trials"]), 2)
+            self.assertEqual(report["cli_versions"][agent], "offline client")
+        subprocess.run(["git", "apply", "--check", "-p3", str(self.output / "names.patch")],
+                       cwd=self.workspace, check=True)
+
     def test_client_uses_isolated_home_and_reads_final_json(self):
         """Covers: HARNESS-01#AC5."""
         def client(command, **options):
