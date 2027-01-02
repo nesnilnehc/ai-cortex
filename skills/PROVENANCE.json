@@ -81,6 +81,46 @@
         "subject_digest": "503654a07fb876e183662f33cfe264a846e6716fca160005ec739658600e631b"
       }
     },
+    "audit-agent-harness": {
+      "classification": "third_party_adapted",
+      "version": "0.1.0",
+      "sources": [
+        {
+          "id": "reference:harness-ablation-prompt",
+          "role": "creative_reference",
+          "adaptation": "Use individual removals to test whether earlier customizations still help. The local implementation compares repeated JSON task outcomes per client, verifies MCP discovery and withholds shared patches when a consumer lacks passing evidence."
+        }
+      ],
+      "evidence": [
+        {
+          "path": "experiments/skill-provenance/evidence/audit-agent-harness.json"
+        },
+        {
+          "path": "experiments/skill-provenance/confirmations/audit-agent-harness-0-1-0-20270102.json"
+        }
+      ],
+      "reviewed_evidence": {
+        "experiments/skill-provenance/evidence/audit-agent-harness.json": "31b35e7cf845c8ea2147743fd92aba4549bfbccaa052d5ea8f00e5a10883215b"
+      },
+      "reviewed_files": {
+        "SKILL.md": "e7b6c50268c574f7e2e3d4612ee0058839005a1ab929ec376a35bbd1ed5189e2",
+        "references/replay.md": "41e14d221104f56bd4dd11dac4ddf4608c85380b8cfdfa0c0d2aa9c908e6899f",
+        "scripts/audit.py": "b7a1179985b631a88d04b17278b748968f60e42f99da79c288311286cc0e0810"
+      },
+      "decision": {
+        "maintainer": "AI Cortex repository maintainer",
+        "confirmed_at": "2027-01-02",
+        "action": "confirmed",
+        "classification": "third_party_adapted",
+        "rationale": "The maintainer confirmed the adapted classification for version 0.1.0. The idea of testing earlier customizations by removing them individually comes from Patrick C. Toulme’s prompt. AI Cortex authored the instructions, replay guide and runner for Codex and Antigravity, with local patches and per-client evidence.",
+        "evidence": [
+          {
+            "path": "experiments/skill-provenance/confirmations/audit-agent-harness-0-1-0-20270102.json"
+          }
+        ],
+        "subject_digest": "62d268adeca747bc6c6f5a03a55731af94dd28867dfb8ec39249f0497e9a3d5f"
+      }
+    },
     "automate-tests": {
       "classification": "native",
       "version": "1.1.0",

@@ -1,0 +1,25 @@
+{
+  "skill": "audit-agent-harness",
+  "version": "0.1.0",
+  "requirement": "HARNESS-01",
+  "creation": "Written in AI Cortex for a local audit of Codex and Antigravity configuration. The first version produces evidence, recommendations and reviewable local patches.",
+  "distribution": "Locally written MIT instructions, replay guide and Python runner. No external skill files or source code are included.",
+  "creative_references": [
+    {
+      "id": "harness-ablation-prompt",
+      "url": "https://teapaw.org/PatrickToulme",
+      "accessed_at": "2027-01-02",
+      "locator": "December 28 post about reassessing agent configuration after model improvements",
+      "adaptation": "Use individual removals to test whether earlier customizations still help. The local implementation compares repeated JSON task outcomes per client, verifies MCP discovery and withholds shared patches when a consumer lacks passing evidence."
+    }
+  ],
+  "tool_documentation_only": [
+    "https://developers.openai.com/codex/guides/agents-md",
+    "https://developers.openai.com/codex/mcp",
+    "https://developers.openai.com/codex/noninteractive",
+    "https://antigravity.google/docs/customization-discovery/",
+    "https://antigravity.google/docs/cli/reference/",
+    "https://antigravity.google/docs/cheatsheet/?tab=cli",
+    "https://antigravity.google/docs/install/"
+  ]
+}

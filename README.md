@@ -17,7 +17,7 @@ for the four asset layers and the [website guide](website/README.md) for site ma
 
 ## 🧭 What's inside
 
-**80 skills** ([index](skills/INDEX.md)), **35 rules** ([index](rules/INDEX.md)), **21 specs** ([index](specs/INDEX.md)) and **1 protocol** ([index](protocols/INDEX.md)).
+**81 skills** ([index](skills/INDEX.md)), **35 rules** ([index](rules/INDEX.md)), **21 specs** ([index](specs/INDEX.md)) and **1 protocol** ([index](protocols/INDEX.md)).
 
 | Area | Count | Representative skills |
 | :--- | ---: | :--- |
@@ -25,7 +25,7 @@ for the four asset layers and the [website guide](website/README.md) for site ma
 | **Design & review** | 30 | UI experience assessment and design coordination, pre-coding artifact review and requirements repair, post-coding implementation alignment, and `orchestrate-code-review` across 8 languages, frameworks, libraries and seven engineering concerns |
 | **Engineering operations** | 11 | Commits, worktree delivery and integration, dependency upgrades, version notes, artifact delivery and inspection, test execution, and local redeployment |
 | **Docs & assets** | 8 | Generating README, AGENTS.md and GitHub Actions; refining skill design; decontextualizing text; preparing presales responses; producing video from [presentations](skills/produce-video-from-presentation/SKILL.md) or [narration scripts](skills/produce-video-from-script/SKILL.md) |
-| **Integration & ops** | 5 | NATS cross-team messaging, macOS Keychain credential management, agent test scaffolding and [current-session naming](skills/rename-session/SKILL.md) |
+| **Integration & ops** | 6 | NATS cross-team messaging, macOS Keychain credential management, agent test scaffolding, [agent harness audits](skills/audit-agent-harness/SKILL.md) and [current-session naming](skills/rename-session/SKILL.md) |
 | **Research & opportunity** | 5 | Open, policy, market and competitive research, and product opportunity analysis |
 
 Builds, artifact distribution, store submissions and release announcements are implemented by consuming projects. AI Cortex does not require a shared release workflow or Release Package; see the [scope decision](docs/adr/0017-project-owned-releases.md).

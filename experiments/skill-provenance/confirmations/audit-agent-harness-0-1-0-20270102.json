@@ -1,0 +1,13 @@
+{
+  "maintainer": "AI Cortex repository maintainer",
+  "confirmed_at": "2027-01-02",
+  "action": "confirmed",
+  "classification": "third_party_adapted",
+  "rationale": "The maintainer confirmed the adapted classification for version 0.1.0. The idea of testing earlier customizations by removing them individually comes from Patrick C. Toulme’s prompt. AI Cortex authored the instructions, replay guide and runner for Codex and Antigravity, with local patches and per-client evidence.",
+  "evidence": [
+    {
+      "path": "experiments/skill-provenance/confirmations/audit-agent-harness-0-1-0-20270102.json"
+    }
+  ],
+  "subject_digest": "62d268adeca747bc6c6f5a03a55731af94dd28867dfb8ec39249f0497e9a3d5f"
+}

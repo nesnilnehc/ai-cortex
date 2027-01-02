@@ -112,6 +112,14 @@
       "result": "A scoped read-only recommendation with evidence, constraints, and a way to verify the improvement.",
       "name": "assess-ui-experience"
     },
+    "audit-agent-harness": {
+      "purpose": "Test whether individual agent customizations still help",
+      "when": "You want to simplify a Codex or Antigravity setup after a model or workflow change.",
+      "provide": "A sanitized fixture, client and model IDs, representative tasks and expected results.",
+      "use": "Use audit-agent-harness to compare each baseline with repeated trials that remove one skill, MCP server or instruction at a time.",
+      "result": "Per-client evidence, recommendations and local patches for review. Shared edits require passing results from both clients.",
+      "name": "audit-agent-harness"
+    },
     "automate-tests": {
       "purpose": "Discover and run project tests",
       "when": "You want to run existing project tests but do not know the correct commands or environment limits.",
@@ -1195,6 +1203,7 @@
       "skills": [
         "automate-tests",
         "scaffold-agent-tests",
+        "audit-agent-harness",
         "redeploy-local",
         "inspect-artifact-state",
         "establish-delivery-workflow",
@@ -1809,6 +1818,7 @@
           "automate-tests",
           "redeploy-local",
           "scaffold-agent-tests",
+          "audit-agent-harness",
           "inspect-artifact-state",
           "establish-delivery-workflow",
           "execute-delivery-workflow",

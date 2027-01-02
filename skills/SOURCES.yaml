@@ -24,6 +24,13 @@ skills:
       - expanded validation and output contract
 
 references:
+  harness-ablation-prompt:
+    url: https://teapaw.org/PatrickToulme
+    title: Patrick C. Toulme on testing the need for agent customizations
+    accessed_at: "2027-01-02"
+    kind: workflow
+    evidence:
+      path: experiments/skill-provenance/evidence/audit-agent-harness.json
   ui-assessment-double-diamond:
     url: https://www.designcouncil.org.uk/resources/framework-for-innovation
     title: Design Council Framework for Innovation

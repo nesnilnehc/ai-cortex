@@ -69,7 +69,8 @@
         "orchestrate-code-review",
         "orchestrate-repair-loop",
         "automate-tests",
-        "scaffold-agent-tests"
+        "scaffold-agent-tests",
+        "audit-agent-harness"
       ]
     },
     {

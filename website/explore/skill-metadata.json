@@ -24,6 +24,18 @@
       },
       "entry": "public"
     },
+    "audit-agent-harness": {
+      "id": "audit-agent-harness",
+      "description": "Test whether Codex and Antigravity still need individual skills, MCP servers or instructions. Replay representative tasks with one change at a time, identify regressions and produce local patches for review. Use when pruning an agent setup or reassessing past configuration changes after a model upgrade.",
+      "owner": "build",
+      "sourcePaths": [
+        "skills/audit-agent-harness/SKILL.md"
+      ],
+      "sourceHashes": {
+        "skills/audit-agent-harness/SKILL.md": "e7b6c50268c574f7e2e3d4612ee0058839005a1ab929ec376a35bbd1ed5189e2"
+      },
+      "entry": "public"
+    },
     "automate-tests": {
       "id": "automate-tests",
       "description": "Discover and execute repository test commands safely with evidence-based command selection and safety guardrails.",

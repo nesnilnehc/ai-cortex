@@ -112,6 +112,14 @@
       "result": "一份只读改进建议，说明证据、适用范围、需要保留的约束和验证方法。",
       "name": "评估界面体验"
     },
+    "audit-agent-harness": {
+      "purpose": "逐项验证技能、MCP 服务和指令是否仍有必要",
+      "when": "模型或工作流程变化后，需要精简 Codex 或 Antigravity 的配置。",
+      "provide": "脱敏后的测试环境、客户端与模型标识、代表性任务和预期结果。",
+      "use": "请用 audit-agent-harness 分别建立基线，每次停用一项配置，重复运行相同任务并比较结果。",
+      "result": "按客户端列出测试证据、修改建议和可审阅的本地补丁。共享配置须在两个客户端都通过测试后才生成补丁。",
+      "name": "审计智能体配置"
+    },
     "automate-tests": {
       "purpose": "发现并运行项目测试",
       "when": "想运行项目已有测试，不确定正确命令和环境限制。",
@@ -1195,6 +1203,7 @@
       "skills": [
         "automate-tests",
         "scaffold-agent-tests",
+        "audit-agent-harness",
         "redeploy-local",
         "inspect-artifact-state",
         "establish-delivery-workflow",
@@ -1809,6 +1818,7 @@
           "automate-tests",
           "redeploy-local",
           "scaffold-agent-tests",
+          "audit-agent-harness",
           "inspect-artifact-state",
           "establish-delivery-workflow",
           "execute-delivery-workflow",
